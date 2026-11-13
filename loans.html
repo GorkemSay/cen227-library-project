@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CEN227 Kütüphane Yönetim Sistemi — Ödünç alınan kitapların kayıt tablosu, durum takibi ve kitap iade işlemleri.">
+  <title>Ödünç Kayıtları | Kütüphane Yönetim Sistemi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kütüphane Yönetim Sistemi Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">KYS</span>
+        <div class="brand-text">
+          <span class="brand-title">Kütüphane Yönetim Sistemi</span>
+          <span class="brand-subtitle">CEN227 Akademik Koleksiyon</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Navigasyon">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Katalog</a></li>
+          <li><a href="book.html" class="nav-link">Kitap Künyesi</a></li>
+          <li><a href="membership.html" class="nav-link">Üyelik ve Ödünç</a></li>
+          <li><a href="loans.html" class="nav-link active" aria-current="page">Ödünç Kayıtları</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div id="storage-warning-banner" class="alert-banner alert-error" role="alert" hidden></div>
+
+    <section class="page-hero" aria-labelledby="loans-page-title">
+      <div class="page-hero-content">
+        <h1 id="loans-page-title">Ödünç Kayıtları</h1>
+        <p class="page-subtitle">
+          Kütüphanede gerçekleştirilen tüm ödünç işlemlerini görüntüleyin, duruma göre filtreleyin ve aktif ödünçlerin iade işlemlerini tamamlayın.
+        </p>
+      </div>
+      <div id="loans-summary" class="stats-bar" aria-label="Ödünç İstatistikleri"></div>
+    </section>
+
+    <section class="controls-panel" aria-label="Kayıt Filtreleme ve Sıralama">
+      <div class="controls-grid controls-grid-compact">
+        <div class="control-group">
+          <label for="loan-status-filter" class="control-label">Kayıt Durumu</label>
+          <select id="loan-status-filter" class="form-control">
+            <option value="all">Tüm Kayıtlar</option>
+            <option value="Active">Aktif</option>
+            <option value="Overdue">Gecikmiş</option>
+            <option value="Returned">İade Edildi</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="loan-sort-select" class="control-label">Tarihe Göre Sıralama</label>
+          <select id="loan-sort-select" class="form-control">
+            <option value="borrowed-desc">Ödünç Tarihi (Yeniden Eskiye)</option>
+            <option value="borrowed-asc">Ödünç Tarihi (Eskiden Yeniye)</option>
+            <option value="due-asc">Son İade Tarihi (Yaklaşanlar Önce)</option>
+            <option value="due-desc">Son İade Tarihi (Uzak Olanlar Önce)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="loans-table-section" aria-labelledby="loans-table-heading">
+      <h2 id="loans-table-heading" class="sr-only">Ödünç İşlem Tablosu</h2>
+
+      <div id="loans-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+      <div class="table-container" id="loans-table-wrapper">
+        <table id="loans-table" class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Kayıt Numarası</th>
+              <th scope="col">Üye Numarası</th>
+              <th scope="col">Kitap Adı</th>
+              <th scope="col">Ödünç Tarihi</th>
+              <th scope="col">Son İade Tarihi</th>
+              <th scope="col">Durum</th>
+              <th scope="col">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="loans-table-body" aria-live="polite"></tbody>
+        </table>
+      </div>
+
+      <div id="loans-empty-state" class="empty-state" hidden>
+        <h3>Gösterilecek ödünç kaydı bulunamadı</h3>
+        <p>Seçilen filtreye uygun kayıt yok veya henüz kitap ödünç alma işlemi gerçekleştirilmemiş.</p>
+        <div class="empty-state-actions">
+          <a href="membership.html" class="btn btn-primary">Yeni Ödünç İşlemi Başlat</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Kütüphane Yönetim Sistemi — CEN227 Internet Programming (Proje #38)</p>
+      <p class="footer-meta">Geliştirici: Görkem Say</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/loans.js"></script>
+</body>
+</html>

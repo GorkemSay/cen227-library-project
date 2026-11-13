@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CEN227 Kütüphane Yönetim Sistemi — Yeni kütüphane üyeliği oluşturma ve kitap ödünç alma formu.">
+  <title>Üyelik ve Ödünç Formu | Kütüphane Yönetim Sistemi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kütüphane Yönetim Sistemi Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">KYS</span>
+        <div class="brand-text">
+          <span class="brand-title">Kütüphane Yönetim Sistemi</span>
+          <span class="brand-subtitle">CEN227 Akademik Koleksiyon</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Navigasyon">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Katalog</a></li>
+          <li><a href="book.html" class="nav-link">Kitap Künyesi</a></li>
+          <li><a href="membership.html" class="nav-link active" aria-current="page">Üyelik ve Ödünç</a></li>
+          <li><a href="loans.html" class="nav-link">Ödünç Kayıtları</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div id="storage-warning-banner" class="alert-banner alert-error" role="alert" hidden></div>
+
+    <section class="page-hero" aria-labelledby="membership-page-title">
+      <div class="page-hero-content">
+        <h1 id="membership-page-title">Üyelik ve Ödünç İşlemleri</h1>
+        <p class="page-subtitle">
+          Kütüphanemize yeni üye kaydı oluşturabilir veya mevcut üye numaranız ile müsait kitapları ödünç alabilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <div class="forms-layout">
+      <!-- Bölüm 1: Üyelik Oluşturma Formu -->
+      <section class="form-card" aria-labelledby="membership-form-title">
+        <div class="form-card-header">
+          <span class="step-badge">Bölüm 1</span>
+          <h2 id="membership-form-title">Yeni Üyelik Oluştur</h2>
+          <p class="form-card-desc">
+            Henüz bir üye numaranız yoksa bilgilerinizi girerek anında kayıt olun. Oluşturulan üye numarası ödünç formuna otomatik aktarılır.
+          </p>
+        </div>
+
+        <form id="membership-form" class="library-form" novalidate>
+          <div class="form-group">
+            <label for="member-name" class="form-label">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="member-name"
+              name="fullName"
+              class="form-control"
+              placeholder="Örn: Ahmet Yılmaz"
+              required
+              minlength="3"
+              autocomplete="name"
+              aria-describedby="member-name-error"
+            >
+            <span id="member-name-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="member-email" class="form-label">E-posta Adresi <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="member-email"
+              name="email"
+              class="form-control"
+              placeholder="ornek@universite.edu.tr"
+              required
+              autocomplete="email"
+              aria-describedby="member-email-error"
+            >
+            <span id="member-email-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="register-submit-btn" class="btn btn-primary">
+              Üyelik Oluştur
+            </button>
+          </div>
+
+          <div id="membership-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <div class="members-directory" aria-labelledby="registered-members-heading">
+          <h3 id="registered-members-heading" class="directory-title">Kayıtlı Üyeler</h3>
+          <p class="directory-hint">Mevcut bir üyeyi seçerek numarasını ödünç alma formuna aktarabilirsiniz.</p>
+          <div id="members-list-container" class="members-list"></div>
+        </div>
+      </section>
+
+      <!-- Bölüm 2: Kitap Ödünç Alma Formu -->
+      <section class="form-card" aria-labelledby="borrow-form-title">
+        <div class="form-card-header">
+          <span class="step-badge">Bölüm 2</span>
+          <h2 id="borrow-form-title">Kitap Ödünç Al</h2>
+          <p class="form-card-desc">
+            Kayıtlı üye numaranızı ve ödünç almak istediğiniz kitabı seçerek işlemi tamamlayın. Varsayılan ödünç süresi 14 gündür.
+          </p>
+        </div>
+
+        <form id="borrow-form" class="library-form" novalidate>
+          <div class="form-group">
+            <label for="borrow-member-id" class="form-label">Üye Numarası <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="borrow-member-id"
+              name="memberId"
+              class="form-control"
+              placeholder="Örn: MEM-1001"
+              required
+              aria-describedby="borrow-member-error"
+            >
+            <span id="borrow-member-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="borrow-book-select" class="form-label">Kitap Seçimi <span class="required-mark" aria-hidden="true">*</span></label>
+            <select
+              id="borrow-book-select"
+              name="bookId"
+              class="form-control"
+              required
+              aria-describedby="borrow-book-error"
+            >
+              <option value="">-- Bir kitap seçin --</option>
+            </select>
+            <span id="borrow-book-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="borrow-date" class="form-label">Ödünç Alma Tarihi <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="borrow-date"
+                name="borrowedAt"
+                class="form-control"
+                required
+                aria-describedby="borrow-date-error"
+              >
+              <span id="borrow-date-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="due-date" class="form-label">Planlanan İade Tarihi <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="due-date"
+                name="dueDate"
+                class="form-control"
+                required
+                aria-describedby="due-date-error"
+              >
+              <span id="due-date-error" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="borrow-submit-btn" class="btn btn-accent">
+              İşlemi Tamamla
+            </button>
+          </div>
+
+          <div id="borrow-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Kütüphane Yönetim Sistemi — CEN227 Internet Programming (Proje #38)</p>
+      <p class="footer-meta">Geliştirici: Görkem Say</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/membership.js"></script>
+</body>
+</html>

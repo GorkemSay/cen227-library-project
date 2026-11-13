@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CEN227 Kütüphane Yönetim Sistemi — Kitap kataloğu, arama, kategori filtreleme ve müsaitlik sorgulama sayfası.">
+  <title>Katalog | Kütüphane Yönetim Sistemi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kütüphane Yönetim Sistemi Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">KYS</span>
+        <div class="brand-text">
+          <span class="brand-title">Kütüphane Yönetim Sistemi</span>
+          <span class="brand-subtitle">CEN227 Akademik Koleksiyon</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Navigasyon">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Katalog</a></li>
+          <li><a href="book.html" class="nav-link">Kitap Künyesi</a></li>
+          <li><a href="membership.html" class="nav-link">Üyelik ve Ödünç</a></li>
+          <li><a href="loans.html" class="nav-link">Ödünç Kayıtları</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div id="storage-warning-banner" class="alert-banner alert-error" role="alert" hidden></div>
+
+    <section class="page-hero" aria-labelledby="catalog-title">
+      <div class="page-hero-content">
+        <h1 id="catalog-title">Kütüphane Kataloğu</h1>
+        <p class="page-subtitle">
+          Koleksiyonumuzdaki kitapları inceleyin, kategori veya yazara göre filtreleyin ve anlık nüsha müsaitliğini kontrol edin.
+        </p>
+      </div>
+      <div id="catalog-stats" class="stats-bar" aria-label="Katalog İstatistikleri"></div>
+    </section>
+
+    <section class="controls-panel" aria-label="Kitap Arama ve Filtreleme">
+      <div class="controls-grid">
+        <div class="control-group control-search">
+          <label for="search-input" class="control-label">Kitap veya Yazar Ara</label>
+          <input
+            type="search"
+            id="search-input"
+            class="form-control"
+            placeholder="Kitap adı, yazar veya ISBN yazın..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="category-filter" class="control-label">Kategori</label>
+          <select id="category-filter" class="form-control">
+            <option value="all">Tüm Kategoriler</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select" class="control-label">Sıralama</label>
+          <select id="sort-select" class="form-control">
+            <option value="title-asc">Kitap Adı (A–Z)</option>
+            <option value="title-desc">Kitap Adı (Z–A)</option>
+            <option value="author-asc">Yazar Adı (A–Z)</option>
+            <option value="year-desc">Yayın Yılı (Yeni–Eski)</option>
+            <option value="available-desc">Müsait Nüsha (Çoktan Aza)</option>
+          </select>
+        </div>
+
+        <div class="control-group control-actions">
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+            Filtreleri Sıfırla
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-results" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading" class="sr-only">Kitap Listesi</h2>
+        <p id="results-summary" class="results-count" aria-live="polite"></p>
+      </div>
+
+      <div id="book-grid" class="book-grid" aria-live="polite"></div>
+
+      <div id="catalog-empty-state" class="empty-state" hidden>
+        <h3>Arama kriterlerinize uygun kitap bulunamadı</h3>
+        <p>Farklı bir anahtar kelime deneyebilir veya kategori filtresini sıfırlayabilirsiniz.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Kütüphane Yönetim Sistemi — CEN227 Internet Programming (Proje #38)</p>
+      <p class="footer-meta">Geliştirici: Görkem Say</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/catalog.js"></script>
+</body>
+</html>

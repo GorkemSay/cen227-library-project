@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CEN227 Kütüphane Yönetim Sistemi — Seçilen kitabın bibliyografik künyesi ve müsaitlik durumu.">
+  <title>Kitap Künyesi | Kütüphane Yönetim Sistemi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kütüphane Yönetim Sistemi Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">KYS</span>
+        <div class="brand-text">
+          <span class="brand-title">Kütüphane Yönetim Sistemi</span>
+          <span class="brand-subtitle">CEN227 Akademik Koleksiyon</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Navigasyon">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Katalog</a></li>
+          <li><a href="book.html" class="nav-link active" aria-current="page">Kitap Künyesi</a></li>
+          <li><a href="membership.html" class="nav-link">Üyelik ve Ödünç</a></li>
+          <li><a href="loans.html" class="nav-link">Ödünç Kayıtları</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div id="storage-warning-banner" class="alert-banner alert-error" role="alert" hidden></div>
+
+    <nav class="breadcrumb-nav" aria-label="Sayfa İçi Gezinme">
+      <a href="index.html" class="back-link">&larr; Kütüphane Kataloğuna Dön</a>
+    </nav>
+
+    <section class="page-hero" aria-labelledby="book-page-title">
+      <div class="page-hero-content">
+        <h1 id="book-page-title">Kitap Künyesi</h1>
+        <p class="page-subtitle">
+          Seçilen eserin detaylı bibliyografik bilgilerini ve güncel ödünç alınabilir nüsha durumunu inceleyin.
+        </p>
+      </div>
+    </section>
+
+    <section id="book-detail-section" aria-live="polite">
+      <article id="book-detail-container" class="book-detail-card"></article>
+
+      <div id="book-error-state" class="empty-state error-state" hidden>
+        <h2 id="book-error-title">Kitap Bulunamadı</h2>
+        <p id="book-error-message">
+          Görüntülemek istediğiniz kitap seçilmemiş veya geçersiz bir kitap kimliği (ID) belirtilmiş.
+        </p>
+        <div class="empty-state-actions">
+          <a href="index.html" class="btn btn-primary">Katalogdan Kitap Seçin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Kütüphane Yönetim Sistemi — CEN227 Internet Programming (Proje #38)</p>
+      <p class="footer-meta">Geliştirici: Görkem Say</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/bookDetail.js"></script>
+</body>
+</html>

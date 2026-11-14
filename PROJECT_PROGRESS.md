@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 3 — Project Skeleton
-- **Son Tamamlanan Görev:** Phase 3 — Step 3.2: Dört zorunlu HTML sayfasının (`index.html`, `book.html`, `membership.html`, `loans.html`) semantik iskeletlerinin ve ortak navigasyon yapısının oluşturulması
-- **Bir Sonraki Görev:** Phase 3 — Step 3.3: Temel CSS dosyalarının (`css/style.css`, `css/responsive.css`) ve JavaScript modül iskeletlerinin oluşturulması *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Dört ana HTML sayfasının semantik iskeleti ve birbirleri arasındaki navigasyon bağlantıları hazırlandı. Sıradaki adımda temel CSS değişkenleri ve JS modül dosyaları oluşturulacak.
+- **Aktif Geliştirme Aşaması:** Phase 3 — Project Skeleton (Tamamlandı) → Phase 4 — Data Models and Storage (Sırada)
+- **Son Tamamlanan Görev:** Phase 3 — Step 3.3: Temel CSS dosyalarının (`css/style.css`, `css/responsive.css`) ve JavaScript modül iskeletlerinin oluşturulması
+- **Bir Sonraki Görev:** Phase 4 — Step 4.1: `Book` veri modelinin ve 12+ kitaptan oluşan başlangıç kitap veri kümesinin (`js/data/books.js` & `js/data/seed.js`) oluşturulması *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Projenin tüm iskelet dosya yapısı (4 HTML sayfası, temel CSS tasarım sistemi, responsive kırılım kuralları ve ES6 modül dosyaları) eksiksiz oluşturuldu. Sıradaki fazda veri modelleri ve güvenli LocalStorage katmanı geliştirilecek.
 
 ---
 
@@ -80,7 +80,22 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `loans.html` (Oluşturuldu)
   - `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Dört HTML dosyasının yapısı, erişilebilirlik öznitelikleri (`label-for`, `aria-*`, `scope="col"`) ve navigasyon bağlantıları doğrulandı.
-- **Git Commit Bilgisi:** `Initial project setup and HTML page skeletons` commit'i ile kaydedildi.
+- **Git Commit Bilgisi:** `db17b04` (`Initial project setup and HTML page skeletons`) — `origin/main` üzerine push'landı.
+
+### [6] Phase 3 — Step 3.3: Base CSS Design System & ES6 Module Skeletons
+- **Tamamlanan İşlemler:**
+  - CSS Custom Properties (koyu lacivert `#1b2a4a`, krem `#f8f7f4`, koyu teal `#0f766e`) ile sade, akademik temel tasarım sistemi (`css/style.css`) ve tablet/mobil medya sorguları (`css/responsive.css`) oluşturuldu.
+  - Veri, yardımcı araçlar, storage, service katmanı ve 4 sayfa kontrolcüsü için 9 adet ES6 modül iskeleti oluşturuldu.
+  - HTML sayfalarındaki tüm CSS ve JS dosya referanslarının geçerli olduğu doğrulandı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `css/style.css` (Oluşturuldu)
+  - `css/responsive.css` (Oluşturuldu)
+  - `js/data/books.js`, `js/data/seed.js` (Oluşturuldu)
+  - `js/utils.js`, `js/storage.js`, `js/libraryService.js` (Oluşturuldu)
+  - `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js` (Oluşturuldu)
+  - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** HTML dosyalarındaki tüm `href` ve `src` referanslarının disk üzerindeki dosyalarla birebir eşleştiği Python kontrol scripti ile doğrulandı.
+- **Git Commit Bilgisi:** `Add base CSS layout and ES6 module skeletons` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -118,7 +133,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 3 — Step 3.3:** Temel CSS dosyalarının (`css/style.css`, `css/responsive.css`) ve JavaScript modül iskeletlerinin (`js/data/books.js`, `js/data/seed.js`, `js/utils.js`, `js/storage.js`, `js/libraryService.js`, `js/pages/*.js`) oluşturulması.
+- **Sıradaki Görev:** **Phase 4 — Step 4.1:** `Book` veri modelinin ve en az 12 kitaptan oluşan başlangıç veri kümesinin (`js/data/books.js`) ile başlangıç demo verilerinin (`js/data/seed.js`) oluşturulması. *(Öncesinde istenirse Step 3.3 dosyaları için Git commit/push yapılabilir.)*
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -127,6 +142,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Initial project setup and HTML page skeletons` (Step 3.2 sonu itibarıyla tüm mevcut dosyalar commitlendi)
-- **Son Başarılı Push:** Henüz push yapılmadı (Kullanıcı isteği üzerine yalnızca yerel commit alındı).
+- **Son Başarılı Commit:** `Add base CSS layout and ES6 module skeletons`
+- **Son Başarılı Push:** `main` → `origin/main` (Phase 3 iskelet dosyaları push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

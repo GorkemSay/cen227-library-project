@@ -1,7 +1,110 @@
 /**
  * Shared pure utility helpers for URL query parameters, local ISO dates,
- * unique ID generation, text normalization, and safe DOM feedback.
+ * unique ID generation, text normalization, and safe DOM feedback/components.
  */
+import { getBookCoverMeta } from "./data/books.js";
+
+/**
+ * Creates a DOM element with optional className and textContent.
+ * @param {string} tag
+ * @param {string} [className]
+ * @param {string} [textContent]
+ * @returns {HTMLElement}
+ */
+export function createEl(tag, className = "", textContent = "") {
+  const el = document.createElement(tag);
+  if (className) {
+    el.className = className;
+  }
+  if (textContent !== "") {
+    el.textContent = textContent;
+  }
+  return el;
+}
+
+/**
+ * Creates a neutral warm fallback placeholder showing book title and author.
+ * @param {object} book
+ * @returns {HTMLElement}
+ */
+export function createBookCoverFallback(book) {
+  const fallback = createEl("div", "book-cover-fallback");
+  fallback.append(
+    createEl("span", "book-cover-fallback-title", book?.title || "Başlıksız Kitap"),
+    createEl("span", "book-cover-fallback-author", book?.author || "Bilinmeyen Yazar")
+  );
+  return fallback;
+}
+
+/**
+ * Renders a framed real book cover image with safe one-shot error fallback.
+ * @param {object} book
+ * @param {{ frameClass?: string, lazy?: boolean, highPriority?: boolean }} [options]
+ * @returns {HTMLElement}
+ */
+export function createBookCoverFrame(book, options = {}) {
+  const { frameClass = "book-cover-frame", lazy = false, highPriority = false } = options;
+  const frame = createEl("div", frameClass);
+  const coverMeta = getBookCoverMeta(book);
+
+  if (!coverMeta) {
+    frame.appendChild(createBookCoverFallback(book));
+    return frame;
+  }
+
+  const img = document.createElement("img");
+  img.className = "book-cover-img";
+  img.src = coverMeta.src;
+  img.alt = coverMeta.alt;
+  img.width = coverMeta.width;
+  img.height = coverMeta.height;
+  img.decoding = "async";
+
+  if (lazy) {
+    img.loading = "lazy";
+  } else if (highPriority) {
+    img.setAttribute("fetchpriority", "high");
+  }
+
+  // One-shot error listener prevents infinite reload loops on broken assets
+  img.addEventListener(
+    "error",
+    () => {
+      frame.replaceChildren(createBookCoverFallback(book));
+    },
+    { once: true }
+  );
+
+  frame.appendChild(img);
+  return frame;
+}
+
+/**
+ * Renders an accessible availability indicator combining a low-saturation dot and text.
+ * @param {object} book
+ * @param {boolean} [verbose]
+ * @returns {HTMLElement}
+ */
+export function createAvailabilityIndicator(book, verbose = false) {
+  const isAvailable = Boolean(book?.isAvailable);
+  const status = createEl(
+    "span",
+    `availability-status ${isAvailable ? "is-available" : "is-unavailable"}`
+  );
+  const dot = createEl("span", "availability-dot");
+  dot.setAttribute("aria-hidden", "true");
+
+  const label = verbose
+    ? isAvailable
+      ? `Müsait (${book.availableCopies}/${book.totalCopies} Nüsha)`
+      : `Müsait Değil (0/${book.totalCopies} Nüsha)`
+    : isAvailable
+      ? `Müsait (${book.availableCopies}/${book.totalCopies})`
+      : `Tükendi (0/${book.totalCopies})`;
+
+  status.append(dot, createEl("span", "", label));
+  return status;
+}
 
 /**
  * Reads a single query parameter from the current page URL.

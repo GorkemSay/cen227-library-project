@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 2 Tamamlandı (Ortak Bordo/Taş Cam Tasarım Sistemi & HTML Yapısı Hazır)
-- **Son Tamamlanan Görev:** UI Redesign — Step 2: `#702D38` bordo + sıcak taş/bej cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), Türkçe destekli `Instrument Serif` + `Inter` tipografisinin ve dört HTML sayfasındaki sadeleştirilmiş üst menü / alt bilgi / panel yapısının uygulanması
-- **Bir Sonraki Görev:** UI Redesign — Step 3: Katalog (`js/pages/catalog.js`) ve Kitap Künyesi (`js/pages/bookDetail.js`) sayfalarının yeni yatay kart düzeni, gerçek kapak görselleri (`object-fit: contain`), hata toleranslı kapak yer tutucusu ve teknik detay içermeyen boş seçim görünümüyle güncellenmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Ortak tasarım sistemi tüm 4 sayfaya uygulandı ve GitHub'a gönderildi. Sıradaki adımda katalog kartları ve kitap künyesi sayfası gerçek kapak sistemine geçirilecek.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 3 Tamamlandı (Katalog & Kitap Künyesi Gerçek Kapaklarla Hazır)
+- **Son Tamamlanan Görev:** UI Redesign — Step 3: `js/utils.js` içine ortak kapak/müsaitlik bileşenlerinin eklenmesi, `js/pages/catalog.js` yatay 3 sütunlu gerçek kapaklı kart düzeni ve `js/pages/bookDetail.js` yeni künye & teknik jargon içermeyen boş durum görünümünün uygulanması
+- **Bir Sonraki Görev:** UI Redesign — Step 4 (Phase 8 — Borrowing System): `membership.html` üzerindeki kitap ödünç alma formunun geliştirilmesi (`?bookId=` otomatik kitap seçimi, bugünün tarihi + 14 gün varsayılan iade tarihi, stok/üye/mükerrer ödünç kontrolleri ve `loans.html` yönlendirmeli geri bildirim) *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Katalog ve kitap künyesi sayfaları 22 kitaplık gerçek kapaklı koleksiyonla güncellendi. Sıradaki adımda ödünç alma formu (`Phase 8`) tamamlanacak.
 
 ---
 
@@ -206,7 +206,17 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `css/style.css`, `css/responsive.css` (Güncellendi)
   - `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** 4 HTML dosyasındaki gereksiz rozet/başlıkların kaldırıldığı ve tüm varlık yollarının geçerli olduğu Python kontrolüyle; mevcut işlevlerin kırılmadığı ise `ALL_22_BOOKS_TESTS_PASSED`, `ALL_STEP_7_MEMBERSHIP_TESTS_PASSED` ve `ALL_STEP_6_BOOK_DETAIL_TESTS_PASSED` ile doğrulandı.
-- **Git Commit Bilgisi:** `Apply burgundy warm-stone glass design system and shared layout` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `5edd765` (`Apply burgundy warm-stone glass design system and shared layout`) — `origin/main` üzerine push'landı.
+
+### [16] UI Redesign — Step 3: Real Book Covers in Catalog & Book Detail Pages
+- **Tamamlanan İşlemler:**
+  - `js/utils.js` içine ortak `createEl`, `createBookCoverFallback`, `createBookCoverFrame` (doğal boyutlu `width`/`height`, ekran dışı `loading="lazy"`, ilk kart/detay kapağında `fetchpriority="high"`, döngüye girmeyen tek-seferlik `{ once: true }` hata yakalayıcısı) ve `createAvailabilityIndicator` (düşük doygunluklu durum noktası + metin) yardımcıları eklendi.
+  - `js/pages/catalog.js` yatay kapak-solda / bilgi-sağda 3 sütunlu kart düzenine ve ekran okuyucu için disambigüe edilmiş `Künyeyi incele — <Kitap Adı>` bağlantılarına güncellendi.
+  - `js/pages/bookDetail.js` gerçek kapaklı künye görünümüne geçirildi ve kitap seçilmemiş / bulunamayan durum mesajlarından `?id=` teknik uygulama ayrıntıları kaldırıldı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/utils.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile 22 kitabın gerçek kapak render'ı, `fetchpriority` / `loading="lazy"` öznitelikleri, görsel hata durumunda nötr yer tutucuya düşüş, `"wallerstein"` araması (2 kitap), `"Tarih"` filtresi (6 kitap) ve `bookDetail.js` boş/geçersiz/müsait/stoksuz senaryoları doğrulandı (`ALL_REDESIGN_STEP_3_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Update catalog and book detail pages with real book covers` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -252,7 +262,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **UI Redesign — Step 3:** `js/pages/catalog.js` ve `js/pages/bookDetail.js` modüllerinin gerçek kapak görselleri (`getBookCoverMeta`, `object-fit: contain`, `loading="lazy"`, hata durumunda sade nötr yer tutucu), yatay 3 sütunlu katalog kart düzeni, düşük doygunluklu müsaitlik noktası ve teknik detay içermeyen boş kitap seçim ekranı için güncellenmesi.
+- **Sıradaki Görev:** **UI Redesign — Step 4 (Phase 8 — Borrowing System):** `js/pages/membership.js` üzerinde kitap ödünç alma formunun geliştirilmesi (`?bookId=` URL ön seçimi, varsayılan 14 günlük tarih hesabı, canlı stoklu kitap listesi, stok/üye/mükerrer ödünç kuralları ve `loans.html` bağlantılı başarı geri bildirimi).
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -261,6 +271,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Apply burgundy warm-stone glass design system and shared layout`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 2 push'landı)
+- **Son Başarılı Commit:** `Update catalog and book detail pages with real book covers`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 3 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

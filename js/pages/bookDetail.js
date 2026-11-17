@@ -1,32 +1,16 @@
 /**
  * Page controller for book.html (Book Details).
  * Reads the ?id= URL query parameter, displays full bibliographic details
- * and live availability, handles missing/invalid IDs gracefully, and routes
- * available books to membership.html?bookId=...
+ * with the verified book cover, handles missing/invalid IDs gracefully without
+ * exposing technical URL details, and routes available books to membership.html?bookId=...
  */
 import { initializeLibraryService, getBookById } from "../libraryService.js";
-import { getQueryParam } from "../utils.js";
-
-function createEl(tag, className, textContent = "") {
-  const el = document.createElement(tag);
-  if (className) {
-    el.className = className;
-  }
-  if (textContent !== "") {
-    el.textContent = textContent;
-  }
-  return el;
-}
-
-function getBookInitials(title) {
-  const words = String(title ?? "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) return "KT";
-  if (words.length === 1) return words[0].slice(0, 2).toLocaleUpperCase("tr-TR");
-  return (words[0][0] + words[1][0]).toLocaleUpperCase("tr-TR");
-}
+import {
+  createEl,
+  createBookCoverFrame,
+  createAvailabilityIndicator,
+  getQueryParam,
+} from "../utils.js";
 
 function createMetaRow(label, value) {
   const item = createEl("div", "book-meta-item");
@@ -43,13 +27,13 @@ function showBookError(elements, bookId) {
   elements.errorState.hidden = false;
 
   if (!bookId || !bookId.trim()) {
-    elements.errorTitle.textContent = "Kitap Seçilmedi";
+    elements.errorTitle.textContent = "Henüz bir kitap seçilmedi";
     elements.errorMessage.textContent =
-      "Kitap künyesini görüntülemek için katalogdan bir kitap seçin (URL üzerinde ?id=... parametresi gereklidir).";
+      "Kitap künyesini görüntülemek için katalogdan bir kitap seçin.";
   } else {
-    elements.errorTitle.textContent = "Kitap Bulunamadı";
+    elements.errorTitle.textContent = "Kitap bulunamadı";
     elements.errorMessage.textContent =
-      `"${bookId.trim()}" kimliğine sahip bir kitap kütüphane koleksiyonunda bulunamadı.`;
+      "Seçilen kitap kütüphane koleksiyonunda bulunamadı. Lütfen katalogdan geçerli bir kitap seçin.";
   }
 }
 
@@ -60,28 +44,18 @@ function renderBookDetail(elements, book) {
 
   const layout = createEl("div", "book-detail-layout");
 
-  // Left visual cover block
-  const cover = createEl("div", "book-detail-cover");
-  cover.setAttribute("aria-hidden", "true");
-  cover.append(
-    createEl("span", "book-cover-category", book.category),
-    createEl("span", "book-cover-monogram", getBookInitials(book.title)),
-    createEl("span", "book-cover-year", `${book.publicationYear} · ${book.language}`)
-  );
+  const coverFrame = createBookCoverFrame(book, {
+    frameClass: "book-cover-frame book-detail-cover-frame",
+    lazy: false,
+    highPriority: true,
+  });
 
-  // Right bibliographic content block
   const info = createEl("div", "book-detail-info");
 
   const badges = createEl("div", "book-detail-badges");
   badges.append(
     createEl("span", "badge badge-neutral", book.category),
-    createEl(
-      "span",
-      `badge ${book.isAvailable ? "badge-success" : "badge-danger"}`,
-      book.isAvailable
-        ? `Müsait (${book.availableCopies}/${book.totalCopies} Nüsha)`
-        : `Müsait Değil (0/${book.totalCopies} Nüsha)`
-    )
+    createAvailabilityIndicator(book, true)
   );
 
   const titleEl = createEl("h2", "book-detail-title", book.title);
@@ -104,7 +78,7 @@ function renderBookDetail(elements, book) {
 
   const actions = createEl("div", "book-detail-actions");
   if (book.isAvailable) {
-    const borrowLink = createEl("a", "btn btn-accent", "Ödünç Al");
+    const borrowLink = createEl("a", "btn btn-primary", "Ödünç Al");
     borrowLink.href = `membership.html?bookId=${encodeURIComponent(book.id)}`;
     actions.appendChild(borrowLink);
   } else {
@@ -115,7 +89,7 @@ function renderBookDetail(elements, book) {
     actions.appendChild(disabledBtn);
   }
 
-  const backBtn = createEl("a", "btn btn-secondary", "Kataloğa Dön");
+  const backBtn = createEl("a", "btn btn-secondary", "Kataloğa dön");
   backBtn.href = "index.html";
   actions.appendChild(backBtn);
 
@@ -132,7 +106,7 @@ function renderBookDetail(elements, book) {
   }
 
   info.appendChild(actions);
-  layout.append(cover, info);
+  layout.append(coverFrame, info);
   elements.container.replaceChildren(layout);
 }
 

@@ -1,14 +1,19 @@
 /**
  * Page controller for index.html (Book Catalog).
- * Renders dynamic book cards, catalog statistics, live search, category filter,
- * sorting, and empty-state feedback using safe DOM manipulation.
+ * Renders horizontal 3-column book cards with verified local covers, catalog
+ * statistics, live search, category filter, sorting, and empty-state feedback.
  */
 import {
   initializeLibraryService,
   getBooksWithAvailability,
   getBookCategories,
 } from "../libraryService.js";
-import { normalizeTurkishText } from "../utils.js";
+import {
+  createEl,
+  createBookCoverFrame,
+  createAvailabilityIndicator,
+  normalizeTurkishText,
+} from "../utils.js";
 
 const state = {
   books: [],
@@ -16,31 +21,6 @@ const state = {
   category: "all",
   sortBy: "title-asc",
 };
-
-function createEl(tag, className, textContent = "") {
-  const el = document.createElement(tag);
-  if (className) {
-    el.className = className;
-  }
-  if (textContent !== "") {
-    el.textContent = textContent;
-  }
-  return el;
-}
-
-function getBookInitials(title) {
-  const words = String(title ?? "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) {
-    return "KT";
-  }
-  if (words.length === 1) {
-    return words[0].slice(0, 2).toLocaleUpperCase("tr-TR");
-  }
-  return (words[0][0] + words[1][0]).toLocaleUpperCase("tr-TR");
-}
 
 function renderCatalogStats(container, books) {
   if (!container) {
@@ -122,35 +102,23 @@ function filterAndSortBooks(books, { query, category, sortBy }) {
   return sorted;
 }
 
-function createBookCard(book) {
+function createBookCard(book, index) {
   const article = createEl("article", "book-card");
+  const detailUrl = `book.html?id=${encodeURIComponent(book.id)}`;
 
-  // CSS-based book cover placeholder (no fragile external cover APIs)
-  const cover = createEl("div", "book-cover");
-  cover.setAttribute("aria-hidden", "true");
-  cover.append(
-    createEl("span", "book-cover-category", book.category),
-    createEl("span", "book-cover-monogram", getBookInitials(book.title)),
-    createEl("span", "book-cover-year", String(book.publicationYear))
-  );
+  const mainArea = createEl("div", "book-card-main");
+  const coverFrame = createBookCoverFrame(book, {
+    frameClass: "book-cover-frame",
+    lazy: index >= 6,
+    highPriority: index === 0,
+  });
 
   const body = createEl("div", "book-card-body");
-
-  const badgesRow = createEl("div", "book-card-badges");
-  const categoryBadge = createEl("span", "badge badge-neutral", book.category);
-  const availabilityText = book.isAvailable
-    ? `Müsait (${book.availableCopies}/${book.totalCopies})`
-    : `Tükendi (0/${book.totalCopies})`;
-  const availabilityBadge = createEl(
-    "span",
-    `badge ${book.isAvailable ? "badge-success" : "badge-danger"}`,
-    availabilityText
-  );
-  badgesRow.append(categoryBadge, availabilityBadge);
+  const categoryEl = createEl("span", "book-card-category", book.category);
 
   const titleHeading = createEl("h3", "book-card-title");
   const titleLink = createEl("a", "book-card-title-link", book.title);
-  titleLink.href = `book.html?id=${encodeURIComponent(book.id)}`;
+  titleLink.href = detailUrl;
   titleHeading.appendChild(titleLink);
 
   const authorText = createEl("p", "book-card-author", book.author);
@@ -160,14 +128,24 @@ function createBookCard(book) {
     `${book.publisher} · ${book.pageCount} sayfa · ${book.language}`
   );
 
-  body.append(badgesRow, titleHeading, authorText, metaText);
+  const statusRow = createEl("div", "book-card-status-row");
+  statusRow.appendChild(createAvailabilityIndicator(book, false));
+
+  body.append(categoryEl, titleHeading, authorText, metaText, statusRow);
+  mainArea.append(coverFrame, body);
 
   const footer = createEl("div", "book-card-footer");
-  const detailBtn = createEl("a", "btn btn-primary btn-block", "Künyeyi İncele");
-  detailBtn.href = `book.html?id=${encodeURIComponent(book.id)}`;
-  footer.appendChild(detailBtn);
+  const actionLink = createEl("a", "book-card-action");
+  actionLink.href = detailUrl;
+  actionLink.setAttribute("aria-label", `Künyeyi incele — ${book.title}`);
 
-  article.append(cover, body, footer);
+  const actionLabel = createEl("span", "", "Künyeyi incele");
+  const actionArrow = createEl("span", "", "→");
+  actionArrow.setAttribute("aria-hidden", "true");
+  actionLink.append(actionLabel, actionArrow);
+  footer.appendChild(actionLink);
+
+  article.append(mainArea, footer);
   return article;
 }
 
@@ -179,7 +157,7 @@ function renderCatalog(elements) {
     elements.emptyState.hidden = false;
   } else {
     elements.emptyState.hidden = true;
-    const cards = visibleBooks.map(createBookCard);
+    const cards = visibleBooks.map((book, index) => createBookCard(book, index));
     elements.bookGrid.replaceChildren(...cards);
   }
 

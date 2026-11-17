@@ -1,9 +1,14 @@
 /* ==========================================================================
    CEN227 Library Management System - Responsive Stylesheet
-   Breakpoints for tablet (<= 960px) and mobile (<= 640px).
+   Breakpoints for medium laptops/tablets (<= 1080px), tablets (<= 780px),
+   and mobile viewports (<= 640px).
    ========================================================================== */
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .controls-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -11,6 +16,14 @@
   .control-search,
   .control-actions {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 
   .forms-layout {
@@ -21,8 +34,8 @@
     grid-template-columns: 1fr;
   }
 
-  .book-detail-cover {
-    min-height: 200px;
+  .book-detail-cover-frame {
+    max-width: 240px;
   }
 }
 
@@ -31,15 +44,21 @@
     padding-inline: var(--space-md);
   }
 
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
+  .page-content {
+    padding-block: var(--space-lg);
   }
 
   .nav-list {
     width: 100%;
+    gap: 0.3rem;
   }
 
+  .nav-link {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.86rem;
+  }
+
+  .book-grid,
   .controls-grid,
   .controls-grid-compact,
   .form-row,
@@ -47,8 +66,9 @@
     grid-template-columns: 1fr;
   }
 
-  .page-hero h1 {
-    font-size: 1.5rem;
+  .book-card-main {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 0.85rem;
   }
 
   .footer-inner {

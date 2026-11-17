@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CEN227 Kütüphane Yönetim Sistemi — Ödünç alınan kitapların kayıt tablosu, durum takibi ve kitap iade işlemleri.">
   <title>Ödünç Kayıtları | Kütüphane Yönetim Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Kütüphane Yönetim Sistemi Ana Sayfa">
-        <span class="brand-badge" aria-hidden="true">KYS</span>
-        <div class="brand-text">
-          <span class="brand-title">Kütüphane Yönetim Sistemi</span>
-          <span class="brand-subtitle">CEN227 Akademik Koleksiyon</span>
-        </div>
+      <a href="index.html" class="brand">
+        <span class="brand-title">Kütüphane Yönetim Sistemi</span>
       </a>
 
       <nav class="main-nav" aria-label="Ana Navigasyon">
@@ -30,14 +31,14 @@
     </div>
   </header>
 
-  <main class="container page-content">
+  <main id="main-content" class="container page-content">
     <div id="storage-warning-banner" class="alert-banner alert-error" role="alert" hidden></div>
 
     <section class="page-hero" aria-labelledby="loans-page-title">
       <div class="page-hero-content">
         <h1 id="loans-page-title">Ödünç Kayıtları</h1>
         <p class="page-subtitle">
-          Kütüphanede gerçekleştirilen tüm ödünç işlemlerini görüntüleyin, duruma göre filtreleyin ve aktif ödünçlerin iade işlemlerini tamamlayın.
+          Ödünç işlemlerini takip edin ve iadeleri yönetin.
         </p>
       </div>
       <div id="loans-summary" class="stats-bar" aria-label="Ödünç İstatistikleri"></div>
@@ -87,13 +88,17 @@
           </thead>
           <tbody id="loans-table-body" aria-live="polite"></tbody>
         </table>
-      </div>
 
-      <div id="loans-empty-state" class="empty-state" hidden>
-        <h3>Gösterilecek ödünç kaydı bulunamadı</h3>
-        <p>Seçilen filtreye uygun kayıt yok veya henüz kitap ödünç alma işlemi gerçekleştirilmemiş.</p>
-        <div class="empty-state-actions">
-          <a href="membership.html" class="btn btn-primary">Yeni Ödünç İşlemi Başlat</a>
+        <div id="loans-empty-state" class="empty-state empty-state-inline" hidden>
+          <svg class="empty-state-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <h3>Henüz ödünç kaydı yok</h3>
+          <p>Seçilen filtreye uygun kayıt yok veya ödünç aldığınız kitaplar burada listelenir.</p>
+          <div class="empty-state-actions">
+            <a href="membership.html" class="text-action-link">Ödünç işlemlerine git &rarr;</a>
+          </div>
         </div>
       </div>
     </section>

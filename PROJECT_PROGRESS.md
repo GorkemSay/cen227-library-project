@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 1b Tamamlandı (22 Kitaplık Koleksiyon & Doğrulanmış Kapaklar Hazır)
-- **Son Tamamlanan Görev:** UI Redesign — Step 1b: 8 yeni tarih/sosyoloji kitabının (`book-015`..`book-022`), doğrulanmış Türkçe baskı kapaklarının ve mevcut `LocalStorage` verilerini bozmadan yeni kitapları ekleyen güvenli `loadBooks()` birleştirmesinin tamamlanması
-- **Bir Sonraki Görev:** UI Redesign — Step 2: Ortak bordo/taş cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), Google Fonts (`Instrument Serif` + `Inter`) yüklemesinin ve dört HTML sayfasındaki sadeleştirilmiş üst menü / alt bilgi yapısının uygulanması *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Toplam 22 kitabın tamamı gerçek baskı kapaklarıyla yerel projeye eklendi. Sıradaki adımda ortak bordo/taş cam tasarım sistemine geçilecek.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 2 Tamamlandı (Ortak Bordo/Taş Cam Tasarım Sistemi & HTML Yapısı Hazır)
+- **Son Tamamlanan Görev:** UI Redesign — Step 2: `#702D38` bordo + sıcak taş/bej cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), Türkçe destekli `Instrument Serif` + `Inter` tipografisinin ve dört HTML sayfasındaki sadeleştirilmiş üst menü / alt bilgi / panel yapısının uygulanması
+- **Bir Sonraki Görev:** UI Redesign — Step 3: Katalog (`js/pages/catalog.js`) ve Kitap Künyesi (`js/pages/bookDetail.js`) sayfalarının yeni yatay kart düzeni, gerçek kapak görselleri (`object-fit: contain`), hata toleranslı kapak yer tutucusu ve teknik detay içermeyen boş seçim görünümüyle güncellenmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Ortak tasarım sistemi tüm 4 sayfaya uygulandı ve GitHub'a gönderildi. Sıradaki adımda katalog kartları ve kitap künyesi sayfası gerçek kapak sistemine geçirilecek.
 
 ---
 
@@ -195,7 +195,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `assets/covers/book-015.jpg` .. `book-022.jpg` (Oluşturuldu)
   - `js/data/books.js`, `js/storage.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
 - **Test Durumu:** Tüm 8 kapak görseli `read_file` ile görsel olarak doğrulandı; 22 benzersiz ID/ISBN/kapak kontrolü, eski-14-kitaplı LocalStorage ekleme testi, bozuk veri koruma testi (`ALL_22_BOOKS_TESTS_PASSED`) ve üyelik testleri (`ALL_STEP_7_MEMBERSHIP_TESTS_PASSED`) geçti.
-- **Git Commit Bilgisi:** `Add 8 history and sociology books with verified covers` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `8718352` (`Add 8 history and sociology books with verified covers`) — `origin/main` üzerine push'landı.
+
+### [15] UI Redesign — Step 2: Burgundy & Warm Stone Glass Design System & Shared HTML Layout
+- **Tamamlanan İşlemler:**
+  - Dört HTML sayfasında (`index.html`, `book.html`, `membership.html`, `loans.html`) Google Fonts üzerinden Türkçe destekli (`latin-ext` + `latin`) `Instrument Serif` ve `Inter` fontları bağlandı; skip-link erişilebilirlik bağlantısı eklendi; üst menüden `KYS` monogramı ve alt başlık kaldırılarak yalnızca bordo serif `Kütüphane Yönetim Sistemi` başlığı bırakıldı; `membership.html` içindeki `Bölüm 1`/`Bölüm 2` rozetleri kaldırıldı.
+  - `css/style.css` ve `css/responsive.css` dosyaları `#702D38` kırık koyu bordo ana vurgu, sıcak taş/bej zemin (`#EFE7DC`), önceden bulanıklaştırılmış kütüphane arka plan katmanı (`assets/backgrounds/library-bg.jpg`), `@supports (backdrop-filter: blur(10px))` kontrollü cam yüzeyler + opak fallback, yüksek opaklıklı form/tablo alanları, ayrı anlamsal durum renkleri (yeşil/turuncu/kırmızı), `:focus-visible` odak halkaları ve 3→2→1 sütun duyarlı kırılımlarla yeniden düzenlendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `index.html`, `book.html`, `membership.html`, `loans.html` (Güncellendi)
+  - `css/style.css`, `css/responsive.css` (Güncellendi)
+  - `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** 4 HTML dosyasındaki gereksiz rozet/başlıkların kaldırıldığı ve tüm varlık yollarının geçerli olduğu Python kontrolüyle; mevcut işlevlerin kırılmadığı ise `ALL_22_BOOKS_TESTS_PASSED`, `ALL_STEP_7_MEMBERSHIP_TESTS_PASSED` ve `ALL_STEP_6_BOOK_DETAIL_TESTS_PASSED` ile doğrulandı.
+- **Git Commit Bilgisi:** `Apply burgundy warm-stone glass design system and shared layout` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -223,6 +234,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
    - `assets/covers/` altında saklanan kapak görselleri harici internet aramasına gerek kalmadan yüklenir ve `width`/`height` öznitelikleriyle CLS (kayma) önlenir.
    - Daha önce uygulamayı açmış kullanıcılarda `cen227_library_books` anahtarı `coverImage` alanı olmadan kaydedilmiş olabileceğinden, `getBookCoverMeta(book)` kapak bilgisini `book.id` üzerinden `INITIAL_BOOKS` ile eşleştirir; böylece LocalStorage sıfırlanmaz.
 
+7. **Bordo / Taş Cam Tasarım Sistemi (UI Redesign Step 2 Kararı):**
+   - Başlıklarda `Instrument Serif` (`font-weight: 400`, `latin-ext` Türkçe karakter destekli), arayüz metinlerinde `Inter` (`font-size` `rem` birimli) tercih edildi.
+   - Büyük alanlarda çok katmanlı runtime blur performansı bozacağından arka plan görseli önceden bulanıklaştırıldı; cam paneller `@supports (backdrop-filter: blur(10px))` ile kontrollü şeffaflık ve desteklemeyen tarayıcılar için sıcak opak yüzey fallback'i ile tanımlandı. Form kontrolleri yüksek okunabilirlik için opak tutuldu.
+
 ---
 
 ## 5. Known Issues & Limitations
@@ -237,7 +252,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **UI Redesign — Step 2:** Ortak bordo/taş cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), `Instrument Serif` + `Inter` fontlarının ve 4 HTML sayfasındaki sadeleştirilmiş header/footer yapısının uygulanması. *(Ardından Step 3: Katalog & Kitap Künyesi gerçek kapaklı kartlar; Step 4: Üyelik & Ödünç + Phase 8; Step 5: Ödünç Kayıtları + Phase 9; Step 6: Tarayıcı ve erişilebilirlik doğrulaması.)*
+- **Sıradaki Görev:** **UI Redesign — Step 3:** `js/pages/catalog.js` ve `js/pages/bookDetail.js` modüllerinin gerçek kapak görselleri (`getBookCoverMeta`, `object-fit: contain`, `loading="lazy"`, hata durumunda sade nötr yer tutucu), yatay 3 sütunlu katalog kart düzeni, düşük doygunluklu müsaitlik noktası ve teknik detay içermeyen boş kitap seçim ekranı için güncellenmesi.
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -246,6 +261,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Add 8 history and sociology books with verified covers`
-- **Son Başarılı Push:** `main` → `origin/main` (22 kitaplık katalog ve kapaklar push'landı)
+- **Son Başarılı Commit:** `Apply burgundy warm-stone glass design system and shared layout`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 2 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

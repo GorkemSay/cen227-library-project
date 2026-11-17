@@ -16,6 +16,14 @@
   .forms-layout {
     grid-template-columns: 1fr;
   }
+
+  .book-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .book-detail-cover {
+    min-height: 200px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -34,7 +42,8 @@
 
   .controls-grid,
   .controls-grid-compact,
-  .form-row {
+  .form-row,
+  .book-meta-list {
     grid-template-columns: 1fr;
   }
 

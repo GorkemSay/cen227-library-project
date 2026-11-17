@@ -28,7 +28,7 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 5 Completed (Dynamic Book Catalog) — Next: Phase 6 (Book Details).  
+> **Current Stage:** Phase 6 Completed (Book Details & URL Parameter Navigation) — Next: Phase 7 (Membership Registration).  
 > Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
 
 ### Completed
@@ -39,9 +39,10 @@ The application consists of four interconnected pages required by the assignment
 - [x] Base CSS styling (`css/style.css`, `css/responsive.css`) and modular ES6 JavaScript entry points
 - [x] Centralized data models (`Book`, `Member`, `Loan`), 14-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 - [x] Dynamic book catalog with real-time search, category filter, sorting, and live availability (`index.html`)
+- [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
 
 ### Planned / In Progress
-- [ ] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
+- [ ] Member registration form with client-side validation and duplicate email prevention (`membership.html`)
 - [ ] Dynamic book catalog with real-time search, category filter, and sorting
 - [ ] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status
 - [ ] Member registration form with client-side validation and duplicate email prevention

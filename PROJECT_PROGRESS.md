@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 5 — Book Catalog (Tamamlandı) → Phase 6 — Book Details (Sırada)
-- **Son Tamamlanan Görev:** Phase 5: `index.html` katalog sayfası dinamik kart listeleme, canlı arama, kategori filtreleme, sıralama ve CSS kapak yer tutucularının geliştirilmesi (`js/pages/catalog.js` & `css/style.css`)
-- **Bir Sonraki Görev:** Phase 6 — Book Details: `book.html` kitap künyesi sayfasının URL'den `?id=` parametresi okuyarak detayları göstermesi, geçersiz ID hata yönetimi ve `membership.html?bookId=...` yönlendirmesinin geliştirilmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Dinamik kitap kataloğu tüm arama, filtreleme ve sıralama işlevleriyle hazır. Sıradaki fazda kitap detay sayfası geliştirilecek.
+- **Aktif Geliştirme Aşaması:** Phase 6 — Book Details (Tamamlandı) → Phase 7 — Membership (Sırada)
+- **Son Tamamlanan Görev:** Phase 6: `book.html` kitap künyesi sayfasının URL `?id=` okuma, tam bibliyografik görünüm, geçersiz ID hata yönetimi ve `membership.html?bookId=...` yönlendirmesinin geliştirilmesi (`js/pages/bookDetail.js`, `css/style.css`, `css/responsive.css`)
+- **Bir Sonraki Görev:** Phase 7 — Membership: `membership.html` üzerindeki yeni üyelik oluşturma formu, HTML5 + JS alan doğrulama, tekrarlı e-posta engeli ve kayıtlı üye rehberinin geliştirilmesi (`js/pages/membership.js`) *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Katalog ve kitap künyesi sayfaları tamamlandı ve sayfalar arası URL veri aktarımı aktif hale getirildi. Sıradaki fazda üyelik kayıt formu geliştirilecek.
 
 ---
 
@@ -141,6 +141,19 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ortamıyla 14 kitap render'ı, `book.html?id=...` link üretimi, canlı arama, kategori filtresi, sıralama, boş durum gösterimi ve sıfırlama doğrulandı (`ALL_STEP_5_CATALOG_TESTS_PASSED`).
 - **Git Commit Bilgisi:** `Build dynamic catalog page with search, filtering, and sorting` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
+### [11] Phase 6 — Book Details (`book.html`)
+- **Tamamlanan İşlemler:**
+  - `js/pages/bookDetail.js` içinde URL `?id=` parametresi okunarak seçilen kitabın 10 bibliyografik alanı (`<dl>`), açıklaması, CSS kapak yer tutucusu ve canlı müsaitlik durumu dinamik olarak render edildi.
+  - Eksik veya geçersiz `?id=` parametresi geldiğinde uygulamanın çökmeden açıklayıcı hata durumunu (`#book-error-state`) göstermesi sağlandı.
+  - Kitap müsaitse `membership.html?bookId=...` yönlendirmesi; müsait değilse pasif buton ve bilgilendirme notu eklendi.
+  - `css/style.css` ve `css/responsive.css` içine iki sütunlu kitap künyesi yerleşimi ve mobil kırılım eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/pages/bookDetail.js` (Güncellendi)
+  - `css/style.css`, `css/responsive.css` (Güncellendi)
+  - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile boş ID, geçersiz ID (`book-999`), müsait kitap (`book-001` → `membership.html?bookId=book-001`) ve stoksuz kitap (`book-005` → pasif buton) senaryolarının tamamı geçti (`ALL_STEP_6_BOOK_DETAIL_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Implement book detail page and URL navigation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+
 ---
 
 ## 4. Technical Decisions
@@ -177,7 +190,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 6 — Book Details:** `js/pages/bookDetail.js` ve ilgili CSS stilleriyle `book.html?id=...` sayfasının geliştirilmesi (URL parametre okuma, tam künye tablosu/alanları, geçersiz ID hata görünümü, müsaitlik durumuna göre "Ödünç Al" butonu). *(Öncesinde Phase 5 değişiklikleri için Git commit/push önerildi.)*
+- **Sıradaki Görev:** **Phase 7 — Membership:** `membership.html` sayfasının 1. bölümü olan yeni üyelik oluşturma formunun, alan bazlı doğrulama mesajlarının, tekrarlı e-posta kontrolünün ve kayıtlı üye seçici rehberinin (`js/pages/membership.js`) geliştirilmesi.
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -186,6 +199,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Build dynamic catalog page with search, filtering, and sorting`
-- **Son Başarılı Push:** `main` → `origin/main` (Phase 5 tamamlandı ve push'landı)
+- **Son Başarılı Commit:** `Implement book detail page and URL navigation`
+- **Son Başarılı Push:** `main` → `origin/main` (Phase 6 tamamlandı ve push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

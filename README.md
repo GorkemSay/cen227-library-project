@@ -28,7 +28,7 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 7 Completed (Membership Registration & Validation) — Next: Phase 8 (Borrowing System).  
+> **Current Stage:** Phase 8 Completed (Book Borrowing System & Warm Burgundy UI Redesign Steps 1–4) — Next: Phase 9 (Loan Records & Returns).  
 > Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
 
 ### Completed
@@ -36,20 +36,16 @@ The application consists of four interconnected pages required by the assignment
 - [x] Local Git repository initialization and private GitHub repository setup
 - [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and base project documentation (`README.md`)
 - [x] Semantic HTML5 skeleton and shared navigation across all four pages (`index.html`, `book.html`, `membership.html`, `loans.html`)
-- [x] Base CSS styling (`css/style.css`, `css/responsive.css`) and modular ES6 JavaScript entry points
+- [x] Warm stone & burgundy glass design system (`css/style.css`, `css/responsive.css`) with verified local book covers under `assets/covers/`
 - [x] Centralized data models (`Book`, `Member`, `Loan`), 22-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 - [x] Dynamic book catalog with real-time search, category filter, sorting, and live availability (`index.html`)
 - [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
 - [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)
+- [x] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, default 14-day due date, and duplicate active loan prevention (`membership.html`)
 
 ### Planned / In Progress
-- [ ] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, and duplicate active loan prevention (`membership.html`)
-- [ ] Dynamic book catalog with real-time search, category filter, and sorting
-- [ ] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status
-- [ ] Member registration form with client-side validation and duplicate email prevention
-- [ ] Book borrowing workflow with member verification, stock checks, and duplicate active loan prevention
-- [ ] Loan records table with automatic overdue calculation, status filtering, sorting, and return handling
-- [ ] Responsive academic UI design (desktop, tablet, and mobile viewports)
+- [ ] Loan records table with automatic overdue calculation, status filtering, sorting, and return handling (`loans.html`)
+- [ ] Full browser & multi-viewport verification (desktop, laptop, tablet, mobile) and final documentation screenshots
 
 ---
 

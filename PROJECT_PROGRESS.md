@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 3 Tamamlandı (Katalog & Kitap Künyesi Gerçek Kapaklarla Hazır)
-- **Son Tamamlanan Görev:** UI Redesign — Step 3: `js/utils.js` içine ortak kapak/müsaitlik bileşenlerinin eklenmesi, `js/pages/catalog.js` yatay 3 sütunlu gerçek kapaklı kart düzeni ve `js/pages/bookDetail.js` yeni künye & teknik jargon içermeyen boş durum görünümünün uygulanması
-- **Bir Sonraki Görev:** UI Redesign — Step 4 (Phase 8 — Borrowing System): `membership.html` üzerindeki kitap ödünç alma formunun geliştirilmesi (`?bookId=` otomatik kitap seçimi, bugünün tarihi + 14 gün varsayılan iade tarihi, stok/üye/mükerrer ödünç kontrolleri ve `loans.html` yönlendirmeli geri bildirim) *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Katalog ve kitap künyesi sayfaları 22 kitaplık gerçek kapaklı koleksiyonla güncellendi. Sıradaki adımda ödünç alma formu (`Phase 8`) tamamlanacak.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 4 / Phase 8 Tamamlandı (Üyelik & Ödünç Alma Tamamlandı) → Phase 9 — Loan Records (Sırada)
+- **Son Tamamlanan Görev:** UI Redesign — Step 4 (Phase 8): `membership.html` üzerindeki kitap ödünç alma formunun, `?bookId=` otomatik seçiminin, varsayılan 14 günlük tarih hesabının, canlı stoklu seçicinin ve tüm iş/doğrulama kurallarının geliştirilmesi (`js/pages/membership.js`)
+- **Bir Sonraki Görev:** UI Redesign — Step 5 (Phase 9 — Loan Records): `loans.html` üzerinde dinamik ödünç kayıt tablosu, durum filtreleme (`Aktif`, `Gecikmiş`, `İade Edildi`), tarih sıralaması, tek tıkla iade işlemi, boş durum ve mobil uyumlu tablo düzeninin geliştirilmesi (`js/pages/loans.js`, `css/style.css`, `css/responsive.css`) *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Katalog, kitap künyesi, üyelik oluşturma ve kitap ödünç alma akışları uçtan uca tamamlandı ve doğrulandı. Sıradaki adımda ödünç kayıtları ve iade yönetimi hayata geçirilecek.
 
 ---
 
@@ -216,7 +216,16 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `js/utils.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile 22 kitabın gerçek kapak render'ı, `fetchpriority` / `loading="lazy"` öznitelikleri, görsel hata durumunda nötr yer tutucuya düşüş, `"wallerstein"` araması (2 kitap), `"Tarih"` filtresi (6 kitap) ve `bookDetail.js` boş/geçersiz/müsait/stoksuz senaryoları doğrulandı (`ALL_REDESIGN_STEP_3_TESTS_PASSED`).
-- **Git Commit Bilgisi:** `Update catalog and book detail pages with real book covers` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `0295689` (`Update catalog and book detail pages with real book covers`) — `origin/main` üzerine push'landı.
+
+### [17] UI Redesign — Step 4 / Phase 8: Book Borrowing Workflow (`membership.html` Bölüm 2)
+- **Tamamlanan İşlemler:**
+  - `js/pages/membership.js` içine kitap seçicisini canlı müsaitlik sayılarıyla dolduran (`book-005` gibi stoksuz kitapları `disabled` işaretleyen), URL `?bookId=` parametresiyle gelen kitabı otomatik seçen ve bugünün tarihi + 14 gün son iade tarihini ayarlayan ödünç alma akışı eklendi.
+  - Alan bazlı doğrulama, geçersiz üye engeli, tarih sırası kontrolü, tekrarlı aktif ödünç engeli, başarı sonrası `loans.html` bağlantılı geri bildirim ve kitap seçicisinde anlık stok düşüşü sağlandı; ortak `createEl` yardımcısı `js/utils.js`'ten kullanıldı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/pages/membership.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile `?bookId=book-015` ön seçimi, üye kaydı (`MEM-1003`), geçersiz üye/tarih reddi, başarılı ödünç (`LOAN-2004`) sonrası stok `2/2 → 1/2` düşüşü, aynı kitabın ikinci kez alınmasının engellenmesi ve stoksuz/geçersiz URL kitap uyarısı doğrulandı (`ALL_STEP_4_BORROWING_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Implement book borrowing workflow and URL preselection` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -262,7 +271,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **UI Redesign — Step 4 (Phase 8 — Borrowing System):** `js/pages/membership.js` üzerinde kitap ödünç alma formunun geliştirilmesi (`?bookId=` URL ön seçimi, varsayılan 14 günlük tarih hesabı, canlı stoklu kitap listesi, stok/üye/mükerrer ödünç kuralları ve `loans.html` bağlantılı başarı geri bildirimi).
+- **Sıradaki Görev:** **UI Redesign — Step 5 (Phase 9 — Loan Records):** `js/pages/loans.js` ve ilgili tablo/mobil stillerinin geliştirilmesi (dinamik ödünç kayıt tablosu, durum filtreleme, tarihe göre sıralama, tek tıkla iade işlemi, boş durum görünümü ve dar ekran uyumu).
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -271,6 +280,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Update catalog and book detail pages with real book covers`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 3 push'landı)
+- **Son Başarılı Commit:** `Implement book borrowing workflow and URL preselection`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 4 / Phase 8 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

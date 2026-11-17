@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 1 Tamamlandı (Phase 7 işlevleri korunarak yeni tasarım sistemine geçiliyor)
-- **Son Tamamlanan Görev:** UI Redesign — Step 1: 14 kitap için ISBN/baskı bazlı doğrulanmış gerçek kapak görsellerinin `assets/covers/` altına kaydedilmesi, `book-013` ve `book-014` ISBN düzeltmeleri, LocalStorage-uyumlu `getBookCoverMeta` yardımcısı ve önceden bulanıklaştırılmış arka plan görseli (`assets/backgrounds/library-bg.jpg`) hazırlanması
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 1b Tamamlandı (22 Kitaplık Koleksiyon & Doğrulanmış Kapaklar Hazır)
+- **Son Tamamlanan Görev:** UI Redesign — Step 1b: 8 yeni tarih/sosyoloji kitabının (`book-015`..`book-022`), doğrulanmış Türkçe baskı kapaklarının ve mevcut `LocalStorage` verilerini bozmadan yeni kitapları ekleyen güvenli `loadBooks()` birleştirmesinin tamamlanması
 - **Bir Sonraki Görev:** UI Redesign — Step 2: Ortak bordo/taş cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), Google Fonts (`Instrument Serif` + `Inter`) yüklemesinin ve dört HTML sayfasındaki sadeleştirilmiş üst menü / alt bilgi yapısının uygulanması *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** 14 kitabın tamamının gerçek baskı kapakları görsel olarak doğrulanıp yerel varlık olarak optimize edildi. Mevcut kullanıcı LocalStorage verileri korunarak ortak tasarım sistemine geçilmeye hazır.
+- **Genel Proje Durumu:** Toplam 22 kitabın tamamı gerçek baskı kapaklarıyla yerel projeye eklendi. Sıradaki adımda ortak bordo/taş cam tasarım sistemine geçilecek.
 
 ---
 
@@ -180,7 +180,22 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `assets/backgrounds/library-bg.jpg` (Oluşturuldu)
   - `js/data/books.js`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tüm 14 kapak görseli `read_file` ile görsel olarak doğrulandı; disk varlığı ve `getBookCoverMeta` eski-LocalStorage geri dönüş testi + önceki servis/katalog testleri geçti.
-- **Git Commit Bilgisi:** `Add verified book cover assets and blurred background` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `72325ce` (`Add verified book cover assets and blurred background`) — `origin/main` üzerine push'landı.
+
+### [14] UI Redesign — Step 1b: 8 New History & Sociology Books with Verified Covers
+- **Tamamlanan İşlemler:**
+  - Kullanıcının eklediği 8 eser (`book-015`..`book-022`: *Haçlı Seferleri Tarihi*, *Bildiğimiz Dünyanın Sonu*, *Tarihsel Kapitalizm ve Kapitalist Uygarlık*, *İmparatorluk Çağı*, *Sermaye Çağı*, *Devrim Çağı*, *İslam'ın Serüveni (3 Cilt Takım)*, *Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi (4 Cilt)*) Türkçe baskı künyeleriyle `js/data/books.js` koleksiyonuna eklendi (`Tarih` ve `Sosyoloji` kategorileriyle toplam 22 kitap).
+  - Her eserin Türkçe baskı kapağı kaynağından doğrulanıp optimize edilerek `assets/covers/book-015.jpg` – `book-022.jpg` olarak kaydedildi:
+    - `book-015` (*Haçlı Seferleri Tarihi*): Selenge Yayınları resmî kitap sayfası (`selenge.com.tr`).
+    - `book-016`, `book-017` (Wallerstein — Metis Yayınları) & `book-018`, `book-019`, `book-020` (Hobsbawm — Dost Kitabevi): Open Library Covers API (ISBN eşleşmesiyle doğrulandı).
+    - `book-021` (*İslam'ın Serüveni*, Phoenix Yayınevi): Resmî dağıtımcı sayfası (`siyasalkitap.com`, 6. baskı 1. kitap görseli).
+    - `book-022` (*Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi*, Liberus Yayınları 4 Cilt Set): Resmî yayınevi set sayfası (`liberus.com.tr`).
+  - `js/storage.js` içindeki `loadBooks()` fonksiyonu, mevcut valid LocalStorage önbelleğini sıfırlamadan ve bozuk veriye dokunmadan yalnızca yeni eklenen kitap ID'lerini güvenli biçimde sona ekleyecek şekilde güncellendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `assets/covers/book-015.jpg` .. `book-022.jpg` (Oluşturuldu)
+  - `js/data/books.js`, `js/storage.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** Tüm 8 kapak görseli `read_file` ile görsel olarak doğrulandı; 22 benzersiz ID/ISBN/kapak kontrolü, eski-14-kitaplı LocalStorage ekleme testi, bozuk veri koruma testi (`ALL_22_BOOKS_TESTS_PASSED`) ve üyelik testleri (`ALL_STEP_7_MEMBERSHIP_TESTS_PASSED`) geçti.
+- **Git Commit Bilgisi:** `Add 8 history and sociology books with verified covers` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -231,6 +246,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Add verified book cover assets and blurred background`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 1 push'landı)
+- **Son Başarılı Commit:** `Add 8 history and sociology books with verified covers`
+- **Son Başarılı Push:** `main` → `origin/main` (22 kitaplık katalog ve kapaklar push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

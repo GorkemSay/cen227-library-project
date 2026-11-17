@@ -163,11 +163,32 @@ function writeCollection(key, items, label) {
 }
 
 export function loadBooks() {
-  return readOrInitializeCollection(
+  const result = readOrInitializeCollection(
     STORAGE_KEYS.BOOKS,
     () => INITIAL_BOOKS.map((book) => ({ ...book })),
     "Kitaplar"
   );
+
+  // Non-destructively append newly added catalog books to existing valid caches
+  // without resetting or overwriting existing user data or corrupted keys.
+  if (!result.ok || result.initialized) {
+    return result;
+  }
+
+  const existingIds = new Set(result.data.map((book) => book?.id));
+  const missingBooks = INITIAL_BOOKS.filter((book) => !existingIds.has(book.id)).map((book) => ({
+    ...book,
+  }));
+
+  if (missingBooks.length > 0) {
+    const merged = [...result.data, ...missingBooks];
+    const writeResult = writeCollection(STORAGE_KEYS.BOOKS, merged, "Kitaplar");
+    if (writeResult.ok) {
+      return { ...result, data: merged };
+    }
+  }
+
+  return result;
 }
 
 export function loadMembers() {

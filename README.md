@@ -37,7 +37,7 @@ The application consists of four interconnected pages required by the assignment
 - [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and base project documentation (`README.md`)
 - [x] Semantic HTML5 skeleton and shared navigation across all four pages (`index.html`, `book.html`, `membership.html`, `loans.html`)
 - [x] Base CSS styling (`css/style.css`, `css/responsive.css`) and modular ES6 JavaScript entry points
-- [x] Centralized data models (`Book`, `Member`, `Loan`), 14-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
+- [x] Centralized data models (`Book`, `Member`, `Loan`), 22-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 - [x] Dynamic book catalog with real-time search, category filter, sorting, and live availability (`index.html`)
 - [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
 - [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)

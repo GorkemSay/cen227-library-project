@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 5 / Phase 9 Tamamlandı (Ödünç Kayıtları & İade Sistemi Tamamlandı) → Phase 10–11 — Gerçek Tarayıcı & Çoklu Ekran Doğrulaması (Sırada)
-- **Son Tamamlanan Görev:** UI Redesign — Step 5 (Phase 9): `loans.html`, `css/style.css` ve `js/pages/loans.js` üzerinde dinamik ödünç kayıtları tablosu, gerçek zamanlı özet sayaçları, durum filtresi (`Aktif`, `Gecikmiş`, `İade Edildi`), tarih sıralaması, tek tıkla iade işlemi, boş durum yönetimi ve `@container` tabanlı mobil kart dönüşümünün uygulanması
-- **Bir Sonraki Görev:** UI Redesign — Step 6 (Phase 10–11 — Integration, Accessibility & Multi-Viewport Browser Verification): Tüm 4 sayfanın gerçek yerel HTTP sunucusu + tarayıcı üzerinde uçtan uca akış, görsel tutarlılık, Türkçe tipografi, kontrast ve masaüstü/tablet/mobil duyarlılık testlerinin yapılması ve ekran görüntülerinin eklenmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Dört zorunlu sayfanın (`index.html`, `book.html`, `membership.html`, `loans.html`) tüm çekirdek işlevleri ve sıcak taş–bordo cam arayüzü tamamlandı. Sıradaki adımda canlı tarayıcı ortamında uçtan uca görsel ve işlevsel doğrulama gerçekleştirilecek.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 6 / Phase 10–11 Tamamlandı (Gerçek Tarayıcı, Çoklu Ekran Doğrulaması ve Ekran Görüntüleri Tamamlandı)
+- **Son Tamamlanan Görev:** UI Redesign — Step 6 (Phase 10–11): Gerçek Google Chrome tarayıcısı (`chrome_devtools` MCP) üzerinde `http://localhost:8123` üzerinden masaüstü (`1440×900`), tablet (`768×1024`) ve mobil (`390×844` hedeflenen / `500×844` pencere genişliği) doğrulama; görsel inceleme sonucu yakalanan tablo başlığı/rozet sarma, mobil 2×2 özet ızgara ve `/favicon.ico` 404 hata düzeltmelerinin uygulanması ve 6 ekran görüntüsünün `assets/screenshots/` altına eklenmesi
+- **Bir Sonraki Görev:** **Phase 12 — Final Teslim / Kullanıcı İncelemesi:** Kullanıcı ek iyileştirme talep etmediği sürece tüm geliştirme, tasarım ve doğrulama aşamaları tamamlanmıştır.
+- **Genel Proje Durumu:** Dört sayfa (`index.html`, `book.html`, `membership.html`, `loans.html`), 22 kitaplık gerçek kapaklı koleksiyon, tarayıcı/modül testleri ve dokümantasyon tamamlanmıştır.
 
 ---
 
@@ -235,7 +235,22 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `loans.html`, `css/style.css`, `js/pages/loans.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile 3 tohum kaydının (`Aktif`, `Gecikmiş`, `İade Edildi`) sıralanması ve DOM düğümü yeniden kullanımı, durum filtresi, `LOAN-2002` iade sonrası `book-005` stoğunun `0 → 1` artışı, eksik kitap/üye referansı ve boş tablo/boş filtre durumları doğrulandı (`ALL_STEP_5_LOANS_TESTS_PASSED`), ayrıca CSS/HTML yapı kontrolü (`HTML_CSS_STRUCTURE_OK`) ve Step 3–4 regresyon testleri geçti.
-- **Git Commit Bilgisi:** `Implement loan records table, filtering, sorting, and book returns` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `aa4305f` (`Implement loan records table, filtering, sorting, and book returns`) — `origin/main` üzerine push'landı.
+
+### [19] UI Redesign — Step 6 / Phase 10–11: Real Browser E2E Verification, Visual Polish & Screenshots
+- **Tamamlanan İşlemler:**
+  - Gerçek Google Chrome tarayıcısında (`chrome_devtools` MCP) masaüstü (`1440×900`), tablet (`768×1024`) ve mobil (`390×844` hedeflenen, pencere minimum genişliği `500×844`) görünümlerde 4 sayfanın tamamı görsel ve etkileşimli olarak incelendi:
+    - Katalog araması (`"Wallerstein"` → 2 sonuç), kategori filtresi (`"Tarih"` → 6 sonuç), sıralama, sıfırlama; `book.html?id=book-015` ve geçersiz/boş parametre sayfaları (`book.html`, `book.html?id=book-999`, `membership.html?bookId=book-999`); `membership.html?bookId=book-015` ön seçimi ve boş form doğrulama hataları; `loans.html` durum/tarih filtrelemesi ve `@container` mobil kart düzeni doğrulandı.
+  - Görsel inceleme ve tarayıcı ağ günlükleriyle yakalanan üç iyileştirme uygulandı:
+    - `css/style.css`: `.data-table thead th` üzerinde `white-space: nowrap` kuralını ezen `text-wrap: balance` kaldırıldı; `.badge`, `.loan-status-cell .table-subtext` için `white-space: nowrap` ve masaüstü `.loan-member-cell` için `min-inline-size: 168px` eklendi (mobilde `min-inline-size: 0`).
+    - `css/responsive.css`: 640px altı mobil ekranlarda `.stats-bar` 2 sütunlu ızgaraya geçirildi.
+    - Tüm HTML sayfalarına (`index.html`, `book.html`, `membership.html`, `loans.html`) satır içi bordo kitap simgeli `<link rel="icon">` SVG favicon eklenerek hard-reload sırasındaki `/favicon.ico` 404 konsol hatası sıfırlandı.
+  - Doğrulanmış 6 final ekran görüntüsü `assets/screenshots/` klasörüne eklendi (`catalog-desktop.png`, `book-detail-desktop.png`, `membership-borrow-desktop.png`, `loans-desktop.png`, `catalog-mobile.png`, `loans-mobile.png`).
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `index.html`, `book.html`, `membership.html`, `loans.html`, `css/style.css`, `css/responsive.css`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+  - `assets/screenshots/*.png` (6 ekran görüntüsü eklendi)
+- **Test Durumu:** Chrome DevTools üzerinde tüm sayfalarda `0` konsol hatası/uyarısı ve tamamı `[200]`/`[304]` ağ yanıtları (40/40 katalog varlığı ve tüm 22 kitap kapağı dahil) doğrulandı; `evaluate_script` kullanıcı izni zaman aşımına takıldığı için kalıcı `localStorage` verilerini bozmamak amacıyla tarayıcı içi yeni üye/ödünç yazma akışı başlatılmadan bırakıldı ve tüm yazma/ödünç/iade kuralları JavaScriptCore (`jsc -m`) mock-DOM testleriyle (`ALL_STEP_5_LOANS_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`) son düzenlemeler sonrasında da doğrulandı.
+- **Git Commit Bilgisi:** `Complete browser verification, visual polish, and add final screenshots` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -281,8 +296,8 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **UI Redesign — Step 6 (Phase 10–11 — Browser & Responsive Verification):** Dört sayfanın yerel HTTP sunucusu ve gerçek Chrome tarayıcısı üzerinden çoklu ekran boyutlarında (masaüstü, tablet, mobil) test edilmesi, erişilebilirlik/görsel kontrolleri ve ekran görüntülerinin alınması.
-- **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
+- **Sıradaki Görev:** **Phase 12 — Final Teslim / Kullanıcı İncelemesi:** Uygulamanın tüm çekirdek özellikleri, warm stone–bordo cam arayüzü, çoklu ekran doğrulaması ve dokümantasyonu tamamlanmıştır. Yalnızca kullanıcının ek talep veya son dokunuş istemesi hâlinde yeni değişiklik yapılacaktır.
+- **Onay Durumu:** **Proje teslimata hazır.**
 
 ---
 
@@ -290,6 +305,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Implement loan records table, filtering, sorting, and book returns`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 5 / Phase 9 push'landı)
+- **Son Başarılı Commit:** `Complete browser verification, visual polish, and add final screenshots`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 6 / Phase 10–11 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

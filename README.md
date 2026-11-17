@@ -28,13 +28,13 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 9 Completed (Loan Records & Returns, Warm Burgundy UI Redesign Steps 1–5) — Next: Phase 10–11 (Full Browser & Multi-Viewport Verification).  
-> Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
+> **Current Stage:** Completed — All 4 pages, Warm Stone & Burgundy Glass UI, Real Chrome Verification, and Final Screenshots delivered.  
+> Every item listed under Completed has been implemented and verified.
 
 ### Completed
 - [x] Requirements analysis, data modeling, and layered architecture design
 - [x] Local Git repository initialization and private GitHub repository setup
-- [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and base project documentation (`README.md`)
+- [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and project documentation (`README.md`)
 - [x] Semantic HTML5 skeleton and shared navigation across all four pages (`index.html`, `book.html`, `membership.html`, `loans.html`)
 - [x] Warm stone & burgundy glass design system (`css/style.css`, `css/responsive.css`) with verified local book covers under `assets/covers/`
 - [x] Centralized data models (`Book`, `Member`, `Loan`), 22-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
@@ -43,15 +43,27 @@ The application consists of four interconnected pages required by the assignment
 - [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)
 - [x] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, default 14-day due date, and duplicate active loan prevention (`membership.html`)
 - [x] Loan records table with automatic overdue calculation, status filtering, date sorting, one-click book return handling, and container-query responsive card layout (`loans.html`)
-
-### Planned / In Progress
-- [ ] Full browser & multi-viewport verification (desktop, laptop, tablet, mobile) and final documentation screenshots
+- [x] Real Chrome browser multi-viewport verification (`1440×900`, `768×1024`, mobile `500×844` / `@media <= 640px`) and final documentation screenshots
 
 ---
 
 ## Screenshots
 
-*Application screenshots will be captured and added under `assets/screenshots/` once the functional pages and responsive UI styling are completed.*
+### Desktop (`1440×900`)
+
+| Book Catalog (`index.html`) | Book Details (`book.html`) |
+|---|---|
+| ![Book Catalog Desktop](assets/screenshots/catalog-desktop.png) | ![Book Details Desktop](assets/screenshots/book-detail-desktop.png) |
+
+| Membership & Borrowing (`membership.html`) | Loan Records (`loans.html`) |
+|---|---|
+| ![Membership and Borrowing Desktop](assets/screenshots/membership-borrow-desktop.png) | ![Loan Records Desktop](assets/screenshots/loans-desktop.png) |
+
+### Mobile View (`max-width: 640px` / `@container < 720px`)
+
+| Mobile Catalog (`index.html`) | Mobile Loan Cards (`loans.html`) |
+|---|---|
+| ![Mobile Catalog](assets/screenshots/catalog-mobile.png) | ![Mobile Loan Records](assets/screenshots/loans-mobile.png) |
 
 ---
 
@@ -73,7 +85,7 @@ cen227-library-project/
 │
 ├── js/
 │   ├── data/
-│   │   ├── books.js            # Initial dataset of 12+ books
+│   │   ├── books.js            # Initial dataset of 22 curated books with cover metadata
 │   │   └── seed.js             # Optional initial seed data for first-time initialization
 │   │
 │   ├── storage.js              # Safe LocalStorage read/write wrapper and error handling
@@ -87,7 +99,11 @@ cen227-library-project/
 │       └── loans.js            # DOM controller for loans.html
 │
 ├── assets/
-│   └── screenshots/            # Application screenshots (added in final phase)
+│   ├── backgrounds/
+│   │   └── library-bg.jpg      # Subtle pre-blurred warm library backdrop
+│   ├── covers/
+│   │   └── book-001.jpg .. book-022.jpg  # Verified real book cover images
+│   └── screenshots/            # Desktop & mobile verification screenshots
 │
 ├── README.md                   # Project documentation
 ├── PROJECT_PROGRESS.md         # Persistent development log and architectural record
@@ -163,9 +179,12 @@ The application manages three relational entities linked by unique IDs:
 
 ## Validation and Testing
 
- Verification is performed progressively across each development phase:
-- **Completed Checks:** Git/GitHub CLI environment verification, private repository provisioning, and directory/documentation structure verification.
-- **Upcoming Functional Checks (Phases 4–11):** HTML5 + JS form validation, duplicate member email prevention, invalid URL parameter (`?id=`) handling, stock exhaustion guards, duplicate active loan prevention, return recalculation, corrupted `LocalStorage` resilience, and mobile responsiveness. *(No automated test runner is used; all checks are performed via browser and module verification).*
+Verification was conducted progressively across two complementary layers:
+- **Real Chrome Browser & Network Audits (via Chrome DevTools MCP on `http://localhost:8123`):**
+  - Verified all four pages across desktop (`1440×900`), tablet (`768×1024`), and narrow mobile widths (`@media (max-width: 640px)` / `@container < 720px`) with **0 console errors/warnings** and **100% `[200]`/`[304]` asset responses** (including Google Fonts and all 22 local book cover images).
+  - Verified live catalog search (`"Wallerstein"` → 2), category filtering (`"Tarih"` → 6), sorting/reset, URL parameter navigation (`book.html?id=book-015` → `membership.html?bookId=book-015`), non-technical invalid/empty ID handling (`book.html`, `book-999`), empty client-side form validation alerts/focus, and `loans.html` filtering/sorting/responsive card layout.
+- **JavaScriptCore (`jsc -m`) Module & Mock-DOM Suites:**
+  - Verified `LocalStorage` corruption protection, 22-book dataset uniqueness & `getBookCoverMeta` fallback, member registration & duplicate email prevention, `borrowBook()` business rule guards, and `returnLoan()` recalculation + row DOM node reuse across all page controllers (`index`, `book`, `membership`, `loans`).
 
 ---
 

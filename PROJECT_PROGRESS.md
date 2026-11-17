@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Tamamlandı) → Phase 5 — Book Catalog (Sırada)
-- **Son Tamamlanan Görev:** Phase 4 — Step 4.3: Merkezi iş kuralları servis katmanının (`js/libraryService.js`) geliştirilmesi
-- **Bir Sonraki Görev:** Phase 5 — Book Catalog: `index.html` katalog sayfasının dinamik listeleme, arama, kategori filtreleme ve sıralama özelliklerinin (`js/pages/catalog.js` & `css/style.css` kart stilleri) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Tüm veri modelleri, güvenli LocalStorage katmanı ve merkezi kütüphane iş kuralları tamamlandı ve birim testleriyle doğrulandı. Sıradaki fazda sayfa arayüzleri ve kullanıcı etkileşimleri hayata geçirilecek.
+- **Aktif Geliştirme Aşaması:** Phase 5 — Book Catalog (Tamamlandı) → Phase 6 — Book Details (Sırada)
+- **Son Tamamlanan Görev:** Phase 5: `index.html` katalog sayfası dinamik kart listeleme, canlı arama, kategori filtreleme, sıralama ve CSS kapak yer tutucularının geliştirilmesi (`js/pages/catalog.js` & `css/style.css`)
+- **Bir Sonraki Görev:** Phase 6 — Book Details: `book.html` kitap künyesi sayfasının URL'den `?id=` parametresi okuyarak detayları göstermesi, geçersiz ID hata yönetimi ve `membership.html?bookId=...` yönlendirmesinin geliştirilmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Dinamik kitap kataloğu tüm arama, filtreleme ve sıralama işlevleriyle hazır. Sıradaki fazda kitap detay sayfası geliştirilecek.
 
 ---
 
@@ -127,7 +127,19 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `js/libraryService.js` (Güncellendi)
   - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde çalıştırılan birim testlerinde tüm iş kuralları (müsaitlik düşüş/artışı, geçersiz ID, üye doğrulama, tekrarlı e-posta/ödünç engeli, çift iade engeli, gecikmiş/iade durumları, kopuk referans toleransı) doğrulandı (`ALL_STEP_4_3_TESTS_PASSED`).
-- **Git Commit Bilgisi:** `Implement library domain service layer` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `bba8078` (`Implement library domain service layer`) — `origin/main` üzerine push'landı.
+
+### [10] Phase 5 — Book Catalog (`index.html`)
+- **Tamamlanan İşlemler:**
+  - `js/pages/catalog.js` ile 14 kitap için dinamik kart oluşturma (`createElement`/`textContent`), CSS tabanlı kapak yer tutucuları, müsaitlik rozetleri, katalog özet istatistikleri, canlı arama, kategori filtresi, 5 seçenekli sıralama, filtre sıfırlama ve boş durum (`#catalog-empty-state`) yönetimi eklendi.
+  - Her kitap kartından `book.html?id=...` şeklinde detay sayfası bağlantıları oluşturuldu.
+  - `css/style.css` içine `.book-card`, `.book-cover`, `.badge-*` ve `.stat-pill` stilleri eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/pages/catalog.js` (Güncellendi)
+  - `css/style.css` (Güncellendi)
+  - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ortamıyla 14 kitap render'ı, `book.html?id=...` link üretimi, canlı arama, kategori filtresi, sıralama, boş durum gösterimi ve sıfırlama doğrulandı (`ALL_STEP_5_CATALOG_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Build dynamic catalog page with search, filtering, and sorting` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -165,7 +177,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 5 — Book Catalog:** `js/pages/catalog.js` ile dinamik kitap kartlarının oluşturulması, arama, kategori filtreleme, sıralama ve boş durum (`empty-state`) yönetiminin geliştirilmesi. *(Öncesinde Step 4.3 değişiklikleri için Git commit/push önerildi.)*
+- **Sıradaki Görev:** **Phase 6 — Book Details:** `js/pages/bookDetail.js` ve ilgili CSS stilleriyle `book.html?id=...` sayfasının geliştirilmesi (URL parametre okuma, tam künye tablosu/alanları, geçersiz ID hata görünümü, müsaitlik durumuna göre "Ödünç Al" butonu). *(Öncesinde Phase 5 değişiklikleri için Git commit/push önerildi.)*
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -174,6 +186,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Implement library domain service layer`
-- **Son Başarılı Push:** `main` → `origin/main` (Phase 4 tamamlandı ve push'landı)
+- **Son Başarılı Commit:** `Build dynamic catalog page with search, filtering, and sorting`
+- **Son Başarılı Push:** `main` → `origin/main` (Phase 5 tamamlandı ve push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

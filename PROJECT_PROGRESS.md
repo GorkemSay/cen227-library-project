@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Step 4.1 tamamlandı)
-- **Son Tamamlanan Görev:** Phase 4 — Step 4.1: `Book` veri modeline uygun 14 kitaplık katalog verisi (`js/data/books.js`) ve kurgusal demo üye/ödünç verilerinin (`js/data/seed.js`) oluşturulması
-- **Bir Sonraki Görev:** Phase 4 — Step 4.2: Yardımcı fonksiyonların (`js/utils.js`) ve bozuk veriyi koruyan güvenli `LocalStorage` erişim katmanının (`js/storage.js`) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Merkezî kitap veri seti ve ilk kurulum demo verileri tamamlandı. Sıradaki adımda saf yardımcı fonksiyonlar ve güvenli persistence katmanı yazılacak.
+- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Step 4.2 tamamlandı)
+- **Son Tamamlanan Görev:** Phase 4 — Step 4.2: Ortak yardımcı fonksiyonların (`js/utils.js`) ve bozuk veriyi koruyan güvenli `LocalStorage` katmanının (`js/storage.js`) oluşturulması
+- **Bir Sonraki Görev:** Phase 4 — Step 4.3: Merkezi iş kuralları servis katmanının (`js/libraryService.js`) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Yardımcı araçlar ve bozuk veriyi otomatik silmeden koruyan LocalStorage erişim katmanı tamamlandı ve test edildi. Sıradaki adımda tüm kütüphane iş kurallarını yöneten `libraryService.js` yazılacak.
 
 ---
 
@@ -106,7 +106,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `js/data/seed.js` (Güncellendi)
   - `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Python doğrulama scriptleri ile 14 benzersiz kitap ID'si, 14 benzersiz ISBN, `availableCopies` alanının bulunmaması ve `seed.js` foreign key (`memberId`, `bookId`) bütünlüğü doğrulandı.
-- **Git Commit Bilgisi:** `Add initial book catalog and demo seed datasets` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `f2db939` (`Add initial book catalog and demo seed datasets`) — `origin/main` üzerine push'landı.
+
+### [8] Phase 4 — Step 4.2: Utilities & Safe LocalStorage Persistence Layer
+- **Tamamlanan İşlemler:**
+  - `js/utils.js` içine tarih yardımcıları (`getTodayISODate`, `isValidISODate`, `addDaysToISODate`, `formatDisplayDate`), URL okuma (`getQueryParam`), Türkçe metin normalizasyonu (`normalizeTurkishText`), çakışmasız sıralı ID üreticisi (`generateUniqueId`) ve uyarı banner'ı göstericisi (`renderStorageWarnings`) eklendi.
+  - `js/storage.js` içine yalnızca anahtar (`raw === null`) yokken ilk kurulum seed verisini yazan, bozuk JSON veya dizi dışı veri tespit ettiğinde ise **mevcut kullanıcı verisini kesinlikle silmeyen / üzerine yazmayan** korumalı okuma/yazma fonksiyonları yazıldı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/utils.js` (Güncellendi)
+  - `js/storage.js` (Güncellendi)
+  - `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock `window.localStorage` ve `URLSearchParams` ile çalıştırılan birim testlerinde tarih hesaplama, ilk kurulum seed yükleme, kullanıcı verisinin yeniden yüklemede korunması ve bozuk JSON / hatalı tip durumunda verinin silinmeden korunması senaryolarının tamamı geçti (`ALL_STEP_4_2_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Implement utilities and safe LocalStorage storage layer` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -144,7 +155,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 4 — Step 4.2:** Ortak yardımcı fonksiyonların (`js/utils.js`) ve bozuk `LocalStorage` verisini silmeden koruyan güvenli veri saklama katmanının (`js/storage.js`) yazılması.
+- **Sıradaki Görev:** **Phase 4 — Step 4.3:** Merkezi iş kuralları servis katmanının (`js/libraryService.js`) yazılması (dinamik müsaitlik hesabı, üye doğrulama/kayıt, ödünç alma/iade kuralları ve durum hesaplama).
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -153,6 +164,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Add initial book catalog and demo seed datasets`
-- **Son Başarılı Push:** `main` → `origin/main` (Step 4.1 veri kümeleri push'landı)
+- **Son Başarılı Commit:** `Implement utilities and safe LocalStorage storage layer`
+- **Son Başarılı Push:** `main` → `origin/main` (Step 4.2 değişiklikleri push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

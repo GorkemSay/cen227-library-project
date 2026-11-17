@@ -1016,14 +1016,29 @@ a:hover {
 }
 
 /* Loan Records Table */
+.loans-table-section .form-feedback {
+  margin-bottom: var(--space-md);
+}
+
 .table-container {
   border-radius: var(--radius-md);
-  overflow-x: auto;
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  container-name: loans-table;
 }
 
 .data-table {
+  --label-1: "Kayıt Numarası";
+  --label-2: "Üye Numarası";
+  --label-3: "Kitap Adı";
+  --label-4: "Ödünç Tarihi";
+  --label-5: "Son İade Tarihi";
+  --label-6: "Durum";
+  --label-7: "İşlemler";
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
   font-size: 0.9rem;
 }
@@ -1032,10 +1047,16 @@ a:hover {
 .data-table td {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
 }
 
 .data-table thead th {
-  background-color: var(--color-primary-tint);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: #eadbd5;
+  background-color: color-mix(in srgb, var(--color-surface) 86%, var(--color-primary) 14%);
+  border-bottom: 1px solid var(--color-border-strong);
   color: var(--color-text);
   font-weight: 600;
   white-space: nowrap;
@@ -1043,11 +1064,184 @@ a:hover {
 }
 
 .data-table tbody tr {
-  background-color: rgba(255, 253, 250, 0.72);
+  background-color: rgba(255, 253, 250, 0.74);
+  transition: background-color 140ms ease;
 }
 
 .data-table tbody tr:hover {
-  background-color: var(--color-surface);
+  background-color: var(--color-control-bg);
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-cell-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.table-id-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.table-subtext {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.table-book-link {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.table-book-missing {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-success .status-dot {
+  background-color: var(--color-success-dot);
+}
+
+.badge-warning .status-dot {
+  background-color: var(--color-warning-dot);
+}
+
+.badge-danger .status-dot {
+  background-color: var(--color-danger-dot);
+}
+
+.loan-returned-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.data-table td.loan-actions-cell {
+  white-space: nowrap;
+}
+
+@container loans-table (width < 720px) {
+  .data-table,
+  .data-table thead,
+  .data-table tbody,
+  .data-table tr,
+  .data-table th,
+  .data-table td {
+    display: block;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .data-table tbody tr {
+    background-color: var(--color-control-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .data-table tbody th,
+  .data-table tbody td {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .data-table tbody th {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    background-color: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .data-table tbody th::before {
+    content: var(--label-1) ": ";
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .data-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(112px, 38%) minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: start;
+  }
+
+  .data-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table tbody td::before {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .data-table tbody td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+  }
+
+  .data-table tbody td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+  }
+
+  .data-table tbody td:nth-child(4)::before {
+    content: var(--label-4) ": ";
+  }
+
+  .data-table tbody td:nth-child(5)::before {
+    content: var(--label-5) ": ";
+  }
+
+  .data-table tbody td:nth-child(6)::before {
+    content: var(--label-6) ": ";
+  }
+
+  .data-table tbody td:nth-child(7)::before {
+    content: var(--label-7) ": ";
+  }
+
+  .data-table td.loan-actions-cell {
+    white-space: normal;
+  }
+}
+
+@media (pointer: coarse) {
+  .loan-return-btn {
+    min-block-size: 44px;
+    padding-inline: 0.9rem;
+  }
 }
 
 /* Empty & Error States */

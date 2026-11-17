@@ -71,9 +71,16 @@
     <section class="loans-table-section" aria-labelledby="loans-table-heading">
       <h2 id="loans-table-heading" class="sr-only">Ödünç İşlem Tablosu</h2>
 
+      <p id="loans-results-status" role="status" class="visually-hidden"></p>
       <div id="loans-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
 
-      <div class="table-container" id="loans-table-wrapper">
+      <div
+        class="table-container"
+        id="loans-table-wrapper"
+        tabindex="0"
+        role="region"
+        aria-labelledby="loans-table-heading"
+      >
         <table id="loans-table" class="data-table">
           <thead>
             <tr>
@@ -86,7 +93,7 @@
               <th scope="col">İşlemler</th>
             </tr>
           </thead>
-          <tbody id="loans-table-body" aria-live="polite"></tbody>
+          <tbody id="loans-table-body"></tbody>
         </table>
 
         <div id="loans-empty-state" class="empty-state empty-state-inline" hidden>

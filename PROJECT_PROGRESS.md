@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 4 / Phase 8 Tamamlandı (Üyelik & Ödünç Alma Tamamlandı) → Phase 9 — Loan Records (Sırada)
-- **Son Tamamlanan Görev:** UI Redesign — Step 4 (Phase 8): `membership.html` üzerindeki kitap ödünç alma formunun, `?bookId=` otomatik seçiminin, varsayılan 14 günlük tarih hesabının, canlı stoklu seçicinin ve tüm iş/doğrulama kurallarının geliştirilmesi (`js/pages/membership.js`)
-- **Bir Sonraki Görev:** UI Redesign — Step 5 (Phase 9 — Loan Records): `loans.html` üzerinde dinamik ödünç kayıt tablosu, durum filtreleme (`Aktif`, `Gecikmiş`, `İade Edildi`), tarih sıralaması, tek tıkla iade işlemi, boş durum ve mobil uyumlu tablo düzeninin geliştirilmesi (`js/pages/loans.js`, `css/style.css`, `css/responsive.css`) *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Katalog, kitap künyesi, üyelik oluşturma ve kitap ödünç alma akışları uçtan uca tamamlandı ve doğrulandı. Sıradaki adımda ödünç kayıtları ve iade yönetimi hayata geçirilecek.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 5 / Phase 9 Tamamlandı (Ödünç Kayıtları & İade Sistemi Tamamlandı) → Phase 10–11 — Gerçek Tarayıcı & Çoklu Ekran Doğrulaması (Sırada)
+- **Son Tamamlanan Görev:** UI Redesign — Step 5 (Phase 9): `loans.html`, `css/style.css` ve `js/pages/loans.js` üzerinde dinamik ödünç kayıtları tablosu, gerçek zamanlı özet sayaçları, durum filtresi (`Aktif`, `Gecikmiş`, `İade Edildi`), tarih sıralaması, tek tıkla iade işlemi, boş durum yönetimi ve `@container` tabanlı mobil kart dönüşümünün uygulanması
+- **Bir Sonraki Görev:** UI Redesign — Step 6 (Phase 10–11 — Integration, Accessibility & Multi-Viewport Browser Verification): Tüm 4 sayfanın gerçek yerel HTTP sunucusu + tarayıcı üzerinde uçtan uca akış, görsel tutarlılık, Türkçe tipografi, kontrast ve masaüstü/tablet/mobil duyarlılık testlerinin yapılması ve ekran görüntülerinin eklenmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Dört zorunlu sayfanın (`index.html`, `book.html`, `membership.html`, `loans.html`) tüm çekirdek işlevleri ve sıcak taş–bordo cam arayüzü tamamlandı. Sıradaki adımda canlı tarayıcı ortamında uçtan uca görsel ve işlevsel doğrulama gerçekleştirilecek.
 
 ---
 
@@ -225,7 +225,17 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `js/pages/membership.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile `?bookId=book-015` ön seçimi, üye kaydı (`MEM-1003`), geçersiz üye/tarih reddi, başarılı ödünç (`LOAN-2004`) sonrası stok `2/2 → 1/2` düşüşü, aynı kitabın ikinci kez alınmasının engellenmesi ve stoksuz/geçersiz URL kitap uyarısı doğrulandı (`ALL_STEP_4_BORROWING_TESTS_PASSED`).
-- **Git Commit Bilgisi:** `Implement book borrowing workflow and URL preselection` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `3934bbc` (`Implement book borrowing workflow and URL preselection`) — `origin/main` üzerine push'landı.
+
+### [18] UI Redesign — Step 5 / Phase 9: Loan Records Table & Returns (`loans.html`)
+- **Tamamlanan İşlemler:**
+  - `js/pages/loans.js` içinde `getLoansWithDetails()`, `getBooksWithAvailability()` ve `returnLoan()` çağrılarını kullanan dinamik ödünç tablosu denetleyicisi oluşturuldu (`Toplam`, `Aktif`, `Gecikmiş`, `İade Edildi` özet sayaçları; durum filtresi; `borrowed-desc`/`borrowed-asc`/`due-asc`/`due-desc` sıralaması; tek tıkla `İade Al` işlemi ve iade sonrası odak/erişilebilir geri bildirim).
+  - Sıralama ve filtreleme işlemlerinde mevcut `<tr>` DOM düğümleri korunarak `moveBefore` / `append` ile yeniden sıralandı; `loans.html` üzerinde `tbody` yerine ayrı görsel-gizli `#loans-results-status` canlı duyuru bölgesi ve klavye ile kaydırılabilir `tabindex="0" role="region"` tablo kapsayıcısı tanımlandı.
+  - `css/style.css` içinde yapışkan (sticky) tablo başlıkları, nokta+metin durum rozetleri ve 720px altı konteyner genişlikleri için `@container loans-table (width < 720px)` dikey kart dönüşümü uygulandı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `loans.html`, `css/style.css`, `js/pages/loans.js`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile 3 tohum kaydının (`Aktif`, `Gecikmiş`, `İade Edildi`) sıralanması ve DOM düğümü yeniden kullanımı, durum filtresi, `LOAN-2002` iade sonrası `book-005` stoğunun `0 → 1` artışı, eksik kitap/üye referansı ve boş tablo/boş filtre durumları doğrulandı (`ALL_STEP_5_LOANS_TESTS_PASSED`), ayrıca CSS/HTML yapı kontrolü (`HTML_CSS_STRUCTURE_OK`) ve Step 3–4 regresyon testleri geçti.
+- **Git Commit Bilgisi:** `Implement loan records table, filtering, sorting, and book returns` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -271,7 +281,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **UI Redesign — Step 5 (Phase 9 — Loan Records):** `js/pages/loans.js` ve ilgili tablo/mobil stillerinin geliştirilmesi (dinamik ödünç kayıt tablosu, durum filtreleme, tarihe göre sıralama, tek tıkla iade işlemi, boş durum görünümü ve dar ekran uyumu).
+- **Sıradaki Görev:** **UI Redesign — Step 6 (Phase 10–11 — Browser & Responsive Verification):** Dört sayfanın yerel HTTP sunucusu ve gerçek Chrome tarayıcısı üzerinden çoklu ekran boyutlarında (masaüstü, tablet, mobil) test edilmesi, erişilebilirlik/görsel kontrolleri ve ekran görüntülerinin alınması.
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -280,6 +290,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Implement book borrowing workflow and URL preselection`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 4 / Phase 8 push'landı)
+- **Son Başarılı Commit:** `Implement loan records table, filtering, sorting, and book returns`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 5 / Phase 9 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

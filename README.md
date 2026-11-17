@@ -28,7 +28,7 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 8 Completed (Book Borrowing System & Warm Burgundy UI Redesign Steps 1–4) — Next: Phase 9 (Loan Records & Returns).  
+> **Current Stage:** Phase 9 Completed (Loan Records & Returns, Warm Burgundy UI Redesign Steps 1–5) — Next: Phase 10–11 (Full Browser & Multi-Viewport Verification).  
 > Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
 
 ### Completed
@@ -42,9 +42,9 @@ The application consists of four interconnected pages required by the assignment
 - [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
 - [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)
 - [x] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, default 14-day due date, and duplicate active loan prevention (`membership.html`)
+- [x] Loan records table with automatic overdue calculation, status filtering, date sorting, one-click book return handling, and container-query responsive card layout (`loans.html`)
 
 ### Planned / In Progress
-- [ ] Loan records table with automatic overdue calculation, status filtering, sorting, and return handling (`loans.html`)
 - [ ] Full browser & multi-viewport verification (desktop, laptop, tablet, mobile) and final documentation screenshots
 
 ---

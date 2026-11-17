@@ -250,7 +250,17 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `index.html`, `book.html`, `membership.html`, `loans.html`, `css/style.css`, `css/responsive.css`, `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
   - `assets/screenshots/*.png` (6 ekran görüntüsü eklendi)
 - **Test Durumu:** Chrome DevTools üzerinde tüm sayfalarda `0` konsol hatası/uyarısı ve tamamı `[200]`/`[304]` ağ yanıtları (40/40 katalog varlığı ve tüm 22 kitap kapağı dahil) doğrulandı; `evaluate_script` kullanıcı izni zaman aşımına takıldığı için kalıcı `localStorage` verilerini bozmamak amacıyla tarayıcı içi yeni üye/ödünç yazma akışı başlatılmadan bırakıldı ve tüm yazma/ödünç/iade kuralları JavaScriptCore (`jsc -m`) mock-DOM testleriyle (`ALL_STEP_5_LOANS_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`) son düzenlemeler sonrasında da doğrulandı.
-- **Git Commit Bilgisi:** `Complete browser verification, visual polish, and add final screenshots` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `0f0e6b8` (`Complete browser verification, visual polish, and add final screenshots`) — `origin/main` üzerine push'landı.
+
+### [20] UI Redesign — Header Brand & Serif Typography Refinement (`Lora` 600)
+- **Tamamlanan İşlemler:**
+  - `Instrument Serif` (yalnızca `400` ağırlıkta sunulan ve sıkışık yapılı font) kullanımında üst soldaki `"Kütüphane Yönetim Sistemi"` metnindeki `Y` ve `ö` harflerinin iç içe görünmesi ve metnin ince kalması nedeniyle dört HTML sayfasında (`index.html`, `book.html`, `membership.html`, `loans.html`) Google Fonts `Lora` (`500;600;700`, `latin-ext` destekli) bağlandı.
+  - `css/style.css` içinde `--font-serif` token'ı `"Lora", Georgia, "Times New Roman", serif` olarak güncellendi; `.brand-title` için `clamp(1.2rem, 1.06rem + 0.48vw, 1.38rem)`, `font-weight: 600` ve `letter-spacing: 0.012em` uygulanarak kalınlık ve `Yö` aralığı düzeltildi, tüm sayfa ve kart serif başlıkları `font-weight: 600` ile dengelendi.
+  - `assets/screenshots/catalog-desktop.png` ve `assets/screenshots/catalog-mobile.png` güncel `Lora` görünümüyle yenilendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `index.html`, `book.html`, `membership.html`, `loans.html`, `css/style.css`, `assets/screenshots/catalog-desktop.png`, `assets/screenshots/catalog-mobile.png`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Chrome DevTools üzerinde masaüstü (`1440×900`) ve mobil (`390×844` hedeflenen) görünümler `ignoreCache: true` ile doğrulandı (`0` konsol hatası, `Lora` `.woff2` ve `40/40` katalog varlığı `[200]`); HTML/CSS/README yapı kontrolü (`FINAL_STRUCTURE_AND_README_OK 6`) geçti.
+- **Git Commit Bilgisi:** `Refine header brand and serif typography with Lora 600` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -278,8 +288,8 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
    - `assets/covers/` altında saklanan kapak görselleri harici internet aramasına gerek kalmadan yüklenir ve `width`/`height` öznitelikleriyle CLS (kayma) önlenir.
    - Daha önce uygulamayı açmış kullanıcılarda `cen227_library_books` anahtarı `coverImage` alanı olmadan kaydedilmiş olabileceğinden, `getBookCoverMeta(book)` kapak bilgisini `book.id` üzerinden `INITIAL_BOOKS` ile eşleştirir; böylece LocalStorage sıfırlanmaz.
 
-7. **Bordo / Taş Cam Tasarım Sistemi (UI Redesign Step 2 Kararı):**
-   - Başlıklarda `Instrument Serif` (`font-weight: 400`, `latin-ext` Türkçe karakter destekli), arayüz metinlerinde `Inter` (`font-size` `rem` birimli) tercih edildi.
+7. **Bordo / Taş Cam Tasarım Sistemi (UI Redesign Step 2 & Typography Refinement Kararı):**
+   - Başlıklarda ve site markasında önce `Instrument Serif` (`400`) kullanılmış, ardından Türkçe `Yö` harf çakışmasını önlemek ve başlığı biraz daha kalın (`font-weight: 600`) göstermek amacıyla `latin-ext` destekli `Lora` (`500;600;700`) ailesine geçilmiştir. Arayüz metinlerinde `Inter` (`rem` birimli) tercih edilmiştir.
    - Büyük alanlarda çok katmanlı runtime blur performansı bozacağından arka plan görseli önceden bulanıklaştırıldı; cam paneller `@supports (backdrop-filter: blur(10px))` ile kontrollü şeffaflık ve desteklemeyen tarayıcılar için sıcak opak yüzey fallback'i ile tanımlandı. Form kontrolleri yüksek okunabilirlik için opak tutuldu.
 
 ---
@@ -305,6 +315,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Complete browser verification, visual polish, and add final screenshots`
-- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 6 / Phase 10–11 push'landı)
+- **Son Başarılı Commit:** `Refine header brand and serif typography with Lora 600`
+- **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

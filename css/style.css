@@ -39,7 +39,7 @@
   --color-danger-bg: rgba(252, 233, 230, 0.95);
 
   /* Typography */
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -214,10 +214,10 @@ a:hover {
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.2rem, 1.06rem + 0.48vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.012em;
   color: var(--color-primary);
 }
 
@@ -278,9 +278,9 @@ a:hover {
 .page-hero h1 {
   margin-bottom: 0.3rem;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.65rem);
-  font-weight: 400;
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 1.45rem + 1.3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
   color: var(--color-primary);
   text-wrap: balance;
 }
@@ -668,8 +668,9 @@ a:hover {
 
 .book-cover-fallback-title {
   font-family: var(--font-serif);
-  font-size: 0.92rem;
-  line-height: 1.2;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--color-primary);
   overflow-wrap: break-word;
 }
@@ -803,10 +804,10 @@ a:hover {
 .book-detail-title {
   margin-bottom: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.15rem);
-  font-weight: 400;
+  font-size: clamp(1.48rem, 1.25rem + 0.85vw, 1.9rem);
+  font-weight: 600;
   color: var(--color-primary);
-  line-height: 1.18;
+  line-height: 1.22;
   text-wrap: balance;
 }
 
@@ -888,9 +889,9 @@ a:hover {
 .form-card-header h2 {
   margin-bottom: 0.25rem;
   font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 400;
-  line-height: 1.15;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--color-primary);
 }
 
@@ -952,9 +953,9 @@ a:hover {
 .directory-title {
   margin-bottom: 0.2rem;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--color-primary);
 }
 
@@ -1284,8 +1285,8 @@ a:hover {
 .empty-state h2,
 .empty-state h3 {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 400;
+  font-size: 1.45rem;
+  font-weight: 600;
   color: var(--color-primary);
   margin-bottom: 0.35rem;
 }

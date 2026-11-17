@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 3 — Project Skeleton (Tamamlandı) → Phase 4 — Data Models and Storage (Sırada)
-- **Son Tamamlanan Görev:** Phase 3 — Step 3.3: Temel CSS dosyalarının (`css/style.css`, `css/responsive.css`) ve JavaScript modül iskeletlerinin oluşturulması
-- **Bir Sonraki Görev:** Phase 4 — Step 4.1: `Book` veri modelinin ve 12+ kitaptan oluşan başlangıç kitap veri kümesinin (`js/data/books.js` & `js/data/seed.js`) oluşturulması *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Projenin tüm iskelet dosya yapısı (4 HTML sayfası, temel CSS tasarım sistemi, responsive kırılım kuralları ve ES6 modül dosyaları) eksiksiz oluşturuldu. Sıradaki fazda veri modelleri ve güvenli LocalStorage katmanı geliştirilecek.
+- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Step 4.1 tamamlandı)
+- **Son Tamamlanan Görev:** Phase 4 — Step 4.1: `Book` veri modeline uygun 14 kitaplık katalog verisi (`js/data/books.js`) ve kurgusal demo üye/ödünç verilerinin (`js/data/seed.js`) oluşturulması
+- **Bir Sonraki Görev:** Phase 4 — Step 4.2: Yardımcı fonksiyonların (`js/utils.js`) ve bozuk veriyi koruyan güvenli `LocalStorage` erişim katmanının (`js/storage.js`) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Merkezî kitap veri seti ve ilk kurulum demo verileri tamamlandı. Sıradaki adımda saf yardımcı fonksiyonlar ve güvenli persistence katmanı yazılacak.
 
 ---
 
@@ -95,7 +95,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js` (Oluşturuldu)
   - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
 - **Test Durumu:** HTML dosyalarındaki tüm `href` ve `src` referanslarının disk üzerindeki dosyalarla birebir eşleştiği Python kontrol scripti ile doğrulandı.
-- **Git Commit Bilgisi:** `Add base CSS layout and ES6 module skeletons` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `5c0545a` (`Add base CSS layout and ES6 module skeletons`) — `origin/main` üzerine push'landı.
+
+### [7] Phase 4 — Step 4.1: Initial Catalog & Fictional Seed Datasets
+- **Tamamlanan İşlemler:**
+  - `js/data/books.js` içinde 6 farklı kategoriden (`Yazılım Mühendisliği`, `Bilgisayar Bilimleri`, `Web Geliştirme`, `Türk Edebiyatı`, `Dünya Klasikleri`, `Bilim ve Tarih`, `Felsefe`) toplam 14 kitaplık veri seti tanımlandı (`availableCopies` alanı tutulmadan yalnızca `totalCopies` ile).
+  - `js/data/seed.js` içinde kurgusal olduğu `isDemo: true` ile işaretlenmiş 2 demo üye ve 3 demo ödünç kaydı (1 Aktif, 1 Gecikmiş, 1 İade Edilmiş) oluşturuldu. `book-005` (`totalCopies: 1`) için gecikmiş aktif ödünç verilerek tükenmiş stok senaryosu hazırlandı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/data/books.js` (Güncellendi)
+  - `js/data/seed.js` (Güncellendi)
+  - `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Python doğrulama scriptleri ile 14 benzersiz kitap ID'si, 14 benzersiz ISBN, `availableCopies` alanının bulunmaması ve `seed.js` foreign key (`memberId`, `bookId`) bütünlüğü doğrulandı.
+- **Git Commit Bilgisi:** `Add initial book catalog and demo seed datasets` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -133,7 +144,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 4 — Step 4.1:** `Book` veri modelinin ve en az 12 kitaptan oluşan başlangıç veri kümesinin (`js/data/books.js`) ile başlangıç demo verilerinin (`js/data/seed.js`) oluşturulması. *(Öncesinde istenirse Step 3.3 dosyaları için Git commit/push yapılabilir.)*
+- **Sıradaki Görev:** **Phase 4 — Step 4.2:** Ortak yardımcı fonksiyonların (`js/utils.js`) ve bozuk `LocalStorage` verisini silmeden koruyan güvenli veri saklama katmanının (`js/storage.js`) yazılması.
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -142,6 +153,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Add base CSS layout and ES6 module skeletons`
-- **Son Başarılı Push:** `main` → `origin/main` (Phase 3 iskelet dosyaları push'landı)
+- **Son Başarılı Commit:** `Add initial book catalog and demo seed datasets`
+- **Son Başarılı Push:** `main` → `origin/main` (Step 4.1 veri kümeleri push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

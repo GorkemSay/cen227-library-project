@@ -2,6 +2,9 @@
  * Centralized initial catalog dataset.
  * Each book strictly follows the Book data model without storing derived
  * fields like `availableCopies` (computed dynamically in libraryService.js).
+ *
+ * Cover assets are stored locally under `assets/covers/` with explicit intrinsic
+ * dimensions to prevent layout shift (CLS) and avoid runtime external requests.
  */
 export const INITIAL_BOOKS = [
   {
@@ -17,6 +20,9 @@ export const INITIAL_BOOKS = [
     description:
       "Okunabilir, sürdürülebilir ve test edilebilir yazılım geliştirme ilkelerini somut örnekler ve pratik kurallarla açıklayan temel yazılım mühendisliği kaynağı.",
     totalCopies: 3,
+    coverImage: "assets/covers/book-001.jpg",
+    coverWidth: 377,
+    coverHeight: 500,
   },
   {
     id: "book-002",
@@ -31,6 +37,9 @@ export const INITIAL_BOOKS = [
     description:
       "Veri yapıları, sıralama, çizge algoritmaları ve karmaşıklık analizi konularını matematiksel titizlikle ele alan kapsamlı bilgisayar bilimleri başvuru kitabı.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-002.jpg",
+    coverWidth: 439,
+    coverHeight: 500,
   },
   {
     id: "book-003",
@@ -45,6 +54,9 @@ export const INITIAL_BOOKS = [
     description:
       "Modern dağıtık sistemlerin, veri tabanlarının, replikasyon ve tutarlılık modellerinin mimari temellerini derinlemesine inceleyen rehber.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-003.jpg",
+    coverWidth: 381,
+    coverHeight: 500,
   },
   {
     id: "book-004",
@@ -59,6 +71,9 @@ export const INITIAL_BOOKS = [
     description:
       "Yazılım geliştirme sürecinde esnek düşünmeyi, kod kalitesini ve mesleki sorumluluğu ön plana çıkaran modern klasik.",
     totalCopies: 3,
+    coverImage: "assets/covers/book-004.jpg",
+    coverWidth: 382,
+    coverHeight: 500,
   },
   {
     id: "book-005",
@@ -73,6 +88,9 @@ export const INITIAL_BOOKS = [
     description:
       "JavaScript dilinin temellerini, fonksiyonel programlamayı, DOM manipülasyonunu ve tarayıcı API'lerini uygulamalı projelerle öğreten kitap.",
     totalCopies: 1,
+    coverImage: "assets/covers/book-005.jpg",
+    coverWidth: 378,
+    coverHeight: 500,
   },
   {
     id: "book-006",
@@ -87,6 +105,9 @@ export const INITIAL_BOOKS = [
     description:
       "Semantik HTML5 yapısı ve modern CSS tasarım prensiplerini görsel örneklerle sade biçimde anlatan başlangıç ve orta düzey kaynak.",
     totalCopies: 4,
+    coverImage: "assets/covers/book-006.jpg",
+    coverWidth: 385,
+    coverHeight: 484,
   },
   {
     id: "book-007",
@@ -101,6 +122,9 @@ export const INITIAL_BOOKS = [
     description:
       "Modernleşme sürecindeki birey ve toplum ikilemini ince bir ironiyle ele alan Türk edebiyatının başyapıtlarından biri.",
     totalCopies: 3,
+    coverImage: "assets/covers/book-007.jpg",
+    coverWidth: 319,
+    coverHeight: 500,
   },
   {
     id: "book-008",
@@ -115,6 +139,9 @@ export const INITIAL_BOOKS = [
     description:
       "İnsan ruhunun derinliklerini, yalnızlığı ve içsel çatışmaları sade ama etkileyici bir anlatımla işleyen klasik roman.",
     totalCopies: 4,
+    coverImage: "assets/covers/book-008.jpg",
+    coverWidth: 321,
+    coverHeight: 500,
   },
   {
     id: "book-009",
@@ -129,6 +156,9 @@ export const INITIAL_BOOKS = [
     description:
       "Postmodern anlatım teknikleriyle aydın bireyin toplum içindeki yabancılaşmasını sorgulayan Türk edebiyatının dönüm noktası.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-009.jpg",
+    coverWidth: 333,
+    coverHeight: 500,
   },
   {
     id: "book-010",
@@ -143,6 +173,9 @@ export const INITIAL_BOOKS = [
     description:
       "Gözetim toplumu, bilgi manipülasyonu ve bireysel özgürlüklerin sınırlarını konu alan distopik edebiyatın en önemli eserlerinden biri.",
     totalCopies: 3,
+    coverImage: "assets/covers/book-010.jpg",
+    coverWidth: 321,
+    coverHeight: 500,
   },
   {
     id: "book-011",
@@ -157,6 +190,9 @@ export const INITIAL_BOOKS = [
     description:
       "Vicdan, adalet ve ahlaki sorumluluk kavramlarını Raskolnikov karakteri üzerinden psikolojik derinlikle inceleyen klasik roman.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-011.jpg",
+    coverWidth: 303,
+    coverHeight: 500,
   },
   {
     id: "book-012",
@@ -171,12 +207,15 @@ export const INITIAL_BOOKS = [
     description:
       "Evrenin oluşumundan insanlığın bilim tarihindeki keşif yolculuğuna kadar uzanan ilham verici popüler bilim eseri.",
     totalCopies: 3,
+    coverImage: "assets/covers/book-012.jpg",
+    coverWidth: 324,
+    coverHeight: 500,
   },
   {
     id: "book-013",
     title: "Sapiens: İnsan Türünün Kısa Bir Tarihi",
     author: "Yuval Noah Harari",
-    isbn: "978-6054729074",
+    isbn: "978-6055029357",
     publisher: "Kolektif Kitap",
     publicationYear: 2015,
     category: "Bilim ve Tarih",
@@ -185,12 +224,15 @@ export const INITIAL_BOOKS = [
     description:
       "Bilişsel, tarımsal ve bilimsel devrimler ışığında insanlık tarihinin toplumsal ve kültürel gelişimini anlatan araştırma kitabı.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-013.jpg",
+    coverWidth: 342,
+    coverHeight: 500,
   },
   {
     id: "book-014",
     title: "Sofie'nin Dünyası",
     author: "Jostein Gaarder",
-    isbn: "978-9755331447",
+    isbn: "978-9758434572",
     publisher: "Pan Yayıncılık",
     publicationYear: 1991,
     category: "Felsefe",
@@ -199,5 +241,43 @@ export const INITIAL_BOOKS = [
     description:
       "Antik Yunan'dan modern çağa kadar felsefe tarihini sürükleyici bir kurgu eşliğinde tanıtan roman.",
     totalCopies: 2,
+    coverImage: "assets/covers/book-014.jpg",
+    coverWidth: 270,
+    coverHeight: 392,
   },
 ];
+
+const COVER_BY_BOOK_ID = new Map(
+  INITIAL_BOOKS.map((book) => [
+    book.id,
+    {
+      coverImage: book.coverImage,
+      coverWidth: book.coverWidth,
+      coverHeight: book.coverHeight,
+    },
+  ])
+);
+
+/**
+ * Resolves cover metadata for a book object, falling back to INITIAL_BOOKS by ID
+ * so existing LocalStorage records without cover fields still render covers safely
+ * without resetting user data.
+ * @param {object} book
+ * @returns {{ src: string, width: number, height: number, alt: string } | null}
+ */
+export function getBookCoverMeta(book) {
+  if (!book || !book.id) {
+    return null;
+  }
+  const fallback = COVER_BY_BOOK_ID.get(book.id);
+  const src = book.coverImage || fallback?.coverImage || "";
+  if (!src) {
+    return null;
+  }
+  return {
+    src,
+    width: Number(book.coverWidth || fallback?.coverWidth || 320),
+    height: Number(book.coverHeight || fallback?.coverHeight || 480),
+    alt: `${book.title} — ${book.author} kapak görseli`,
+  };
+}

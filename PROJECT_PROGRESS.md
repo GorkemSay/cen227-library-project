@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 7 — Membership (Tamamlandı) → Phase 8 — Borrowing System (Sırada)
-- **Son Tamamlanan Görev:** Phase 7: `membership.html` üzerindeki yeni üyelik oluşturma formu, HTML5 + JS alan doğrulama, tekrarlı e-posta engeli, otomatik üye numarası aktarımı ve kayıtlı üye rehberinin geliştirilmesi (`js/pages/membership.js` & `css/style.css`)
-- **Bir Sonraki Görev:** Phase 8 — Borrowing System: `membership.html` sayfasının 2. bölümü olan kitap ödünç alma formu, `?bookId=` otomatik seçimi, varsayılan tarihler ve ödünç kuralları entegrasyonunun geliştirilmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Üyelik kayıt sistemi ve doğrulama kuralları tamamlandı. Sıradaki fazda kitap ödünç alma formu hayata geçirilecek.
+- **Aktif Geliştirme Aşaması:** UI Redesign — Step 1 Tamamlandı (Phase 7 işlevleri korunarak yeni tasarım sistemine geçiliyor)
+- **Son Tamamlanan Görev:** UI Redesign — Step 1: 14 kitap için ISBN/baskı bazlı doğrulanmış gerçek kapak görsellerinin `assets/covers/` altına kaydedilmesi, `book-013` ve `book-014` ISBN düzeltmeleri, LocalStorage-uyumlu `getBookCoverMeta` yardımcısı ve önceden bulanıklaştırılmış arka plan görseli (`assets/backgrounds/library-bg.jpg`) hazırlanması
+- **Bir Sonraki Görev:** UI Redesign — Step 2: Ortak bordo/taş cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), Google Fonts (`Instrument Serif` + `Inter`) yüklemesinin ve dört HTML sayfasındaki sadeleştirilmiş üst menü / alt bilgi yapısının uygulanması *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** 14 kitabın tamamının gerçek baskı kapakları görsel olarak doğrulanıp yerel varlık olarak optimize edildi. Mevcut kullanıcı LocalStorage verileri korunarak ortak tasarım sistemine geçilmeye hazır.
 
 ---
 
@@ -166,6 +166,22 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile boş form, tekrarlı e-posta, geçerli kayıt (`MEM-1003` üretimi ve `#borrow-member-id` aktarımı) ile rehberden üye seçimi senaryoları doğrulandı (`ALL_STEP_7_MEMBERSHIP_TESTS_PASSED`).
 - **Git Commit Bilgisi:** `Add membership registration form and validation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
+### [13] UI Redesign — Step 1: Verified Real Book Covers & Atmospheric Background Assets
+- **Tamamlanan İşlemler:**
+  - 14 kitabın her biri için ISBN ve baskı/dil/yayınevi bilgisiyle eşleşen gerçek kapak görselleri bulundu, görsel olarak tek tek doğrulandı ve optimize boyutlarla (15–59 KB, 300–439px) `assets/covers/book-001.jpg` – `book-014.jpg` olarak yerel projeye kaydedildi:
+    - `book-001`..`book-008`, `book-010`..`book-012`: Open Library Covers API (ISBN eşleşmesiyle doğrulandı).
+    - `book-009` (*Tutunamayanlar*): İletişim Yayınları resmî kitap kapak görseli (`iletisim.com.tr` — Open Library'de iç sayfa taraması çıkması nedeniyle yayınevi kaynağına geçildi).
+    - `book-013` (*Sapiens*): Kolektif Kitap baskısının gerçek ISBN'i (`978-6055029357`) düzeltilip Open Library üzerinden doğrulandı.
+    - `book-014` (*Sofie'nin Dünyası*): Pan Yayıncılık baskısının gerçek ISBN'i (`978-9758434572`) düzeltilip Türkçe Wikipedia (`tr.wikipedia.org`, Sabir Yücesoy çevirili Pan baskısı) üzerinden doğrulandı.
+  - `js/data/books.js` içine `coverImage`, `coverWidth`, `coverHeight` alanları ve mevcut LocalStorage verilerini sıfırlamadan `book.id` üzerinden kapak çözen `getBookCoverMeta(book)` yardımcısı eklendi.
+  - `assets/backgrounds/library-bg.jpg` (1280×720, önceden bulanıklaştırılmış sıcak kütüphane rafı atmosferi, 136 KB) oluşturuldu.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `assets/covers/book-001.jpg` .. `book-014.jpg` (Oluşturuldu)
+  - `assets/backgrounds/library-bg.jpg` (Oluşturuldu)
+  - `js/data/books.js`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 14 kapak görseli `read_file` ile görsel olarak doğrulandı; disk varlığı ve `getBookCoverMeta` eski-LocalStorage geri dönüş testi + önceki servis/katalog testleri geçti.
+- **Git Commit Bilgisi:** `Add verified book cover assets and blurred background` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+
 ---
 
 ## 4. Technical Decisions
@@ -188,6 +204,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
    - `Book` modelinde sabit bir `availableCopies` alanı tutulmaz; bunun yerine `totalCopies - activeLoansCount` formülüyle anlık hesaplanır. Böylece ödünç alma ve iade işlemlerinde stok senkronizasyon hatası oluşması imkânsız hale gelir.
    - Benzer şekilde `Loan` durumu (`Active`, `Overdue`, `Returned`), `returnedAt` alanı ve `dueDate` ile bugünün tarihi karşılaştırılarak dinamik hesaplanır.
 
+6. **Gerçek Kapaklar & Mevcut LocalStorage Koruması (UI Redesign Kararı):**
+   - `assets/covers/` altında saklanan kapak görselleri harici internet aramasına gerek kalmadan yüklenir ve `width`/`height` öznitelikleriyle CLS (kayma) önlenir.
+   - Daha önce uygulamayı açmış kullanıcılarda `cen227_library_books` anahtarı `coverImage` alanı olmadan kaydedilmiş olabileceğinden, `getBookCoverMeta(book)` kapak bilgisini `book.id` üzerinden `INITIAL_BOOKS` ile eşleştirir; böylece LocalStorage sıfırlanmaz.
+
 ---
 
 ## 5. Known Issues & Limitations
@@ -202,7 +222,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 8 — Borrowing System:** `membership.html` üzerindeki 2. bölüm olan kitap ödünç alma formunun geliştirilmesi (`?bookId=` ile otomatik kitap seçimi, bugünün tarihi ve +14 gün varsayılan iade tarihi, stok/üye/mükerrer ödünç kontrolleri ve işlem sonrası geri bildirim).
+- **Sıradaki Görev:** **UI Redesign — Step 2:** Ortak bordo/taş cam tasarım sisteminin (`css/style.css`, `css/responsive.css`), `Instrument Serif` + `Inter` fontlarının ve 4 HTML sayfasındaki sadeleştirilmiş header/footer yapısının uygulanması. *(Ardından Step 3: Katalog & Kitap Künyesi gerçek kapaklı kartlar; Step 4: Üyelik & Ödünç + Phase 8; Step 5: Ödünç Kayıtları + Phase 9; Step 6: Tarayıcı ve erişilebilirlik doğrulaması.)*
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -211,6 +231,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Add membership registration form and validation`
-- **Son Başarılı Push:** `main` → `origin/main` (Phase 7 tamamlandı ve push'landı)
+- **Son Başarılı Commit:** `Add verified book cover assets and blurred background`
+- **Son Başarılı Push:** `main` → `origin/main` (UI Redesign Step 1 push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

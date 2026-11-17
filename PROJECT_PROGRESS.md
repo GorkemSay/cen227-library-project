@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Step 4.2 tamamlandı)
-- **Son Tamamlanan Görev:** Phase 4 — Step 4.2: Ortak yardımcı fonksiyonların (`js/utils.js`) ve bozuk veriyi koruyan güvenli `LocalStorage` katmanının (`js/storage.js`) oluşturulması
-- **Bir Sonraki Görev:** Phase 4 — Step 4.3: Merkezi iş kuralları servis katmanının (`js/libraryService.js`) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Yardımcı araçlar ve bozuk veriyi otomatik silmeden koruyan LocalStorage erişim katmanı tamamlandı ve test edildi. Sıradaki adımda tüm kütüphane iş kurallarını yöneten `libraryService.js` yazılacak.
+- **Aktif Geliştirme Aşaması:** Phase 4 — Data Models and Storage (Tamamlandı) → Phase 5 — Book Catalog (Sırada)
+- **Son Tamamlanan Görev:** Phase 4 — Step 4.3: Merkezi iş kuralları servis katmanının (`js/libraryService.js`) geliştirilmesi
+- **Bir Sonraki Görev:** Phase 5 — Book Catalog: `index.html` katalog sayfasının dinamik listeleme, arama, kategori filtreleme ve sıralama özelliklerinin (`js/pages/catalog.js` & `css/style.css` kart stilleri) geliştirilmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Tüm veri modelleri, güvenli LocalStorage katmanı ve merkezi kütüphane iş kuralları tamamlandı ve birim testleriyle doğrulandı. Sıradaki fazda sayfa arayüzleri ve kullanıcı etkileşimleri hayata geçirilecek.
 
 ---
 
@@ -117,7 +117,17 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `js/storage.js` (Güncellendi)
   - `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock `window.localStorage` ve `URLSearchParams` ile çalıştırılan birim testlerinde tarih hesaplama, ilk kurulum seed yükleme, kullanıcı verisinin yeniden yüklemede korunması ve bozuk JSON / hatalı tip durumunda verinin silinmeden korunması senaryolarının tamamı geçti (`ALL_STEP_4_2_TESTS_PASSED`).
-- **Git Commit Bilgisi:** `Implement utilities and safe LocalStorage storage layer` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `a58ddd1` (`Implement utilities and safe LocalStorage storage layer`) — `origin/main` üzerine push'landı.
+
+### [9] Phase 4 — Step 4.3: Central Library Domain Service Layer
+- **Tamamlanan İşlemler:**
+  - `js/libraryService.js` içinde `initializeLibraryService`, türetilmiş stok (`getBooksWithAvailability`, `getBookById`), kategori listeleme (`getBookCategories`), üye kayıt/doğrulama (`registerMember`), ödünç alma kuralları (`borrowBook`), birleştirilmiş kayıt okuma (`getLoansWithDetails`), durum hesaplama (`getLoanStatus`) ve kitap iade (`returnLoan`) fonksiyonları geliştirildi.
+  - Eksik/silinmiş referanslar için güvenli yedek gösterim (`hasMissingReference`) ve çift iade / tekrarlı aktif ödünç / tekrarlı e-posta engelleri eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/libraryService.js` (Güncellendi)
+  - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde çalıştırılan birim testlerinde tüm iş kuralları (müsaitlik düşüş/artışı, geçersiz ID, üye doğrulama, tekrarlı e-posta/ödünç engeli, çift iade engeli, gecikmiş/iade durumları, kopuk referans toleransı) doğrulandı (`ALL_STEP_4_3_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Implement library domain service layer` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -155,7 +165,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 4 — Step 4.3:** Merkezi iş kuralları servis katmanının (`js/libraryService.js`) yazılması (dinamik müsaitlik hesabı, üye doğrulama/kayıt, ödünç alma/iade kuralları ve durum hesaplama).
+- **Sıradaki Görev:** **Phase 5 — Book Catalog:** `js/pages/catalog.js` ile dinamik kitap kartlarının oluşturulması, arama, kategori filtreleme, sıralama ve boş durum (`empty-state`) yönetiminin geliştirilmesi. *(Öncesinde Step 4.3 değişiklikleri için Git commit/push önerildi.)*
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -164,6 +174,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Implement utilities and safe LocalStorage storage layer`
-- **Son Başarılı Push:** `main` → `origin/main` (Step 4.2 değişiklikleri push'landı)
+- **Son Başarılı Commit:** `Implement library domain service layer`
+- **Son Başarılı Push:** `main` → `origin/main` (Phase 4 tamamlandı ve push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

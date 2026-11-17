@@ -28,7 +28,7 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 3 Completed (Project Skeleton) — Next: Phase 4 (Data Models and Storage).  
+> **Current Stage:** Phase 4 Completed (Data Models, Safe Storage & Domain Service Layer) — Next: Phase 5 (Book Catalog).  
 > Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
 
 ### Completed
@@ -37,9 +37,10 @@ The application consists of four interconnected pages required by the assignment
 - [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and base project documentation (`README.md`)
 - [x] Semantic HTML5 skeleton and shared navigation across all four pages (`index.html`, `book.html`, `membership.html`, `loans.html`)
 - [x] Base CSS styling (`css/style.css`, `css/responsive.css`) and modular ES6 JavaScript entry points
+- [x] Centralized data models (`Book`, `Member`, `Loan`), 14-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 
 ### Planned / In Progress
-- [ ] Centralized data models (`Book`, `Member`, `Loan`), initial catalog dataset (12+ books), and safe `LocalStorage` persistence layer
+- [ ] Dynamic book catalog with real-time search, category filter, and sorting (`index.html`)
 - [ ] Dynamic book catalog with real-time search, category filter, and sorting
 - [ ] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status
 - [ ] Member registration form with client-side validation and duplicate email prevention

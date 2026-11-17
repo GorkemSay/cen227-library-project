@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Phase 6 — Book Details (Tamamlandı) → Phase 7 — Membership (Sırada)
-- **Son Tamamlanan Görev:** Phase 6: `book.html` kitap künyesi sayfasının URL `?id=` okuma, tam bibliyografik görünüm, geçersiz ID hata yönetimi ve `membership.html?bookId=...` yönlendirmesinin geliştirilmesi (`js/pages/bookDetail.js`, `css/style.css`, `css/responsive.css`)
-- **Bir Sonraki Görev:** Phase 7 — Membership: `membership.html` üzerindeki yeni üyelik oluşturma formu, HTML5 + JS alan doğrulama, tekrarlı e-posta engeli ve kayıtlı üye rehberinin geliştirilmesi (`js/pages/membership.js`) *(Kullanıcı onayı bekleniyor)*
-- **Genel Proje Durumu:** Katalog ve kitap künyesi sayfaları tamamlandı ve sayfalar arası URL veri aktarımı aktif hale getirildi. Sıradaki fazda üyelik kayıt formu geliştirilecek.
+- **Aktif Geliştirme Aşaması:** Phase 7 — Membership (Tamamlandı) → Phase 8 — Borrowing System (Sırada)
+- **Son Tamamlanan Görev:** Phase 7: `membership.html` üzerindeki yeni üyelik oluşturma formu, HTML5 + JS alan doğrulama, tekrarlı e-posta engeli, otomatik üye numarası aktarımı ve kayıtlı üye rehberinin geliştirilmesi (`js/pages/membership.js` & `css/style.css`)
+- **Bir Sonraki Görev:** Phase 8 — Borrowing System: `membership.html` sayfasının 2. bölümü olan kitap ödünç alma formu, `?bookId=` otomatik seçimi, varsayılan tarihler ve ödünç kuralları entegrasyonunun geliştirilmesi *(Kullanıcı onayı bekleniyor)*
+- **Genel Proje Durumu:** Üyelik kayıt sistemi ve doğrulama kuralları tamamlandı. Sıradaki fazda kitap ödünç alma formu hayata geçirilecek.
 
 ---
 
@@ -154,6 +154,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile boş ID, geçersiz ID (`book-999`), müsait kitap (`book-001` → `membership.html?bookId=book-001`) ve stoksuz kitap (`book-005` → pasif buton) senaryolarının tamamı geçti (`ALL_STEP_6_BOOK_DETAIL_TESTS_PASSED`).
 - **Git Commit Bilgisi:** `Implement book detail page and URL navigation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
+### [12] Phase 7 — Membership Registration (`membership.html` Bölüm 1)
+- **Tamamlanan İşlemler:**
+  - `js/pages/membership.js` içinde HTML5 kısıt (`validity`) + JS alan doğrulama, alan altı hata mesajları (`.field-error`, `.is-invalid`, `aria-invalid`), tekrarlı e-posta engeli ve yeni üye kaydı (`registerMember`) akışı geliştirildi.
+  - Kayıt başarılı olduğunda üretilen üye numarasının (`MEM-xxxx`) doğrudan `#borrow-member-id` alanına aktarılması ve kayıtlı üyeler rehberinden tek tıkla üye seçilebilmesi sağlandı.
+  - `css/style.css` içine form geri bildirim (`.feedback-success`, `.feedback-error`), hatalı input vurgusu ve kayıtlı üye kartı stilleri eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/pages/membership.js` (Güncellendi)
+  - `css/style.css` (Güncellendi)
+  - `PROJECT_PROGRESS.md`, `README.md` (Güncellendi)
+- **Test Durumu:** JavaScriptCore (`jsc -m`) üzerinde mock DOM ile boş form, tekrarlı e-posta, geçerli kayıt (`MEM-1003` üretimi ve `#borrow-member-id` aktarımı) ile rehberden üye seçimi senaryoları doğrulandı (`ALL_STEP_7_MEMBERSHIP_TESTS_PASSED`).
+- **Git Commit Bilgisi:** `Add membership registration form and validation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+
 ---
 
 ## 4. Technical Decisions
@@ -190,7 +202,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 6. Next Steps
 
-- **Sıradaki Görev:** **Phase 7 — Membership:** `membership.html` sayfasının 1. bölümü olan yeni üyelik oluşturma formunun, alan bazlı doğrulama mesajlarının, tekrarlı e-posta kontrolünün ve kayıtlı üye seçici rehberinin (`js/pages/membership.js`) geliştirilmesi.
+- **Sıradaki Görev:** **Phase 8 — Borrowing System:** `membership.html` üzerindeki 2. bölüm olan kitap ödünç alma formunun geliştirilmesi (`?bookId=` ile otomatik kitap seçimi, bugünün tarihi ve +14 gün varsayılan iade tarihi, stok/üye/mükerrer ödünç kontrolleri ve işlem sonrası geri bildirim).
 - **Onay Durumu:** **Henüz onaylanmadı (Kullanıcı onayı bekleniyor).**
 
 ---
@@ -199,6 +211,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Implement book detail page and URL navigation`
-- **Son Başarılı Push:** `main` → `origin/main` (Phase 6 tamamlandı ve push'landı)
+- **Son Başarılı Commit:** `Add membership registration form and validation`
+- **Son Başarılı Push:** `main` → `origin/main` (Phase 7 tamamlandı ve push'landı)
 - **Çalışma Dizini:** Temiz (Clean working tree)

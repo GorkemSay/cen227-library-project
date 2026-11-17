@@ -28,7 +28,7 @@ The application consists of four interconnected pages required by the assignment
 
 ## Features & Development Status
 
-> **Current Stage:** Phase 6 Completed (Book Details & URL Parameter Navigation) — Next: Phase 7 (Membership Registration).  
+> **Current Stage:** Phase 7 Completed (Membership Registration & Validation) — Next: Phase 8 (Borrowing System).  
 > Only verified, completed items are marked as done below; remaining modules are actively being implemented step by step.
 
 ### Completed
@@ -40,9 +40,10 @@ The application consists of four interconnected pages required by the assignment
 - [x] Centralized data models (`Book`, `Member`, `Loan`), 14-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 - [x] Dynamic book catalog with real-time search, category filter, sorting, and live availability (`index.html`)
 - [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
+- [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)
 
 ### Planned / In Progress
-- [ ] Member registration form with client-side validation and duplicate email prevention (`membership.html`)
+- [ ] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, and duplicate active loan prevention (`membership.html`)
 - [ ] Dynamic book catalog with real-time search, category filter, and sorting
 - [ ] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status
 - [ ] Member registration form with client-side validation and duplicate email prevention

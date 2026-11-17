@@ -315,6 +315,15 @@ a:hover {
   outline: 2px solid rgba(15, 118, 110, 0.2);
 }
 
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+  background-color: #fffafa;
+}
+
+.form-control.is-invalid:focus {
+  outline: 2px solid rgba(185, 28, 28, 0.2);
+}
+
 .field-error {
   min-height: 1.1rem;
   font-size: 0.82rem;
@@ -378,6 +387,11 @@ a:hover {
 
 .btn-block {
   width: 100%;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
 }
 
 /* Status Badges */
@@ -701,7 +715,21 @@ a:hover {
 .form-feedback {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.feedback-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #86efac;
+}
+
+.feedback-error {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: #fca5a5;
 }
 
 .members-directory {
@@ -716,11 +744,70 @@ a:hover {
   color: var(--color-primary);
 }
 
+.directory-hint {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
 .members-list {
   margin-top: var(--space-sm);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+}
+
+.directory-empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.member-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.member-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.member-id-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.member-item-name {
+  font-size: 0.92rem;
+  color: var(--color-primary);
+}
+
+.member-item-email {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  word-break: break-word;
 }
 
 /* Loan Records Table */

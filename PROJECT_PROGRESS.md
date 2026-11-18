@@ -6,15 +6,15 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 1. Project Overview
 
-| Alan | Bilgi |
-|---|---|
-| **Proje Adı** | Library Management System |
-| **Ders** | CEN227 Internet Programming (Midterm Project) |
-| **Proje Numarası / Teması** | #38 — Kütüphane (Library) |
-| **Öğrenci** | Görkem Say (`GorkemSay`) |
+| Alan                        | Bilgi                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Proje Adı**               | Library Management System                                                                                     |
+| **Ders**                    | CEN227 Internet Programming (Midterm Project)                                                                 |
+| **Proje Numarası / Teması** | #38 — Kütüphane (Library)                                                                                     |
+| **Öğrenci**                 | Görkem Say (`GorkemSay`)                                                                                      |
 | **Kullanılan Teknolojiler** | HTML5, CSS3, Vanilla JavaScript (ES6 Modules), LocalStorage API, URL Query Parameters, Git, GitHub CLI (`gh`) |
-| **GitHub Repository** | `https://github.com/GorkemSay/cen227-library-project` |
-| **Repository Görünürlüğü** | Private (`main` branch) |
+| **GitHub Repository**       | `https://github.com/GorkemSay/cen227-library-project`                                                         |
+| **Repository Görünürlüğü**  | Private (`main` branch)                                                                                       |
 
 ---
 
@@ -30,6 +30,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 ## 3. Completed Tasks
 
 ### [1] Phase 1 — Requirements Analysis & Architecture Planning
+
 - **Tamamlanan İşlemler:**
   - Resmî CEN227 ödev gereksinimleri ile projeyi güçlendiren ek mühendislik özellikleri ayrıştırıldı.
   - Dört zorunlu sayfanın (`index.html`, `book.html`, `membership.html`, `loans.html`) sorumlulukları ve veri akışı tanımlandı.
@@ -40,6 +41,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** Yok.
 
 ### [2] Phase 2 — Step 2.1: Git & GitHub CLI Environment Verification
+
 - **Tamamlanan İşlemler:**
   - `git` (`v2.56.0`) ve `gh` (`v2.103.2`) kurulumları doğrulandı.
   - `gh auth status` ile aktif hesabın `GorkemSay` olduğu ve `repo` yetkisinin bulunduğu teyit edildi.
@@ -49,6 +51,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** Yok.
 
 ### [3] Phase 2 — Step 2.2: Local Git Setup, `.gitignore` & Private GitHub Repository Creation
+
 - **Tamamlanan İşlemler:**
   - Yerel çalışma dizininde `git init -b main` ile Git deposu başlatıldı.
   - macOS sistem dosyaları (`.DS_Store`), IDE ayarları (`.vscode/`, `.idea/`) ve geçici dosyalar için `.gitignore` oluşturuldu.
@@ -59,6 +62,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** Henüz commit atılmadı (Phase 3 sonunda ilk iskelet ile birlikte commitlenecek).
 
 ### [4] Phase 3 — Step 3.1: Initial `PROJECT_PROGRESS.md` and `README.md` Creation
+
 - **Tamamlanan İşlemler:**
   - Kalıcı proje hafızası olarak `PROJECT_PROGRESS.md` oluşturuldu.
   - Projenin mevcut durumunu, mimarisini ve kurulum adımlarını dürüst ve profesyonel biçimde açıklayan İngilizce `README.md` başlangıç sürümü hazırlandı.
@@ -69,6 +73,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** Henüz commit atılmadı.
 
 ### [5] Phase 3 — Step 3.2: Semantic HTML5 Skeletons & Shared Navigation
+
 - **Tamamlanan İşlemler:**
   - Dört zorunlu sayfa (`index.html`, `book.html`, `membership.html`, `loans.html`) semantik HTML5 etiketleriyle (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) oluşturuldu.
   - Sayfalar arası ortak navigasyon (`aria-current="page"` ile aktif sayfa gösterimi) tanımlandı.
@@ -83,6 +88,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `db17b04` (`Initial project setup and HTML page skeletons`) — `origin/main` üzerine push'landı.
 
 ### [6] Phase 3 — Step 3.3: Base CSS Design System & ES6 Module Skeletons
+
 - **Tamamlanan İşlemler:**
   - CSS Custom Properties (koyu lacivert `#1b2a4a`, krem `#f8f7f4`, koyu teal `#0f766e`) ile sade, akademik temel tasarım sistemi (`css/style.css`) ve tablet/mobil medya sorguları (`css/responsive.css`) oluşturuldu.
   - Veri, yardımcı araçlar, storage, service katmanı ve 4 sayfa kontrolcüsü için 9 adet ES6 modül iskeleti oluşturuldu.
@@ -98,6 +104,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `5c0545a` (`Add base CSS layout and ES6 module skeletons`) — `origin/main` üzerine push'landı.
 
 ### [7] Phase 4 — Step 4.1: Initial Catalog & Fictional Seed Datasets
+
 - **Tamamlanan İşlemler:**
   - `js/data/books.js` içinde 6 farklı kategoriden (`Yazılım Mühendisliği`, `Bilgisayar Bilimleri`, `Web Geliştirme`, `Türk Edebiyatı`, `Dünya Klasikleri`, `Bilim ve Tarih`, `Felsefe`) toplam 14 kitaplık veri seti tanımlandı (`availableCopies` alanı tutulmadan yalnızca `totalCopies` ile).
   - `js/data/seed.js` içinde kurgusal olduğu `isDemo: true` ile işaretlenmiş 2 demo üye ve 3 demo ödünç kaydı (1 Aktif, 1 Gecikmiş, 1 İade Edilmiş) oluşturuldu. `book-005` (`totalCopies: 1`) için gecikmiş aktif ödünç verilerek tükenmiş stok senaryosu hazırlandı.
@@ -109,6 +116,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `f2db939` (`Add initial book catalog and demo seed datasets`) — `origin/main` üzerine push'landı.
 
 ### [8] Phase 4 — Step 4.2: Utilities & Safe LocalStorage Persistence Layer
+
 - **Tamamlanan İşlemler:**
   - `js/utils.js` içine tarih yardımcıları (`getTodayISODate`, `isValidISODate`, `addDaysToISODate`, `formatDisplayDate`), URL okuma (`getQueryParam`), Türkçe metin normalizasyonu (`normalizeTurkishText`), çakışmasız sıralı ID üreticisi (`generateUniqueId`) ve uyarı banner'ı göstericisi (`renderStorageWarnings`) eklendi.
   - `js/storage.js` içine yalnızca anahtar (`raw === null`) yokken ilk kurulum seed verisini yazan, bozuk JSON veya dizi dışı veri tespit ettiğinde ise **mevcut kullanıcı verisini kesinlikle silmeyen / üzerine yazmayan** korumalı okuma/yazma fonksiyonları yazıldı.
@@ -120,6 +128,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `a58ddd1` (`Implement utilities and safe LocalStorage storage layer`) — `origin/main` üzerine push'landı.
 
 ### [9] Phase 4 — Step 4.3: Central Library Domain Service Layer
+
 - **Tamamlanan İşlemler:**
   - `js/libraryService.js` içinde `initializeLibraryService`, türetilmiş stok (`getBooksWithAvailability`, `getBookById`), kategori listeleme (`getBookCategories`), üye kayıt/doğrulama (`registerMember`), ödünç alma kuralları (`borrowBook`), birleştirilmiş kayıt okuma (`getLoansWithDetails`), durum hesaplama (`getLoanStatus`) ve kitap iade (`returnLoan`) fonksiyonları geliştirildi.
   - Eksik/silinmiş referanslar için güvenli yedek gösterim (`hasMissingReference`) ve çift iade / tekrarlı aktif ödünç / tekrarlı e-posta engelleri eklendi.
@@ -130,6 +139,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `bba8078` (`Implement library domain service layer`) — `origin/main` üzerine push'landı.
 
 ### [10] Phase 5 — Book Catalog (`index.html`)
+
 - **Tamamlanan İşlemler:**
   - `js/pages/catalog.js` ile 14 kitap için dinamik kart oluşturma (`createElement`/`textContent`), CSS tabanlı kapak yer tutucuları, müsaitlik rozetleri, katalog özet istatistikleri, canlı arama, kategori filtresi, 5 seçenekli sıralama, filtre sıfırlama ve boş durum (`#catalog-empty-state`) yönetimi eklendi.
   - Her kitap kartından `book.html?id=...` şeklinde detay sayfası bağlantıları oluşturuldu.
@@ -142,6 +152,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `Build dynamic catalog page with search, filtering, and sorting` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ### [11] Phase 6 — Book Details (`book.html`)
+
 - **Tamamlanan İşlemler:**
   - `js/pages/bookDetail.js` içinde URL `?id=` parametresi okunarak seçilen kitabın 10 bibliyografik alanı (`<dl>`), açıklaması, CSS kapak yer tutucusu ve canlı müsaitlik durumu dinamik olarak render edildi.
   - Eksik veya geçersiz `?id=` parametresi geldiğinde uygulamanın çökmeden açıklayıcı hata durumunu (`#book-error-state`) göstermesi sağlandı.
@@ -155,6 +166,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `Implement book detail page and URL navigation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ### [12] Phase 7 — Membership Registration (`membership.html` Bölüm 1)
+
 - **Tamamlanan İşlemler:**
   - `js/pages/membership.js` içinde HTML5 kısıt (`validity`) + JS alan doğrulama, alan altı hata mesajları (`.field-error`, `.is-invalid`, `aria-invalid`), tekrarlı e-posta engeli ve yeni üye kaydı (`registerMember`) akışı geliştirildi.
   - Kayıt başarılı olduğunda üretilen üye numarasının (`MEM-xxxx`) doğrudan `#borrow-member-id` alanına aktarılması ve kayıtlı üyeler rehberinden tek tıkla üye seçilebilmesi sağlandı.
@@ -167,12 +179,13 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `Add membership registration form and validation` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ### [13] UI Redesign — Step 1: Verified Real Book Covers & Atmospheric Background Assets
+
 - **Tamamlanan İşlemler:**
   - 14 kitabın her biri için ISBN ve baskı/dil/yayınevi bilgisiyle eşleşen gerçek kapak görselleri bulundu, görsel olarak tek tek doğrulandı ve optimize boyutlarla (15–59 KB, 300–439px) `assets/covers/book-001.jpg` – `book-014.jpg` olarak yerel projeye kaydedildi:
     - `book-001`..`book-008`, `book-010`..`book-012`: Open Library Covers API (ISBN eşleşmesiyle doğrulandı).
-    - `book-009` (*Tutunamayanlar*): İletişim Yayınları resmî kitap kapak görseli (`iletisim.com.tr` — Open Library'de iç sayfa taraması çıkması nedeniyle yayınevi kaynağına geçildi).
-    - `book-013` (*Sapiens*): Kolektif Kitap baskısının gerçek ISBN'i (`978-6055029357`) düzeltilip Open Library üzerinden doğrulandı.
-    - `book-014` (*Sofie'nin Dünyası*): Pan Yayıncılık baskısının gerçek ISBN'i (`978-9758434572`) düzeltilip Türkçe Wikipedia (`tr.wikipedia.org`, Sabir Yücesoy çevirili Pan baskısı) üzerinden doğrulandı.
+    - `book-009` (_Tutunamayanlar_): İletişim Yayınları resmî kitap kapak görseli (`iletisim.com.tr` — Open Library'de iç sayfa taraması çıkması nedeniyle yayınevi kaynağına geçildi).
+    - `book-013` (_Sapiens_): Kolektif Kitap baskısının gerçek ISBN'i (`978-6055029357`) düzeltilip Open Library üzerinden doğrulandı.
+    - `book-014` (_Sofie'nin Dünyası_): Pan Yayıncılık baskısının gerçek ISBN'i (`978-9758434572`) düzeltilip Türkçe Wikipedia (`tr.wikipedia.org`, Sabir Yücesoy çevirili Pan baskısı) üzerinden doğrulandı.
   - `js/data/books.js` içine `coverImage`, `coverWidth`, `coverHeight` alanları ve mevcut LocalStorage verilerini sıfırlamadan `book.id` üzerinden kapak çözen `getBookCoverMeta(book)` yardımcısı eklendi.
   - `assets/backgrounds/library-bg.jpg` (1280×720, önceden bulanıklaştırılmış sıcak kütüphane rafı atmosferi, 136 KB) oluşturuldu.
 - **Oluşturulan / Değiştirilen Dosyalar:**
@@ -183,13 +196,14 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `72325ce` (`Add verified book cover assets and blurred background`) — `origin/main` üzerine push'landı.
 
 ### [14] UI Redesign — Step 1b: 8 New History & Sociology Books with Verified Covers
+
 - **Tamamlanan İşlemler:**
-  - Kullanıcının eklediği 8 eser (`book-015`..`book-022`: *Haçlı Seferleri Tarihi*, *Bildiğimiz Dünyanın Sonu*, *Tarihsel Kapitalizm ve Kapitalist Uygarlık*, *İmparatorluk Çağı*, *Sermaye Çağı*, *Devrim Çağı*, *İslam'ın Serüveni (3 Cilt Takım)*, *Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi (4 Cilt)*) Türkçe baskı künyeleriyle `js/data/books.js` koleksiyonuna eklendi (`Tarih` ve `Sosyoloji` kategorileriyle toplam 22 kitap).
+  - Kullanıcının eklediği 8 eser (`book-015`..`book-022`: _Haçlı Seferleri Tarihi_, _Bildiğimiz Dünyanın Sonu_, _Tarihsel Kapitalizm ve Kapitalist Uygarlık_, _İmparatorluk Çağı_, _Sermaye Çağı_, _Devrim Çağı_, _İslam'ın Serüveni (3 Cilt Takım)_, _Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi (4 Cilt)_) Türkçe baskı künyeleriyle `js/data/books.js` koleksiyonuna eklendi (`Tarih` ve `Sosyoloji` kategorileriyle toplam 22 kitap).
   - Her eserin Türkçe baskı kapağı kaynağından doğrulanıp optimize edilerek `assets/covers/book-015.jpg` – `book-022.jpg` olarak kaydedildi:
-    - `book-015` (*Haçlı Seferleri Tarihi*): Selenge Yayınları resmî kitap sayfası (`selenge.com.tr`).
+    - `book-015` (_Haçlı Seferleri Tarihi_): Selenge Yayınları resmî kitap sayfası (`selenge.com.tr`).
     - `book-016`, `book-017` (Wallerstein — Metis Yayınları) & `book-018`, `book-019`, `book-020` (Hobsbawm — Dost Kitabevi): Open Library Covers API (ISBN eşleşmesiyle doğrulandı).
-    - `book-021` (*İslam'ın Serüveni*, Phoenix Yayınevi): Resmî dağıtımcı sayfası (`siyasalkitap.com`, 6. baskı 1. kitap görseli).
-    - `book-022` (*Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi*, Liberus Yayınları 4 Cilt Set): Resmî yayınevi set sayfası (`liberus.com.tr`).
+    - `book-021` (_İslam'ın Serüveni_, Phoenix Yayınevi): Resmî dağıtımcı sayfası (`siyasalkitap.com`, 6. baskı 1. kitap görseli).
+    - `book-022` (_Roma İmparatorluğu'nun Gerileyiş ve Çöküş Tarihi_, Liberus Yayınları 4 Cilt Set): Resmî yayınevi set sayfası (`liberus.com.tr`).
   - `js/storage.js` içindeki `loadBooks()` fonksiyonu, mevcut valid LocalStorage önbelleğini sıfırlamadan ve bozuk veriye dokunmadan yalnızca yeni eklenen kitap ID'lerini güvenli biçimde sona ekleyecek şekilde güncellendi.
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `assets/covers/book-015.jpg` .. `book-022.jpg` (Oluşturuldu)
@@ -198,6 +212,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `8718352` (`Add 8 history and sociology books with verified covers`) — `origin/main` üzerine push'landı.
 
 ### [15] UI Redesign — Step 2: Burgundy & Warm Stone Glass Design System & Shared HTML Layout
+
 - **Tamamlanan İşlemler:**
   - Dört HTML sayfasında (`index.html`, `book.html`, `membership.html`, `loans.html`) Google Fonts üzerinden Türkçe destekli (`latin-ext` + `latin`) `Instrument Serif` ve `Inter` fontları bağlandı; skip-link erişilebilirlik bağlantısı eklendi; üst menüden `KYS` monogramı ve alt başlık kaldırılarak yalnızca bordo serif `Kütüphane Yönetim Sistemi` başlığı bırakıldı; `membership.html` içindeki `Bölüm 1`/`Bölüm 2` rozetleri kaldırıldı.
   - `css/style.css` ve `css/responsive.css` dosyaları `#702D38` kırık koyu bordo ana vurgu, sıcak taş/bej zemin (`#EFE7DC`), önceden bulanıklaştırılmış kütüphane arka plan katmanı (`assets/backgrounds/library-bg.jpg`), `@supports (backdrop-filter: blur(10px))` kontrollü cam yüzeyler + opak fallback, yüksek opaklıklı form/tablo alanları, ayrı anlamsal durum renkleri (yeşil/turuncu/kırmızı), `:focus-visible` odak halkaları ve 3→2→1 sütun duyarlı kırılımlarla yeniden düzenlendi.
@@ -209,6 +224,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `5edd765` (`Apply burgundy warm-stone glass design system and shared layout`) — `origin/main` üzerine push'landı.
 
 ### [16] UI Redesign — Step 3: Real Book Covers in Catalog & Book Detail Pages
+
 - **Tamamlanan İşlemler:**
   - `js/utils.js` içine ortak `createEl`, `createBookCoverFallback`, `createBookCoverFrame` (doğal boyutlu `width`/`height`, ekran dışı `loading="lazy"`, ilk kart/detay kapağında `fetchpriority="high"`, döngüye girmeyen tek-seferlik `{ once: true }` hata yakalayıcısı) ve `createAvailabilityIndicator` (düşük doygunluklu durum noktası + metin) yardımcıları eklendi.
   - `js/pages/catalog.js` yatay kapak-solda / bilgi-sağda 3 sütunlu kart düzenine ve ekran okuyucu için disambigüe edilmiş `Künyeyi incele — <Kitap Adı>` bağlantılarına güncellendi.
@@ -219,6 +235,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `0295689` (`Update catalog and book detail pages with real book covers`) — `origin/main` üzerine push'landı.
 
 ### [17] UI Redesign — Step 4 / Phase 8: Book Borrowing Workflow (`membership.html` Bölüm 2)
+
 - **Tamamlanan İşlemler:**
   - `js/pages/membership.js` içine kitap seçicisini canlı müsaitlik sayılarıyla dolduran (`book-005` gibi stoksuz kitapları `disabled` işaretleyen), URL `?bookId=` parametresiyle gelen kitabı otomatik seçen ve bugünün tarihi + 14 gün son iade tarihini ayarlayan ödünç alma akışı eklendi.
   - Alan bazlı doğrulama, geçersiz üye engeli, tarih sırası kontrolü, tekrarlı aktif ödünç engeli, başarı sonrası `loans.html` bağlantılı geri bildirim ve kitap seçicisinde anlık stok düşüşü sağlandı; ortak `createEl` yardımcısı `js/utils.js`'ten kullanıldı.
@@ -228,6 +245,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `3934bbc` (`Implement book borrowing workflow and URL preselection`) — `origin/main` üzerine push'landı.
 
 ### [18] UI Redesign — Step 5 / Phase 9: Loan Records Table & Returns (`loans.html`)
+
 - **Tamamlanan İşlemler:**
   - `js/pages/loans.js` içinde `getLoansWithDetails()`, `getBooksWithAvailability()` ve `returnLoan()` çağrılarını kullanan dinamik ödünç tablosu denetleyicisi oluşturuldu (`Toplam`, `Aktif`, `Gecikmiş`, `İade Edildi` özet sayaçları; durum filtresi; `borrowed-desc`/`borrowed-asc`/`due-asc`/`due-desc` sıralaması; tek tıkla `İade Al` işlemi ve iade sonrası odak/erişilebilir geri bildirim).
   - Sıralama ve filtreleme işlemlerinde mevcut `<tr>` DOM düğümleri korunarak `moveBefore` / `append` ile yeniden sıralandı; `loans.html` üzerinde `tbody` yerine ayrı görsel-gizli `#loans-results-status` canlı duyuru bölgesi ve klavye ile kaydırılabilir `tabindex="0" role="region"` tablo kapsayıcısı tanımlandı.
@@ -238,6 +256,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `aa4305f` (`Implement loan records table, filtering, sorting, and book returns`) — `origin/main` üzerine push'landı.
 
 ### [19] UI Redesign — Step 6 / Phase 10–11: Real Browser E2E Verification, Visual Polish & Screenshots
+
 - **Tamamlanan İşlemler:**
   - Gerçek Google Chrome tarayıcısında (`chrome_devtools` MCP) masaüstü (`1440×900`), tablet (`768×1024`) ve mobil (`390×844` hedeflenen, pencere minimum genişliği `500×844`) görünümlerde 4 sayfanın tamamı görsel ve etkileşimli olarak incelendi:
     - Katalog araması (`"Wallerstein"` → 2 sonuç), kategori filtresi (`"Tarih"` → 6 sonuç), sıralama, sıfırlama; `book.html?id=book-015` ve geçersiz/boş parametre sayfaları (`book.html`, `book.html?id=book-999`, `membership.html?bookId=book-999`); `membership.html?bookId=book-015` ön seçimi ve boş form doğrulama hataları; `loans.html` durum/tarih filtrelemesi ve `@container` mobil kart düzeni doğrulandı.
@@ -253,6 +272,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Git Commit Bilgisi:** `0f0e6b8` (`Complete browser verification, visual polish, and add final screenshots`) — `origin/main` üzerine push'landı.
 
 ### [20] UI Redesign — Header Brand & Serif Typography Refinement (`Lora` 600)
+
 - **Tamamlanan İşlemler:**
   - `Instrument Serif` (yalnızca `400` ağırlıkta sunulan ve sıkışık yapılı font) kullanımında üst soldaki `"Kütüphane Yönetim Sistemi"` metnindeki `Y` ve `ö` harflerinin iç içe görünmesi ve metnin ince kalması nedeniyle dört HTML sayfasında (`index.html`, `book.html`, `membership.html`, `loans.html`) Google Fonts `Lora` (`500;600;700`, `latin-ext` destekli) bağlandı.
   - `css/style.css` içinde `--font-serif` token'ı `"Lora", Georgia, "Times New Roman", serif` olarak güncellendi; `.brand-title` için `clamp(1.2rem, 1.06rem + 0.48vw, 1.38rem)`, `font-weight: 600` ve `letter-spacing: 0.012em` uygulanarak kalınlık ve `Yö` aralığı düzeltildi, tüm sayfa ve kart serif başlıkları `font-weight: 600` ile dengelendi.
@@ -260,7 +280,7 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `index.html`, `book.html`, `membership.html`, `loans.html`, `css/style.css`, `assets/screenshots/catalog-desktop.png`, `assets/screenshots/catalog-mobile.png`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Chrome DevTools üzerinde masaüstü (`1440×900`) ve mobil (`390×844` hedeflenen) görünümler `ignoreCache: true` ile doğrulandı (`0` konsol hatası, `Lora` `.woff2` ve `40/40` katalog varlığı `[200]`); HTML/CSS/README yapı kontrolü (`FINAL_STRUCTURE_AND_README_OK 6`) geçti.
-- **Git Commit Bilgisi:** `Refine header brand and serif typography with Lora 600` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `b5cafc6` (`Refine header brand and serif typography with Lora 600`) — `origin/main` üzerine push'landı.
 
 ---
 
@@ -315,6 +335,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Refine header brand and serif typography with Lora 600`
+- **Son Başarılı Commit:** `b5cafc6` (`Refine header brand and serif typography with Lora 600`)
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

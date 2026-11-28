@@ -36,14 +36,14 @@ The application consists of four interconnected pages required by the assignment
 - [x] Local Git repository initialization and private GitHub repository setup
 - [x] Persistent engineering log (`PROJECT_PROGRESS.md`) and project documentation (`README.md`)
 - [x] Semantic HTML5 skeleton and shared navigation across all four pages (`index.html`, `book.html`, `membership.html`, `loans.html`)
-- [x] Warm stone & burgundy glass design system (`css/style.css`, `css/responsive.css`) with verified local book covers under `assets/covers/`
+- [x] Warm stone & burgundy glass design system (`css/style.css`, `css/responsive.css`) with color-adapted Ephesus Library of Celsus ASCII architectural background (`assets/backgrounds/ephesus-ascii-bg.jpg`) and verified local book covers under `assets/covers/`
 - [x] Centralized data models (`Book`, `Member`, `Loan`), 22-book initial dataset, safe `LocalStorage` persistence layer, and domain business logic (`libraryService.js`)
 - [x] Dynamic book catalog with real-time search, category filter, sorting, and live availability (`index.html`)
 - [x] Book detail view with URL parameter parsing (`?id=`), graceful invalid-ID error handling, and availability status (`book.html`)
 - [x] Member registration form with HTML5/JS validation, duplicate email prevention, and member directory (`membership.html`)
 - [x] Book borrowing workflow with member verification, stock checks, `?bookId=` pre-selection, default 14-day due date, and duplicate active loan prevention (`membership.html`)
 - [x] Loan records table with automatic overdue calculation, status filtering, date sorting, one-click book return handling, and container-query responsive card layout (`loans.html`)
-- [x] Real Chrome browser multi-viewport verification (`1440×900`, `768×1024`, mobile `500×844` / `@media <= 640px`) and final documentation screenshots
+- [x] Real browser multi-viewport verification (`1440×900`, `1280×800`, `768×1024`, `390×844`) and final documentation screenshots
 
 ---
 
@@ -100,7 +100,9 @@ cen227-library-project/
 │
 ├── assets/
 │   ├── backgrounds/
-│   │   └── library-bg.jpg      # Subtle pre-blurred warm library backdrop
+│   │   ├── ephesus-ascii-original.jpg  # Preserved original Ephesus Library of Celsus ASCII artwork
+│   │   ├── ephesus-ascii-bg.jpg        # Active color-adapted ASCII architectural backdrop
+│   │   └── library-bg.jpg              # Legacy blurred library backdrop
 │   ├── covers/
 │   │   └── book-001.jpg .. book-022.jpg  # Verified real book cover images
 │   └── screenshots/            # Desktop & mobile verification screenshots
@@ -180,8 +182,8 @@ The application manages three relational entities linked by unique IDs:
 ## Validation and Testing
 
 Verification was conducted progressively across two complementary layers:
-- **Real Chrome Browser & Network Audits (via Chrome DevTools MCP on `http://localhost:8123`):**
-  - Verified all four pages across desktop (`1440×900`), tablet (`768×1024`), and narrow mobile widths (`@media (max-width: 640px)` / `@container < 720px`) with **0 console errors/warnings** and **100% `[200]`/`[304]` asset responses** (including Google Fonts and all 22 local book cover images).
+- **Real Browser & Multi-Viewport Audits (on `http://localhost:8123`):**
+  - Verified all four pages across wide desktop (`1440×900`), standard laptop (`1280×800`), tablet (`768×1024`), and mobile (`390×844`) viewports with **0 console errors/warnings**, **0 horizontal overflow**, and **100% HTTP `200`** same-origin asset responses (including `ephesus-ascii-bg.jpg` and all 22 local book cover images).
   - Verified live catalog search (`"Wallerstein"` → 2), category filtering (`"Tarih"` → 6), sorting/reset, URL parameter navigation (`book.html?id=book-015` → `membership.html?bookId=book-015`), non-technical invalid/empty ID handling (`book.html`, `book-999`), empty client-side form validation alerts/focus, and `loans.html` filtering/sorting/responsive card layout.
 - **JavaScriptCore (`jsc -m`) Module & Mock-DOM Suites:**
   - Verified `LocalStorage` corruption protection, 22-book dataset uniqueness & `getBookCoverMeta` fallback, member registration & duplicate email prevention, `borrowBook()` business rule guards, and `returnLoan()` recalculation + row DOM node reuse across all page controllers (`index`, `book`, `membership`, `loans`).

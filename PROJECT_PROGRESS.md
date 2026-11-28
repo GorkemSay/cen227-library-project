@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 2 Tamamlandı (Tüm Sayfaların Doğrulanması ve Yoğun Yüzey İnce Ayarı) → Step 3 (Ekran Görüntüleri ve `README.md` Güncellemesi) Onay Bekliyor
-- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 2: `book.html`, `membership.html` ve `loans.html` sayfaları dört ekran boyutunda (`1440×900`, `1280×800`, `768×1024`, `390×844`) dolu, boş ve doğrulama durumlarıyla doğrulandı; `css/style.css` içinde `.data-table tbody tr` opaklığı `%90` (`:hover %98`) düzeyine çıkarılarak yoğun tablo satırlarının okunabilirliği güçlendirildi.
-- **Bir Sonraki Görev:** **Ephesus ASCII Redesign — Step 3:** `assets/screenshots/*.png` ekran görüntülerinin yeni Efes ASCII tasarımıyla yenilenmesi, `README.md` varlık/ekran görüntüsü bölümünün güncellenmesi ve son doğrulamaların yapılması *(Kullanıcı onayı bekleniyor)*.
-- **Genel Proje Durumu:** Dört sayfanın tüm işlevleri ve Efes ASCII tasarımı doğrulandı; yalnızca final ekran görüntüleri ve `README.md` güncellemesi (Step 3) kaldı.
+- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 3 Tamamlandı (Final Ekran Görüntüleri ve Dokümantasyon Tamamlandı)
+- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 3: `assets/screenshots/*.png` altındaki 6 ekran görüntüsü yeni Efes Celsus Kütüphanesi ASCII arka planlı son görünümlerle yenilendi; `README.md` ve `PROJECT_PROGRESS.md` güncellenip tüm otomatik ve statik kontroller çalıştırıldı.
+- **Bir Sonraki Görev:** **Proje Teslim / Kullanıcı İncelemesi:** Tüm işlevsel aşamalar ve Efes ASCII görsel güncellemesi eksiksiz tamamlanmıştır.
+- **Genel Proje Durumu:** Dört sayfa, 22 gerçek kapaklı kitap koleksiyonu, Efes ASCII arka planı, tüm ekran görüntüleri ve dokümantasyon güncel ve teslimata hazırdır.
 
 ---
 
@@ -302,7 +302,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `css/style.css`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tüm 3 sayfada ve 4 ekran boyutunda `0` konsol hatası/uyarısı, `0` yatay taşma ve `100%` `[200]` aynı-köken ağ yanıtı doğrulandı; tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik CSS kontrolü (`STEP2_STATIC_AUDIT_PASSED`) geçti.
-- **Git Commit Bilgisi:** `Polish dense surfaces and verify all pages with Ephesus ASCII background` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `5587e1e` (`Polish dense surfaces and verify all pages with Ephesus ASCII background`) — `origin/main` üzerine push'landı.
+
+### [23] Ephesus ASCII Background Redesign — Step 3: Final Screenshots & Documentation
+
+- **Tamamlanan İşlemler:**
+  - `assets/screenshots/` altındaki 6 ekran görüntüsü (`catalog-desktop.png`, `catalog-mobile.png`, `book-detail-desktop.png`, `membership-borrow-desktop.png`, `loans-desktop.png`, `loans-mobile.png`) yeni Efes Celsus Kütüphanesi ASCII arka planlı son tarayıcı çıktılarıyla yenilendi.
+  - `README.md` dosya ağacına `ephesus-ascii-original.jpg` ve `ephesus-ascii-bg.jpg` eklendi; tamamlanan özellikler ve 4 ekran boyutlu (`1440×900`, `1280×800`, `768×1024`, `390×844`) doğrulama özeti güncellendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `assets/screenshots/*.png` (6 ekran görüntüsü güncellendi)
+  - `README.md`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik HTML/CSS/varlık/README ekran görüntüsü kontrolü (`STEP3_FINAL_AUDIT_PASSED 6`) geçti.
+- **Git Commit Bilgisi:** `Refresh documentation and screenshots for Ephesus ASCII design` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -357,6 +368,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Polish dense surfaces and verify all pages with Ephesus ASCII background`
+- **Son Başarılı Commit:** `Refresh documentation and screenshots for Ephesus ASCII design`
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

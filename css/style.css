@@ -15,12 +15,15 @@
   /* Background & Warm Stone Surfaces */
   --color-bg: #efe7dc;
   --color-surface: #fbf8f3;
-  --color-surface-glass: rgba(251, 248, 243, 0.80);
-  --color-surface-glass-strong: rgba(252, 249, 245, 0.90);
+  --color-surface-header-glass: rgba(251, 248, 243, 0.86);
+  --color-surface-panel-glass: rgba(251, 248, 243, 0.86);
+  --color-surface-card-glass: rgba(251, 248, 243, 0.91);
+  --color-surface-glass: rgba(251, 248, 243, 0.86);
+  --color-surface-glass-strong: rgba(252, 249, 245, 0.94);
   --color-surface-muted: #f3ede4;
-  --color-control-bg: rgba(255, 253, 250, 0.94);
+  --color-control-bg: rgba(255, 253, 250, 0.96);
   --color-cover-frame: #f4efe7;
-  --color-border: rgba(118, 99, 84, 0.22);
+  --color-border: rgba(118, 99, 84, 0.24);
   --color-border-strong: rgba(112, 45, 56, 0.34);
 
   /* Text Colors */
@@ -44,7 +47,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing & Layout */
-  --container-max: 1200px;
+  --container-max: 1140px;
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -90,7 +93,7 @@ body {
   background-color: var(--color-bg);
 }
 
-/* Faint, pre-blurred warm library shelves backdrop */
+/* Dedicated Ephesus ASCII architectural backdrop layer */
 body::before {
   content: "";
   position: fixed;
@@ -100,12 +103,13 @@ body::before {
   background-color: var(--color-bg);
   background-image:
     linear-gradient(
-      180deg var(--in-oklab),
-      rgba(242, 234, 223, 0.78) 0%,
-      rgba(234, 223, 209, 0.85) 100%
+      90deg var(--in-oklab),
+      rgba(246, 240, 231, 0.44) 0%,
+      rgba(244, 237, 227, 0.26) 55%,
+      rgba(242, 234, 223, 0.14) 100%
     ),
-    url("../assets/backgrounds/library-bg.jpg");
-  background-position: center;
+    url("../assets/backgrounds/ephesus-ascii-bg.jpg");
+  background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -185,11 +189,11 @@ a:hover {
   box-shadow: 0 1px 6px rgba(48, 36, 28, 0.05);
 }
 
-@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
   .site-header {
-    background-color: var(--color-surface-glass-strong);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background-color: var(--color-surface-header-glass);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 }
 
@@ -304,17 +308,27 @@ a:hover {
   box-shadow: var(--shadow-sm);
 }
 
-@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
   .stat-pill,
-  .controls-panel,
-  .book-card,
+  .controls-panel {
+    background-color: var(--color-surface-panel-glass);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .book-card {
+    background-color: var(--color-surface-card-glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
   .book-detail-card,
   .form-card,
   .table-container,
   .empty-state {
-    background-color: var(--color-surface-glass);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background-color: var(--color-surface-glass-strong);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 }
 
@@ -1310,10 +1324,17 @@ a:hover {
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--color-border);
-  background-color: rgba(246, 240, 231, 0.78);
+  background-color: rgba(246, 240, 231, 0.88);
   color: var(--color-text-muted);
   padding-block: 0.85rem;
   font-size: 0.82rem;
+}
+
+@supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
+  .site-footer {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
 }
 
 .footer-inner {

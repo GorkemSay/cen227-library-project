@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** UI Redesign — Step 6 / Phase 10–11 Tamamlandı (Gerçek Tarayıcı, Çoklu Ekran Doğrulaması ve Ekran Görüntüleri Tamamlandı)
-- **Son Tamamlanan Görev:** UI Redesign — Step 6 (Phase 10–11): Gerçek Google Chrome tarayıcısı (`chrome_devtools` MCP) üzerinde `http://localhost:8123` üzerinden masaüstü (`1440×900`), tablet (`768×1024`) ve mobil (`390×844` hedeflenen / `500×844` pencere genişliği) doğrulama; görsel inceleme sonucu yakalanan tablo başlığı/rozet sarma, mobil 2×2 özet ızgara ve `/favicon.ico` 404 hata düzeltmelerinin uygulanması ve 6 ekran görüntüsünün `assets/screenshots/` altına eklenmesi
-- **Bir Sonraki Görev:** **Phase 12 — Final Teslim / Kullanıcı İncelemesi:** Kullanıcı ek iyileştirme talep etmediği sürece tüm geliştirme, tasarım ve doğrulama aşamaları tamamlanmıştır.
-- **Genel Proje Durumu:** Dört sayfa (`index.html`, `book.html`, `membership.html`, `loans.html`), 22 kitaplık gerçek kapaklı koleksiyon, tarayıcı/modül testleri ve dokümantasyon tamamlanmıştır.
+- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 1 Tamamlandı (Ortak Arka Plan & Katalog Görsel Dengesi) → Step 2 (Diğer Sayfaların Doğrulanması ve İnce Ayar) Onay Bekliyor
+- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 1: Orijinal Efes Celsus Kütüphanesi ASCII görseli (`assets/backgrounds/ephesus-ascii-original.jpg`) korundu; bulanıklık eklemeden sıcak taş/parşömen tonlarına uyarlanmış türev (`assets/backgrounds/ephesus-ascii-bg.jpg`) üretildi; `css/style.css` ve `css/responsive.css` üzerinde kademeli cam yüzey opaklıkları ve duyarlı arka plan konumlandırması uygulanıp `index.html` dört ekran boyutunda doğrulandı.
+- **Bir Sonraki Görev:** **Ephesus ASCII Redesign — Step 2:** `book.html`, `membership.html` ve `loans.html` sayfalarının (dolu, boş ve doğrulama durumlarıyla) gerçek tarayıcıda incelenmesi ve gerekiyorsa sayfa bazlı opaklık/kontrast ince ayarlarının yapılması *(Kullanıcı onayı bekleniyor)*.
+- **Genel Proje Durumu:** Dört sayfanın tüm işlevleri sağlamdır; Step 1 görsel inceleme için hazırdır.
 
 ---
 
@@ -282,6 +282,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Test Durumu:** Chrome DevTools üzerinde masaüstü (`1440×900`) ve mobil (`390×844` hedeflenen) görünümler `ignoreCache: true` ile doğrulandı (`0` konsol hatası, `Lora` `.woff2` ve `40/40` katalog varlığı `[200]`); HTML/CSS/README yapı kontrolü (`FINAL_STRUCTURE_AND_README_OK 6`) geçti.
 - **Git Commit Bilgisi:** `b5cafc6` (`Refine header brand and serif typography with Lora 600`) — `origin/main` üzerine push'landı.
 
+### [21] Ephesus ASCII Background Redesign — Step 1: Shared Background & Catalogue Balance
+
+- **Tamamlanan İşlemler:**
+  - Kullanıcının sağladığı Efes Celsus Kütüphanesi ASCII görseli özgün hâliyle `assets/backgrounds/ephesus-ascii-original.jpg` olarak saklandı; Swift `CoreImage` (`CIColorControls` + hafif `#efe7dc` parşömen tonlaması, sıfır bulanıklık) ile ASCII karakter dokusunu koruyan, sarı/turuncu yoğunluğu azaltılmış `assets/backgrounds/ephesus-ascii-bg.jpg` türevi üretildi.
+  - `css/style.css` içinde `body::before` katmanı yönlü sıcak fildişi örtü (`90deg`, solda `%44` → sağda `%14`) ve `right center / cover` yerleşimiyle güncellendi; `--container-max` `1140px` yapıldı; başlık/filtre (`%86`), kitap kartları (`%91`), yoğun içerik panelleri (`%94`) ve form kontrolleri (`%96`) için kademeli cam yüzey değişkenleri tanımlandı.
+  - `css/responsive.css` içinde tablet/mobil kırılımlarında (`1080px`, `820px`, `640px`) cephenin görünür kalması için `body::before` odak noktası ve `<= 640px` için daha yüksek panel opaklıkları (`%93–%96`) eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `assets/backgrounds/ephesus-ascii-original.jpg`, `assets/backgrounds/ephesus-ascii-bg.jpg` (Oluşturuldu)
+  - `css/style.css`, `css/responsive.css`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tarayıcı alt ajanı ile `http://localhost:8123/index.html` dört ekran boyutunda (`1440×900`, `1280×800`, `768×1024`, `390×844`) incelendi (`0` konsol hatası, `31/31` aynı-köken `[200]` yanıtı, `0` yatay taşma, arama/filtre/sıralama/sıfırlama doğrulandı); ayrıca 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik CSS/varlık kontrolü (`STEP1_STATIC_AUDIT_PASSED`) geçti.
+- **Git Commit Bilgisi:** `Apply Ephesus ASCII background and tiered glass surfaces for Step 1` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+
 ---
 
 ## 4. Technical Decisions
@@ -335,6 +347,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `b5cafc6` (`Refine header brand and serif typography with Lora 600`)
+- **Son Başarılı Commit:** `Apply Ephesus ASCII background and tiered glass surfaces for Step 1`
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

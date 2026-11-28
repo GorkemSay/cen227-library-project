@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 1 Tamamlandı (Ortak Arka Plan & Katalog Görsel Dengesi) → Step 2 (Diğer Sayfaların Doğrulanması ve İnce Ayar) Onay Bekliyor
-- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 1: Orijinal Efes Celsus Kütüphanesi ASCII görseli (`assets/backgrounds/ephesus-ascii-original.jpg`) korundu; bulanıklık eklemeden sıcak taş/parşömen tonlarına uyarlanmış türev (`assets/backgrounds/ephesus-ascii-bg.jpg`) üretildi; `css/style.css` ve `css/responsive.css` üzerinde kademeli cam yüzey opaklıkları ve duyarlı arka plan konumlandırması uygulanıp `index.html` dört ekran boyutunda doğrulandı.
-- **Bir Sonraki Görev:** **Ephesus ASCII Redesign — Step 2:** `book.html`, `membership.html` ve `loans.html` sayfalarının (dolu, boş ve doğrulama durumlarıyla) gerçek tarayıcıda incelenmesi ve gerekiyorsa sayfa bazlı opaklık/kontrast ince ayarlarının yapılması *(Kullanıcı onayı bekleniyor)*.
-- **Genel Proje Durumu:** Dört sayfanın tüm işlevleri sağlamdır; Step 1 görsel inceleme için hazırdır.
+- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 2 Tamamlandı (Tüm Sayfaların Doğrulanması ve Yoğun Yüzey İnce Ayarı) → Step 3 (Ekran Görüntüleri ve `README.md` Güncellemesi) Onay Bekliyor
+- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 2: `book.html`, `membership.html` ve `loans.html` sayfaları dört ekran boyutunda (`1440×900`, `1280×800`, `768×1024`, `390×844`) dolu, boş ve doğrulama durumlarıyla doğrulandı; `css/style.css` içinde `.data-table tbody tr` opaklığı `%90` (`:hover %98`) düzeyine çıkarılarak yoğun tablo satırlarının okunabilirliği güçlendirildi.
+- **Bir Sonraki Görev:** **Ephesus ASCII Redesign — Step 3:** `assets/screenshots/*.png` ekran görüntülerinin yeni Efes ASCII tasarımıyla yenilenmesi, `README.md` varlık/ekran görüntüsü bölümünün güncellenmesi ve son doğrulamaların yapılması *(Kullanıcı onayı bekleniyor)*.
+- **Genel Proje Durumu:** Dört sayfanın tüm işlevleri ve Efes ASCII tasarımı doğrulandı; yalnızca final ekran görüntüleri ve `README.md` güncellemesi (Step 3) kaldı.
 
 ---
 
@@ -292,7 +292,17 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `assets/backgrounds/ephesus-ascii-original.jpg`, `assets/backgrounds/ephesus-ascii-bg.jpg` (Oluşturuldu)
   - `css/style.css`, `css/responsive.css`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tarayıcı alt ajanı ile `http://localhost:8123/index.html` dört ekran boyutunda (`1440×900`, `1280×800`, `768×1024`, `390×844`) incelendi (`0` konsol hatası, `31/31` aynı-köken `[200]` yanıtı, `0` yatay taşma, arama/filtre/sıralama/sıfırlama doğrulandı); ayrıca 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik CSS/varlık kontrolü (`STEP1_STATIC_AUDIT_PASSED`) geçti.
-- **Git Commit Bilgisi:** `Apply Ephesus ASCII background and tiered glass surfaces for Step 1` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `be63ed2` (`Apply Ephesus ASCII background and tiered glass surfaces for Step 1`) — `origin/main` üzerine push'landı.
+
+### [22] Ephesus ASCII Background Redesign — Step 2: Cross-Page Verification & Dense Surface Polish
+
+- **Tamamlanan İşlemler:**
+  - `css/style.css` içinde `.data-table tbody tr` arka plan opaklığı `rgba(255, 253, 250, 0.74)` değerinden `rgba(255, 253, 250, 0.90)` değerine (`:hover` `0.98`) yükseltilerek Efes ASCII dokusu üzerinde yoğun tablo satırlarının sakin ve yüksek kontrastlı okunması sağlandı.
+  - `book.html` (`?id=book-015`, boş durum, geçersiz `book-999`), `membership.html` (`?bookId=book-015`, boş form doğrulama uyarıları ve odak yönetimi) ve `loans.html` (özet sayaçları, durum filtresi, tarih sıralaması ve `@container` mobil kart dönüşümü) tarayıcıda dört ekran boyutunda (`1440×900`, `1280×800`, `768×1024`, `390×844`) incelendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `css/style.css`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 3 sayfada ve 4 ekran boyutunda `0` konsol hatası/uyarısı, `0` yatay taşma ve `100%` `[200]` aynı-köken ağ yanıtı doğrulandı; tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik CSS kontrolü (`STEP2_STATIC_AUDIT_PASSED`) geçti.
+- **Git Commit Bilgisi:** `Polish dense surfaces and verify all pages with Ephesus ASCII background` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -347,6 +357,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Apply Ephesus ASCII background and tiered glass surfaces for Step 1`
+- **Son Başarılı Commit:** `Polish dense surfaces and verify all pages with Ephesus ASCII background`
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

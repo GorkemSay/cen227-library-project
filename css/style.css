@@ -1079,12 +1079,12 @@ a:hover {
 }
 
 .data-table tbody tr {
-  background-color: rgba(255, 253, 250, 0.74);
+  background-color: rgba(255, 253, 250, 0.90);
   transition: background-color 140ms ease;
 }
 
 .data-table tbody tr:hover {
-  background-color: var(--color-control-bg);
+  background-color: rgba(255, 253, 250, 0.98);
 }
 
 .data-table tbody tr:last-child th,

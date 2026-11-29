@@ -9,6 +9,7 @@ import {
   createEl,
   createBookCoverFrame,
   createAvailabilityIndicator,
+  renderStorageWarnings,
 } from "../ui/components.js";
 import { getQueryParam } from "../utils.js";
 
@@ -111,7 +112,8 @@ function renderBookDetail(elements, book) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initializeLibraryService();
+  const initState = initializeLibraryService();
+  renderStorageWarnings(initState.warnings);
 
   const elements = {
     container: document.getElementById("book-detail-container"),

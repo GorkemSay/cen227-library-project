@@ -13,6 +13,7 @@ import {
   createBookCoverFrame,
   createAvailabilityIndicator,
   renderStatPills,
+  renderStorageWarnings,
 } from "../ui/components.js";
 import { normalizeTurkishText } from "../utils.js";
 
@@ -160,7 +161,8 @@ function renderCatalog(elements) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initializeLibraryService();
+  const initState = initializeLibraryService();
+  renderStorageWarnings(initState.warnings);
   state.books = getBooksWithAvailability();
 
   const elements = {

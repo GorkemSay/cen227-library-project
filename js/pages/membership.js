@@ -13,7 +13,12 @@ import {
   registerMember,
   borrowBook,
 } from "../libraryService.js";
-import { createEl, showFeedback, hideFeedback } from "../ui/components.js";
+import {
+  createEl,
+  showFeedback,
+  hideFeedback,
+  renderStorageWarnings,
+} from "../ui/components.js";
 import {
   getQueryParam,
   getTodayISODate,
@@ -311,7 +316,8 @@ function handleBorrowSubmit(event, elements) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initializeLibraryService();
+  const initState = initializeLibraryService();
+  renderStorageWarnings(initState.warnings);
 
   const elements = {
     membershipForm: document.getElementById("membership-form"),

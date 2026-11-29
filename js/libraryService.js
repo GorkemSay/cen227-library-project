@@ -21,22 +21,27 @@ import {
   isValidISODate,
   generateUniqueId,
 } from "./utils.js";
-import { renderStorageWarnings } from "./ui/components.js";
+
+export const LIBRARY_CONFIG = Object.freeze({
+  DEFAULT_LOAN_DAYS: 14,
+  MIN_MEMBER_NAME_LENGTH: 3,
+  MEMBER_ID_PREFIX: "MEM",
+  MEMBER_ID_START: 1001,
+  LOAN_ID_PREFIX: "LOAN",
+  LOAN_ID_START: 2001,
+});
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MEANINGFUL_NAME_PATTERN = /[a-zA-ZçğıöşüÇĞİÖŞÜ]{2,}/;
 const REPEATED_CHAR_PATTERN = /^(.)\1+$/;
 
 /**
- * Initializes storage on page load and renders any corruption warnings.
+ * Initializes storage on page load and returns any corruption warnings
+ * for the UI layer to render.
  * @returns {{ ok: boolean, warnings: string[], books: Array, members: Array, loans: Array }}
  */
 export function initializeLibraryService() {
-  const state = ensureStorageInitialized();
-  if (typeof document !== "undefined") {
-    renderStorageWarnings(state.warnings);
-  }
-  return state;
+  return ensureStorageInitialized();
 }
 
 /**
@@ -131,12 +136,11 @@ export function getMembers() {
 }
 
 /**
- * Validates and registers a new member.
- * Prevents empty/short/meaningless names and duplicate email addresses.
+ * Pure validator for member registration input.
  * @param {{ fullName: string, email: string }} input
- * @returns {{ ok: boolean, member?: object, fieldErrors?: object, error?: string }}
+ * @returns {{ fullName: string, email: string, fieldErrors: object, isValid: boolean }}
  */
-export function registerMember(input) {
+export function validateMemberInput(input) {
   const fullName = String(input?.fullName ?? "").trim().replace(/\s+/g, " ");
   const email = String(input?.email ?? "").trim();
   const fieldErrors = {};
@@ -144,11 +148,11 @@ export function registerMember(input) {
   if (!fullName) {
     fieldErrors.fullName = "Ad soyad alanı zorunludur.";
   } else if (
-    fullName.length < 3 ||
+    fullName.length < LIBRARY_CONFIG.MIN_MEMBER_NAME_LENGTH ||
     !MEANINGFUL_NAME_PATTERN.test(fullName) ||
     REPEATED_CHAR_PATTERN.test(fullName.replace(/\s+/g, ""))
   ) {
-    fieldErrors.fullName = "Lütfen en az 3 karakterden oluşan geçerli bir ad soyad girin.";
+    fieldErrors.fullName = `Lütfen en az ${LIBRARY_CONFIG.MIN_MEMBER_NAME_LENGTH} karakterden oluşan geçerli bir ad soyad girin.`;
   }
 
   if (!email) {
@@ -157,7 +161,24 @@ export function registerMember(input) {
     fieldErrors.email = "Lütfen geçerli bir e-posta adresi girin (örn. ad@alan.com).";
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
+  return {
+    fullName,
+    email,
+    fieldErrors,
+    isValid: Object.keys(fieldErrors).length === 0,
+  };
+}
+
+/**
+ * Validates and registers a new member.
+ * Prevents empty/short/meaningless names and duplicate email addresses.
+ * @param {{ fullName: string, email: string }} input
+ * @returns {{ ok: boolean, member?: object, fieldErrors?: object, error?: string }}
+ */
+export function registerMember(input) {
+  const { fullName, email, fieldErrors, isValid } = validateMemberInput(input);
+
+  if (!isValid) {
     return {
       ok: false,
       fieldErrors,
@@ -189,7 +210,11 @@ export function registerMember(input) {
   }
 
   const newMember = {
-    id: generateUniqueId("MEM", membersResult.data, 1001),
+    id: generateUniqueId(
+      LIBRARY_CONFIG.MEMBER_ID_PREFIX,
+      membersResult.data,
+      LIBRARY_CONFIG.MEMBER_ID_START
+    ),
     fullName,
     email,
     createdAt: new Date().toISOString(),
@@ -211,12 +236,11 @@ export function registerMember(input) {
 }
 
 /**
- * Validates and creates a new book loan record.
- * Enforces member existence, book availability, valid dates, and no duplicate active loan.
+ * Pure validator for book borrowing input.
  * @param {{ memberId: string, bookId: string, borrowedAt: string, dueDate: string }} input
- * @returns {{ ok: boolean, loan?: object, fieldErrors?: object, error?: string }}
+ * @returns {{ rawMemberId: string, bookId: string, borrowedAt: string, dueDate: string, fieldErrors: object, isValid: boolean }}
  */
-export function borrowBook(input) {
+export function validateBorrowInput(input) {
   const rawMemberId = String(input?.memberId ?? "").trim();
   const bookId = String(input?.bookId ?? "").trim();
   const borrowedAt = String(input?.borrowedAt ?? "").trim();
@@ -238,7 +262,27 @@ export function borrowBook(input) {
     fieldErrors.dueDate = "Planlanan iade tarihi ödünç alma tarihinden önce olamaz.";
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
+  return {
+    rawMemberId,
+    bookId,
+    borrowedAt,
+    dueDate,
+    fieldErrors,
+    isValid: Object.keys(fieldErrors).length === 0,
+  };
+}
+
+/**
+ * Validates and creates a new book loan record.
+ * Enforces member existence, book availability, valid dates, and no duplicate active loan.
+ * @param {{ memberId: string, bookId: string, borrowedAt: string, dueDate: string }} input
+ * @returns {{ ok: boolean, loan?: object, fieldErrors?: object, error?: string }}
+ */
+export function borrowBook(input) {
+  const { rawMemberId, bookId, borrowedAt, dueDate, fieldErrors, isValid } =
+    validateBorrowInput(input);
+
+  if (!isValid) {
     return {
       ok: false,
       fieldErrors,
@@ -310,7 +354,11 @@ export function borrowBook(input) {
   }
 
   const newLoan = {
-    id: generateUniqueId("LOAN", loansResult.data, 2001),
+    id: generateUniqueId(
+      LIBRARY_CONFIG.LOAN_ID_PREFIX,
+      loansResult.data,
+      LIBRARY_CONFIG.LOAN_ID_START
+    ),
     memberId: member.id,
     bookId: book.id,
     borrowedAt,
@@ -355,6 +403,8 @@ export function getLoansWithDetails() {
       bookTitle: book ? book.title : `Bilinmeyen Kitap (${loan.bookId})`,
       bookAuthor: book ? book.author : "—",
       memberName: member ? member.fullName : `Bilinmeyen Üye (${loan.memberId})`,
+      hasMissingBook: !book,
+      hasMissingMember: !member,
       hasMissingReference: !book || !member,
       status: getLoanStatus(loan, today),
     };

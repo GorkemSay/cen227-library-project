@@ -20,9 +20,9 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Code Readability & SOLID Refactor — Adım 1 Tamamlandı (`js/ui/components.js` ve saf `js/utils.js`) → Adım 2 (`libraryService.js` sabitler, saf doğrulama ve katman ayrımı) Onay Bekliyor
-- **Son Tamamlanan Görev:** SOLID & Okunabilirlik Refaktörü — Adım 1: Ortak DOM/UI bileşenleri `js/ui/components.js` modülüne taşındı (`createEl`, `createBookCoverFallback`, `createBookCoverFrame`, `createAvailabilityIndicator`, `renderStatPills`, `showFeedback`, `hideFeedback`, `renderStorageWarnings`), `js/utils.js` tamamen saf yardımcı modüle indirildi, `seed.js` ve sayfa kontrolcülerindeki tekrarlar kaldırıldı.
-- **Bir Sonraki Görev:** **SOLID & Okunabilirlik Refaktörü — Adım 2:** `libraryService.js` içine merkezi sabitlerin (`LIBRARY_CONFIG`), saf doğrulama fonksiyonlarının (`validateMemberInput`, `validateBorrowInput`), `hasMissingBook` alanının eklenmesi ve DOM uyarı çağrısının servis katmanından ayrılması *(Kullanıcı onayı bekleniyor)*.
+- **Aktif Geliştirme Aşaması:** Code Readability & SOLID Refactor — Adım 2 Tamamlandı (`libraryService.js` sabitler, saf doğrulama ve katman ayrımı) → Adım 3 (Strateji haritaları, `membership.js` & CSS temizliği, son tarayıcı doğrulaması) Onay Bekliyor
+- **Son Tamamlanan Görev:** SOLID & Okunabilirlik Refaktörü — Adım 2: `libraryService.js` içine merkezi `LIBRARY_CONFIG` sabitleri, saf `validateMemberInput()` / `validateBorrowInput()` fonksiyonları ve `getLoansWithDetails()` içine `hasMissingBook` / `hasMissingMember` alanları eklendi; DOM uyarı gösterimi servis katmanından sayfa kontrolcülerine taşındı ve `loans.js`'teki gereksiz `getBooksWithAvailability()` çağrısı kaldırıldı.
+- **Bir Sonraki Görev:** **SOLID & Okunabilirlik Refaktörü — Adım 3:** `catalog.js` & `loans.js` sıralama strateji sözlükleri, `membership.js` odak/hata yardımcıları & `LIBRARY_CONFIG.DEFAULT_LOAN_DAYS` kullanımı, `style.css` kullanılmayan token temizliği, `README.md` dosya ağacı güncellemesi ve son canlı tarayıcı doğrulaması *(Kullanıcı onayı bekleniyor)*.
 - **Genel Proje Durumu:** Tüm işlevler, tasarımlar ve testler sorunsuz çalışmaktadır.
 
 ---
@@ -325,7 +325,19 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `js/ui/components.js` (Oluşturuldu)
   - `js/utils.js`, `js/data/seed.js`, `js/libraryService.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS_TESTS_PASSED`, `ALL_FINAL_SERVICE_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_STEP_5_LOANS_TESTS_PASSED`) geçti.
-- **Git Commit Bilgisi:** `Extract shared UI components module and simplify utils and seed` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `8e18605` (`Extract shared UI components module and simplify utils and seed`) — `origin/main` üzerine push'landı.
+
+### [25] Code Readability & SOLID Refactor — Step 2: Service Config, Pure Validators & Layer Separation
+
+- **Tamamlanan İşlemler:**
+  - `js/libraryService.js` en üstüne `LIBRARY_CONFIG` (`DEFAULT_LOAN_DAYS: 14`, `MIN_MEMBER_NAME_LENGTH: 3`, `MEMBER_ID_PREFIX`, `MEMBER_ID_START: 1001`, `LOAN_ID_PREFIX`, `LOAN_ID_START: 2001`) sabitleri eklendi.
+  - `validateMemberInput()` ve `validateBorrowInput()` saf doğrulama fonksiyonları ayrıştırılarak `registerMember()` ve `borrowBook()` sadeleştirildi.
+  - `initializeLibraryService()` içindeki DOM `renderStorageWarnings` çağrısı kaldırılarak servis katmanı tamamen DOM'dan bağımsız hâle getirildi; uyarı gösterimi 4 sayfa kontrolcüsüne (`catalog.js`, `bookDetail.js`, `membership.js`, `loans.js`) alındı.
+  - `getLoansWithDetails()` dönüşüne `hasMissingBook` ve `hasMissingMember` eklenerek `loans.js` içindeki gereksiz `getBooksWithAvailability()` çağrısı kaldırıldı.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/libraryService.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS_TESTS_PASSED`, `ALL_FINAL_SERVICE_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_STEP_5_LOANS_TESTS_PASSED`) geçti.
+- **Git Commit Bilgisi:** `Centralize service config, pure validators, and decouple DOM warnings` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -380,6 +392,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Extract shared UI components module and simplify utils and seed`
+- **Son Başarılı Commit:** `Centralize service config, pure validators, and decouple DOM warnings`
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

@@ -6,10 +6,14 @@
 import {
   initializeLibraryService,
   getLoansWithDetails,
-  getBooksWithAvailability,
   returnLoan,
 } from "../libraryService.js";
-import { createEl, renderStatPills, showFeedback } from "../ui/components.js";
+import {
+  createEl,
+  renderStatPills,
+  showFeedback,
+  renderStorageWarnings,
+} from "../ui/components.js";
 import { formatDisplayDate } from "../utils.js";
 
 const state = {
@@ -290,9 +294,8 @@ function renderLoansView(elements, announceChange = false) {
     if (elements.emptyState) {
       elements.emptyState.hidden = true;
     }
-    const existingBookIds = new Set(getBooksWithAvailability().map((book) => book.id));
     const orderedRows = visibleLoans.map((loan) => {
-      const hasValidBook = existingBookIds.has(loan.bookId);
+      const hasValidBook = !loan.hasMissingBook;
       const signature = buildLoanSignature(loan, hasValidBook);
       const cached = rowCache.get(loan.id);
 
@@ -321,7 +324,8 @@ function renderLoansView(elements, announceChange = false) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initializeLibraryService();
+  const initState = initializeLibraryService();
+  renderStorageWarnings(initState.warnings);
   rowCache.clear();
 
   const elements = {

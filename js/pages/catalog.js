@@ -12,8 +12,9 @@ import {
   createEl,
   createBookCoverFrame,
   createAvailabilityIndicator,
-  normalizeTurkishText,
-} from "../utils.js";
+  renderStatPills,
+} from "../ui/components.js";
+import { normalizeTurkishText } from "../utils.js";
 
 const state = {
   books: [],
@@ -35,16 +36,7 @@ function renderCatalogStats(container, books) {
     { label: "Müsait Nüsha", value: `${availableCopies} / ${totalCopies}` },
   ];
 
-  const pills = items.map((item) => {
-    const pill = createEl("div", "stat-pill");
-    pill.append(
-      createEl("span", "stat-pill-value", item.value),
-      createEl("span", "stat-pill-label", item.label)
-    );
-    return pill;
-  });
-
-  container.replaceChildren(...pills);
+  renderStatPills(container, items);
 }
 
 function populateCategoryFilter(selectEl, categories) {

@@ -9,7 +9,8 @@ import {
   getBooksWithAvailability,
   returnLoan,
 } from "../libraryService.js";
-import { createEl, formatDisplayDate } from "../utils.js";
+import { createEl, renderStatPills, showFeedback } from "../ui/components.js";
+import { formatDisplayDate } from "../utils.js";
 
 const state = {
   statusFilter: "all",
@@ -26,25 +27,6 @@ const STATUS_META = {
 
 function getStatusMeta(status) {
   return STATUS_META[status] || STATUS_META.Active;
-}
-
-function showFeedback(feedbackEl, type, message, actionLink = null) {
-  if (!feedbackEl) {
-    return;
-  }
-  feedbackEl.className = `form-feedback ${
-    type === "success" ? "feedback-success" : "feedback-error"
-  }`;
-
-  const nodes = [document.createTextNode(message)];
-  if (actionLink) {
-    const linkEl = createEl("a", "feedback-link", actionLink.label);
-    linkEl.href = actionLink.href;
-    nodes.push(document.createTextNode(" "), linkEl);
-  }
-
-  feedbackEl.replaceChildren(...nodes);
-  feedbackEl.hidden = false;
 }
 
 function renderLoansSummary(container, loans) {
@@ -74,16 +56,7 @@ function renderLoansSummary(container, loans) {
     { label: "İade Edildi", value: String(returnedCount) },
   ];
 
-  const pills = stats.map((item) => {
-    const pill = createEl("div", "stat-pill");
-    pill.append(
-      createEl("span", "stat-pill-value", item.value),
-      createEl("span", "stat-pill-label", item.label)
-    );
-    return pill;
-  });
-
-  container.replaceChildren(...pills);
+  renderStatPills(container, stats);
 }
 
 function compareLoanIdsDesc(a, b) {

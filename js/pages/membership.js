@@ -13,8 +13,8 @@ import {
   registerMember,
   borrowBook,
 } from "../libraryService.js";
+import { createEl, showFeedback, hideFeedback } from "../ui/components.js";
 import {
-  createEl,
   getQueryParam,
   getTodayISODate,
   addDaysToISODate,
@@ -29,33 +29,6 @@ function setFieldError(inputEl, errorEl, message = "") {
     inputEl.classList.toggle("is-invalid", Boolean(message));
     inputEl.setAttribute("aria-invalid", message ? "true" : "false");
   }
-}
-
-function showFeedback(feedbackEl, type, message, actionLink = null) {
-  if (!feedbackEl) {
-    return;
-  }
-  feedbackEl.className = `form-feedback ${
-    type === "success" ? "feedback-success" : "feedback-error"
-  }`;
-
-  const nodes = [document.createTextNode(message)];
-  if (actionLink) {
-    const linkEl = createEl("a", "feedback-link", actionLink.label);
-    linkEl.href = actionLink.href;
-    nodes.push(document.createTextNode(" "), linkEl);
-  }
-
-  feedbackEl.replaceChildren(...nodes);
-  feedbackEl.hidden = false;
-}
-
-function hideFeedback(feedbackEl) {
-  if (!feedbackEl) {
-    return;
-  }
-  feedbackEl.hidden = true;
-  feedbackEl.replaceChildren();
 }
 
 function getHtml5ConstraintError(inputEl, fieldLabel) {

@@ -9,8 +9,8 @@ import {
   createEl,
   createBookCoverFrame,
   createAvailabilityIndicator,
-  getQueryParam,
-} from "../utils.js";
+} from "../ui/components.js";
+import { getQueryParam } from "../utils.js";
 
 function createMetaRow(label, value) {
   const item = createEl("div", "book-meta-item");

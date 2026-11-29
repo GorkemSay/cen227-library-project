@@ -20,8 +20,8 @@ import {
   getTodayISODate,
   isValidISODate,
   generateUniqueId,
-  renderStorageWarnings,
 } from "./utils.js";
+import { renderStorageWarnings } from "./ui/components.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MEANINGFUL_NAME_PATTERN = /[a-zA-ZçğıöşüÇĞİÖŞÜ]{2,}/;

@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Ephesus ASCII Background Redesign — Step 3 Tamamlandı (Final Ekran Görüntüleri ve Dokümantasyon Tamamlandı)
-- **Son Tamamlanan Görev:** Ephesus ASCII Redesign — Step 3: `assets/screenshots/*.png` altındaki 6 ekran görüntüsü yeni Efes Celsus Kütüphanesi ASCII arka planlı son görünümlerle yenilendi; `README.md` ve `PROJECT_PROGRESS.md` güncellenip tüm otomatik ve statik kontroller çalıştırıldı.
-- **Bir Sonraki Görev:** **Proje Teslim / Kullanıcı İncelemesi:** Tüm işlevsel aşamalar ve Efes ASCII görsel güncellemesi eksiksiz tamamlanmıştır.
-- **Genel Proje Durumu:** Dört sayfa, 22 gerçek kapaklı kitap koleksiyonu, Efes ASCII arka planı, tüm ekran görüntüleri ve dokümantasyon güncel ve teslimata hazırdır.
+- **Aktif Geliştirme Aşaması:** Code Readability & SOLID Refactor — Adım 1 Tamamlandı (`js/ui/components.js` ve saf `js/utils.js`) → Adım 2 (`libraryService.js` sabitler, saf doğrulama ve katman ayrımı) Onay Bekliyor
+- **Son Tamamlanan Görev:** SOLID & Okunabilirlik Refaktörü — Adım 1: Ortak DOM/UI bileşenleri `js/ui/components.js` modülüne taşındı (`createEl`, `createBookCoverFallback`, `createBookCoverFrame`, `createAvailabilityIndicator`, `renderStatPills`, `showFeedback`, `hideFeedback`, `renderStorageWarnings`), `js/utils.js` tamamen saf yardımcı modüle indirildi, `seed.js` ve sayfa kontrolcülerindeki tekrarlar kaldırıldı.
+- **Bir Sonraki Görev:** **SOLID & Okunabilirlik Refaktörü — Adım 2:** `libraryService.js` içine merkezi sabitlerin (`LIBRARY_CONFIG`), saf doğrulama fonksiyonlarının (`validateMemberInput`, `validateBorrowInput`), `hasMissingBook` alanının eklenmesi ve DOM uyarı çağrısının servis katmanından ayrılması *(Kullanıcı onayı bekleniyor)*.
+- **Genel Proje Durumu:** Tüm işlevler, tasarımlar ve testler sorunsuz çalışmaktadır.
 
 ---
 
@@ -313,7 +313,19 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
   - `assets/screenshots/*.png` (6 ekran görüntüsü güncellendi)
   - `README.md`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS`, `ALL_FINAL_SERVICE`, `ALL_REDESIGN_STEP_3`, `ALL_STEP_4_BORROWING`, `ALL_STEP_5_LOANS`) ve statik HTML/CSS/varlık/README ekran görüntüsü kontrolü (`STEP3_FINAL_AUDIT_PASSED 6`) geçti.
-- **Git Commit Bilgisi:** `Refresh documentation and screenshots for Ephesus ASCII design` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `78ed677` (`Refresh documentation and screenshots for Ephesus ASCII design`) — `origin/main` üzerine push'landı.
+
+### [24] Code Readability & SOLID Refactor — Step 1: Shared UI Components & Pure Utils
+
+- **Tamamlanan İşlemler:**
+  - `js/ui/components.js` oluşturularak tüm ortak DOM/UI yardımcıları (`createEl`, `createBookCoverFallback`, `createBookCoverFrame`, `createAvailabilityIndicator`, `renderStatPills`, `showFeedback`, `hideFeedback`, `renderStorageWarnings`) tek merkezde toplandı.
+  - `js/utils.js` içinden DOM ve `books.js` bağımlılıkları kaldırılarak dosya yalnızca saf yardımcı fonksiyonlara (URL, tarih, Türkçe normalizasyon, ID üretimi) indirildi.
+  - `js/data/seed.js` içindeki yerel tarih biçimlendirme tekrarı kaldırılıp `utils.js` kullanıldı; `catalog.js`, `bookDetail.js`, `membership.js` ve `loans.js` içindeki `showFeedback`, `hideFeedback` ve `stat-pill` tekrarları `js/ui/components.js` ile birleştirildi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/ui/components.js` (Oluşturuldu)
+  - `js/utils.js`, `js/data/seed.js`, `js/libraryService.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS_TESTS_PASSED`, `ALL_FINAL_SERVICE_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_STEP_5_LOANS_TESTS_PASSED`) geçti.
+- **Git Commit Bilgisi:** `Extract shared UI components module and simplify utils and seed` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -368,6 +380,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Refresh documentation and screenshots for Ephesus ASCII design`
+- **Son Başarılı Commit:** `Extract shared UI components module and simplify utils and seed`
 - **Son Başarılı Push:** `main` → `origin/main`
 - **Çalışma Dizini:** Temiz (Clean working tree)

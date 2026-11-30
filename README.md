@@ -208,6 +208,7 @@ As an academic frontend project focused on core HTML5, CSS3, and Vanilla JavaScr
 ## Author
 
 **Görkem Say**  
+Student ID: 2026555809  
 Computer Engineering Student  
 GitHub: [https://github.com/GorkemSay](https://github.com/GorkemSay)
 

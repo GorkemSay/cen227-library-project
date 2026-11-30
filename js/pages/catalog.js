@@ -56,6 +56,15 @@ function populateCategoryFilter(selectEl, categories) {
   selectEl.replaceChildren(defaultOption, ...categoryOptions);
 }
 
+const BOOK_SORTERS = Object.freeze({
+  "title-asc": (a, b) => a.title.localeCompare(b.title, "tr"),
+  "title-desc": (a, b) => b.title.localeCompare(a.title, "tr"),
+  "author-asc": (a, b) => a.author.localeCompare(b.author, "tr"),
+  "year-desc": (a, b) => Number(b.publicationYear || 0) - Number(a.publicationYear || 0),
+  "available-desc": (a, b) =>
+    b.availableCopies - a.availableCopies || a.title.localeCompare(b.title, "tr"),
+});
+
 function filterAndSortBooks(books, { query, category, sortBy }) {
   const normalizedQuery = normalizeTurkishText(query);
 
@@ -76,21 +85,8 @@ function filterAndSortBooks(books, { query, category, sortBy }) {
   });
 
   const sorted = [...filtered];
-  sorted.sort((a, b) => {
-    switch (sortBy) {
-      case "title-desc":
-        return b.title.localeCompare(a.title, "tr");
-      case "author-asc":
-        return a.author.localeCompare(b.author, "tr");
-      case "year-desc":
-        return Number(b.publicationYear || 0) - Number(a.publicationYear || 0);
-      case "available-desc":
-        return b.availableCopies - a.availableCopies || a.title.localeCompare(b.title, "tr");
-      case "title-asc":
-      default:
-        return a.title.localeCompare(b.title, "tr");
-    }
-  });
+  const comparator = BOOK_SORTERS[sortBy] || BOOK_SORTERS["title-asc"];
+  sorted.sort(comparator);
 
   return sorted;
 }

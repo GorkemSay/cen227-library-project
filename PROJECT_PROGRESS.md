@@ -20,10 +20,10 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 ## 2. Current Status
 
-- **Aktif Geliştirme Aşaması:** Code Readability & SOLID Refactor — Adım 2 Tamamlandı (`libraryService.js` sabitler, saf doğrulama ve katman ayrımı) → Adım 3 (Strateji haritaları, `membership.js` & CSS temizliği, son tarayıcı doğrulaması) Onay Bekliyor
-- **Son Tamamlanan Görev:** SOLID & Okunabilirlik Refaktörü — Adım 2: `libraryService.js` içine merkezi `LIBRARY_CONFIG` sabitleri, saf `validateMemberInput()` / `validateBorrowInput()` fonksiyonları ve `getLoansWithDetails()` içine `hasMissingBook` / `hasMissingMember` alanları eklendi; DOM uyarı gösterimi servis katmanından sayfa kontrolcülerine taşındı ve `loans.js`'teki gereksiz `getBooksWithAvailability()` çağrısı kaldırıldı.
-- **Bir Sonraki Görev:** **SOLID & Okunabilirlik Refaktörü — Adım 3:** `catalog.js` & `loans.js` sıralama strateji sözlükleri, `membership.js` odak/hata yardımcıları & `LIBRARY_CONFIG.DEFAULT_LOAN_DAYS` kullanımı, `style.css` kullanılmayan token temizliği, `README.md` dosya ağacı güncellemesi ve son canlı tarayıcı doğrulaması *(Kullanıcı onayı bekleniyor)*.
-- **Genel Proje Durumu:** Tüm işlevler, tasarımlar ve testler sorunsuz çalışmaktadır.
+- **Aktif Geliştirme Aşaması:** Code Readability & SOLID Refactor — Tüm 3 Adım Tamamlandı (Sunuma Hazır)
+- **Son Tamamlanan Görev:** SOLID & Okunabilirlik Refaktörü — Adım 3: `catalog.js` (`BOOK_SORTERS`) ve `loans.js` (`LOAN_SORTERS`) strateji haritalarına geçirildi, `membership.js` içine `LIBRARY_CONFIG.DEFAULT_LOAN_DAYS`, `applyFieldErrors()` / `focusFirstError()` yardımcıları ve net bölüm başlıkları eklendi, `css/style.css` içindeki kullanılmayan `--color-surface-glass` kaldırıldı ve `README.md` dosya ağacı güncellendi.
+- **Bir Sonraki Görev:** **Proje Teslim & Canlı Sunum:** Tüm işlevler, Efes ASCII tasarımı, SOLID iyileştirmeleri ve dokümantasyon tamamlanmıştır.
+- **Genel Proje Durumu:** Tüm 4 sayfa, 5 `jsc -m` test paketi, statik kontroller ve canlı tarayıcı regresyon doğrulaması başarıyla geçti.
 
 ---
 
@@ -337,7 +337,18 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 - **Oluşturulan / Değiştirilen Dosyalar:**
   - `js/libraryService.js`, `js/pages/catalog.js`, `js/pages/bookDetail.js`, `js/pages/membership.js`, `js/pages/loans.js`, `PROJECT_PROGRESS.md` (Güncellendi)
 - **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS_TESTS_PASSED`, `ALL_FINAL_SERVICE_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_STEP_5_LOANS_TESTS_PASSED`) geçti.
-- **Git Commit Bilgisi:** `Centralize service config, pure validators, and decouple DOM warnings` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
+- **Git Commit Bilgisi:** `05b0741` (`Centralize service config, pure validators, and decouple DOM warnings`) — `origin/main` üzerine push'landı.
+
+### [26] Code Readability & SOLID Refactor — Step 3: Strategy Sorter Maps, Membership Helpers & Final Regression Check
+
+- **Tamamlanan İşlemler:**
+  - `js/pages/catalog.js` ve `js/pages/loans.js` içindeki sıralama `switch` blokları deklaratif `BOOK_SORTERS` ve `LOAN_SORTERS` strateji sözlükleriyle değiştirildi.
+  - `js/pages/membership.js` içinde sabit `14` değerleri `LIBRARY_CONFIG.DEFAULT_LOAN_DAYS` ile değiştirildi; tekrarlanan alan hata/odaklama blokları `applyFieldErrors()` ve `focusFirstError()` yardımcılarına indirgenip net bölüm başlıkları eklendi.
+  - `css/style.css` içindeki kullanılmayan `--color-surface-glass` değişkeni temizlendi; `README.md` dosya ağacı ve modül açıklamalarına `js/ui/components.js` eklendi.
+- **Oluşturulan / Değiştirilen Dosyalar:**
+  - `js/pages/catalog.js`, `js/pages/loans.js`, `js/pages/membership.js`, `css/style.css`, `README.md`, `PROJECT_PROGRESS.md` (Güncellendi)
+- **Test Durumu:** Tüm 5 `jsc -m` test paketi (`ALL_22_BOOKS_TESTS_PASSED`, `ALL_FINAL_SERVICE_TESTS_PASSED`, `ALL_REDESIGN_STEP_3_TESTS_PASSED`, `ALL_STEP_4_BORROWING_TESTS_PASSED`, `ALL_STEP_5_LOANS_TESTS_PASSED`), statik denetim (`REFACTOR_STEP3_AUDIT_PASSED 6`) ve gerçek tarayıcıda 4 sayfanın (`index.html`, `book.html?id=book-015`, `membership.html?bookId=book-015`, `loans.html`) canlı regresyon kontrolü (`0` konsol hatası, `100%` `[200]`/`[304]` yanıtı) geçti.
+- **Git Commit Bilgisi:** `Use sorter strategy maps, simplify membership helpers, and finalize docs` commit'i ile kaydedildi ve `origin/main` üzerine push'landı.
 
 ---
 
@@ -392,6 +403,6 @@ Bu dosya **CEN227 Internet Programming** vize projesi (**Proje #38: Library Mana
 
 - **Aktif Branch:** `main`
 - **Remote (`origin`):** `https://github.com/GorkemSay/cen227-library-project.git` (Private)
-- **Son Başarılı Commit:** `Centralize service config, pure validators, and decouple DOM warnings`
+- **Son Başarılı Commit:** `Use sorter strategy maps, simplify membership helpers, and finalize docs`
 - **Son Başarılı Push:** `main` → `origin/main`
-- **Çalışma Dizini:** Temiz (Clean working tree)
+- **Çalışma Dizini:** Temiz (Clean working tree — proje içi)

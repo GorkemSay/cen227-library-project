@@ -71,37 +71,29 @@ function compareLoanIdsAsc(a, b) {
   return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
 }
 
+const LOAN_SORTERS = Object.freeze({
+  "borrowed-desc": (a, b) =>
+    String(b.borrowedAt || "").localeCompare(String(a.borrowedAt || "")) ||
+    compareLoanIdsDesc(a, b),
+  "borrowed-asc": (a, b) =>
+    String(a.borrowedAt || "").localeCompare(String(b.borrowedAt || "")) ||
+    compareLoanIdsAsc(a, b),
+  "due-asc": (a, b) =>
+    String(a.dueDate || "").localeCompare(String(b.dueDate || "")) ||
+    compareLoanIdsAsc(a, b),
+  "due-desc": (a, b) =>
+    String(b.dueDate || "").localeCompare(String(a.dueDate || "")) ||
+    compareLoanIdsDesc(a, b),
+});
+
 function filterAndSortLoans(loans, { statusFilter, sortBy }) {
   const filtered = loans.filter(
     (loan) => statusFilter === "all" || loan.status === statusFilter
   );
 
   const sorted = [...filtered];
-  sorted.sort((a, b) => {
-    switch (sortBy) {
-      case "borrowed-asc":
-        return (
-          String(a.borrowedAt || "").localeCompare(String(b.borrowedAt || "")) ||
-          compareLoanIdsAsc(a, b)
-        );
-      case "due-asc":
-        return (
-          String(a.dueDate || "").localeCompare(String(b.dueDate || "")) ||
-          compareLoanIdsAsc(a, b)
-        );
-      case "due-desc":
-        return (
-          String(b.dueDate || "").localeCompare(String(a.dueDate || "")) ||
-          compareLoanIdsDesc(a, b)
-        );
-      case "borrowed-desc":
-      default:
-        return (
-          String(b.borrowedAt || "").localeCompare(String(a.borrowedAt || "")) ||
-          compareLoanIdsDesc(a, b)
-        );
-    }
-  });
+  const comparator = LOAN_SORTERS[sortBy] || LOAN_SORTERS["borrowed-desc"];
+  sorted.sort(comparator);
 
   return sorted;
 }

@@ -3,9 +3,10 @@
  * - Phase 7: Membership registration with HTML5 + JS validation, duplicate email
  *   prevention, and interactive registered member directory.
  * - Phase 8: Book borrowing workflow with ?bookId= URL pre-selection, default
- *   14-day loan period, live availability list, and business rule enforcement.
+ *   loan period (from LIBRARY_CONFIG), live availability list, and rule enforcement.
  */
 import {
+  LIBRARY_CONFIG,
   initializeLibraryService,
   getBooksWithAvailability,
   getBookById,
@@ -26,6 +27,8 @@ import {
   isValidISODate,
 } from "../utils.js";
 
+// --- Form Field Helpers ---
+
 function setFieldError(inputEl, errorEl, message = "") {
   if (errorEl) {
     errorEl.textContent = message;
@@ -33,6 +36,21 @@ function setFieldError(inputEl, errorEl, message = "") {
   if (inputEl) {
     inputEl.classList.toggle("is-invalid", Boolean(message));
     inputEl.setAttribute("aria-invalid", message ? "true" : "false");
+  }
+}
+
+function applyFieldErrors(fieldBindings, errors = {}) {
+  for (const { key, input, error } of fieldBindings) {
+    setFieldError(input, error, errors[key] || "");
+  }
+}
+
+function focusFirstError(fieldBindings, errors = {}) {
+  for (const { key, input } of fieldBindings) {
+    if (errors[key]) {
+      input?.focus();
+      return;
+    }
   }
 }
 
@@ -51,6 +69,8 @@ function getHtml5ConstraintError(inputEl, fieldLabel) {
   }
   return "";
 }
+
+// --- Membership Registration & Directory ---
 
 function renderMembersDirectory(elements) {
   const container = elements.membersList;
@@ -95,6 +115,68 @@ function renderMembersDirectory(elements) {
 
   container.replaceChildren(...cards);
 }
+
+function handleMembershipSubmit(event, elements, fieldBindings) {
+  event.preventDefault();
+  hideFeedback(elements.membershipFeedback);
+
+  const nameInput = elements.memberName;
+  const emailInput = elements.memberEmail;
+
+  const html5Errors = {
+    fullName: !nameInput.value.trim()
+      ? "Ad soyad alanı zorunludur."
+      : getHtml5ConstraintError(nameInput, "Ad soyad"),
+    email: !emailInput.value.trim()
+      ? "E-posta adresi zorunludur."
+      : getHtml5ConstraintError(emailInput, "E-posta adresi"),
+  };
+
+  if (html5Errors.fullName || html5Errors.email) {
+    applyFieldErrors(fieldBindings, html5Errors);
+    showFeedback(
+      elements.membershipFeedback,
+      "error",
+      "Lütfen üyelik formundaki eksik veya geçersiz alanları düzeltin."
+    );
+    focusFirstError(fieldBindings, html5Errors);
+    return;
+  }
+
+  const result = registerMember({
+    fullName: nameInput.value,
+    email: emailInput.value,
+  });
+
+  if (!result.ok) {
+    const serverErrors = result.fieldErrors || {};
+    applyFieldErrors(fieldBindings, serverErrors);
+    showFeedback(
+      elements.membershipFeedback,
+      "error",
+      result.error || "Üyelik oluşturulamadı."
+    );
+    focusFirstError(fieldBindings, serverErrors);
+    return;
+  }
+
+  applyFieldErrors(fieldBindings, {});
+  elements.membershipForm.reset();
+
+  if (elements.borrowMemberId) {
+    elements.borrowMemberId.value = result.member.id;
+    setFieldError(elements.borrowMemberId, elements.borrowMemberError, "");
+  }
+
+  renderMembersDirectory(elements);
+  showFeedback(
+    elements.membershipFeedback,
+    "success",
+    `Üyelik başarıyla oluşturuldu! Üye numaranız: ${result.member.id}. Ödünç alma formuna otomatik aktarıldı.`
+  );
+}
+
+// --- Book Borrowing Workflow ---
 
 function populateBorrowBookSelect(selectEl, preselectedBookId = "") {
   if (!selectEl) {
@@ -156,7 +238,7 @@ function applyPreselectedBookFromUrl(elements) {
 
 function setDefaultBorrowDates(borrowDateEl, dueDateEl) {
   const today = getTodayISODate();
-  const defaultDue = addDaysToISODate(today, 14);
+  const defaultDue = addDaysToISODate(today, LIBRARY_CONFIG.DEFAULT_LOAN_DAYS);
   if (borrowDateEl) {
     borrowDateEl.value = today;
   }
@@ -166,75 +248,7 @@ function setDefaultBorrowDates(borrowDateEl, dueDateEl) {
   }
 }
 
-function handleMembershipSubmit(event, elements) {
-  event.preventDefault();
-  hideFeedback(elements.membershipFeedback);
-
-  const nameInput = elements.memberName;
-  const emailInput = elements.memberEmail;
-
-  const html5Errors = {
-    fullName: !nameInput.value.trim()
-      ? "Ad soyad alanı zorunludur."
-      : getHtml5ConstraintError(nameInput, "Ad soyad"),
-    email: !emailInput.value.trim()
-      ? "E-posta adresi zorunludur."
-      : getHtml5ConstraintError(emailInput, "E-posta adresi"),
-  };
-
-  if (html5Errors.fullName || html5Errors.email) {
-    setFieldError(nameInput, elements.memberNameError, html5Errors.fullName);
-    setFieldError(emailInput, elements.memberEmailError, html5Errors.email);
-    showFeedback(
-      elements.membershipFeedback,
-      "error",
-      "Lütfen üyelik formundaki eksik veya geçersiz alanları düzeltin."
-    );
-    (html5Errors.fullName ? nameInput : emailInput)?.focus();
-    return;
-  }
-
-  const result = registerMember({
-    fullName: nameInput.value,
-    email: emailInput.value,
-  });
-
-  if (!result.ok) {
-    const nameErr = result.fieldErrors?.fullName || "";
-    const emailErr = result.fieldErrors?.email || "";
-    setFieldError(nameInput, elements.memberNameError, nameErr);
-    setFieldError(emailInput, elements.memberEmailError, emailErr);
-    showFeedback(
-      elements.membershipFeedback,
-      "error",
-      result.error || "Üyelik oluşturulamadı."
-    );
-    if (nameErr) {
-      nameInput?.focus();
-    } else if (emailErr) {
-      emailInput?.focus();
-    }
-    return;
-  }
-
-  setFieldError(nameInput, elements.memberNameError, "");
-  setFieldError(emailInput, elements.memberEmailError, "");
-  elements.membershipForm.reset();
-
-  if (elements.borrowMemberId) {
-    elements.borrowMemberId.value = result.member.id;
-    setFieldError(elements.borrowMemberId, elements.borrowMemberError, "");
-  }
-
-  renderMembersDirectory(elements);
-  showFeedback(
-    elements.membershipFeedback,
-    "success",
-    `Üyelik başarıyla oluşturuldu! Üye numaranız: ${result.member.id}. Ödünç alma formuna otomatik aktarıldı.`
-  );
-}
-
-function handleBorrowSubmit(event, elements) {
+function handleBorrowSubmit(event, elements, fieldBindings) {
   event.preventDefault();
   hideFeedback(elements.borrowFeedback);
 
@@ -257,19 +271,13 @@ function handleBorrowSubmit(event, elements) {
   };
 
   if (Object.values(clientErrors).some(Boolean)) {
-    setFieldError(memberInput, elements.borrowMemberError, clientErrors.memberId);
-    setFieldError(bookSelect, elements.borrowBookError, clientErrors.bookId);
-    setFieldError(borrowDateInput, elements.borrowDateError, clientErrors.borrowedAt);
-    setFieldError(dueDateInput, elements.dueDateError, clientErrors.dueDate);
+    applyFieldErrors(fieldBindings, clientErrors);
     showFeedback(
       elements.borrowFeedback,
       "error",
       "Lütfen ödünç alma formundaki eksik veya hatalı alanları düzeltin."
     );
-    if (clientErrors.memberId) memberInput?.focus();
-    else if (clientErrors.bookId) bookSelect?.focus();
-    else if (clientErrors.borrowedAt) borrowDateInput?.focus();
-    else if (clientErrors.dueDate) dueDateInput?.focus();
+    focusFirstError(fieldBindings, clientErrors);
     return;
   }
 
@@ -281,28 +289,18 @@ function handleBorrowSubmit(event, elements) {
   });
 
   if (!result.ok) {
-    const errs = result.fieldErrors || {};
-    setFieldError(memberInput, elements.borrowMemberError, errs.memberId || "");
-    setFieldError(bookSelect, elements.borrowBookError, errs.bookId || "");
-    setFieldError(borrowDateInput, elements.borrowDateError, errs.borrowedAt || "");
-    setFieldError(dueDateInput, elements.dueDateError, errs.dueDate || "");
+    const serverErrors = result.fieldErrors || {};
+    applyFieldErrors(fieldBindings, serverErrors);
     showFeedback(
       elements.borrowFeedback,
       "error",
       result.error || "Ödünç alma işlemi tamamlanamadı."
     );
-    if (errs.memberId) memberInput?.focus();
-    else if (errs.bookId) bookSelect?.focus();
-    else if (errs.borrowedAt) borrowDateInput?.focus();
-    else if (errs.dueDate) dueDateInput?.focus();
+    focusFirstError(fieldBindings, serverErrors);
     return;
   }
 
-  setFieldError(memberInput, elements.borrowMemberError, "");
-  setFieldError(bookSelect, elements.borrowBookError, "");
-  setFieldError(borrowDateInput, elements.borrowDateError, "");
-  setFieldError(dueDateInput, elements.dueDateError, "");
-
+  applyFieldErrors(fieldBindings, {});
   elements.borrowForm.reset();
   setDefaultBorrowDates(borrowDateInput, dueDateInput);
   populateBorrowBookSelect(bookSelect);
@@ -314,6 +312,8 @@ function handleBorrowSubmit(event, elements) {
     { label: "Ödünç Kayıtlarını Görüntüle →", href: "loans.html" }
   );
 }
+
+// --- Page Initialization ---
 
 document.addEventListener("DOMContentLoaded", () => {
   const initState = initializeLibraryService();
@@ -340,6 +340,18 @@ document.addEventListener("DOMContentLoaded", () => {
     borrowFeedback: document.getElementById("borrow-feedback"),
   };
 
+  const membershipBindings = [
+    { key: "fullName", input: elements.memberName, error: elements.memberNameError },
+    { key: "email", input: elements.memberEmail, error: elements.memberEmailError },
+  ];
+
+  const borrowBindings = [
+    { key: "memberId", input: elements.borrowMemberId, error: elements.borrowMemberError },
+    { key: "bookId", input: elements.borrowBookSelect, error: elements.borrowBookError },
+    { key: "borrowedAt", input: elements.borrowDate, error: elements.borrowDateError },
+    { key: "dueDate", input: elements.dueDate, error: elements.dueDateError },
+  ];
+
   renderMembersDirectory(elements);
   setDefaultBorrowDates(elements.borrowDate, elements.dueDate);
   applyPreselectedBookFromUrl(elements);
@@ -355,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   elements.membershipForm?.addEventListener("submit", (event) => {
-    handleMembershipSubmit(event, elements);
+    handleMembershipSubmit(event, elements, membershipBindings);
   });
 
   elements.borrowMemberId?.addEventListener("input", () => {
@@ -373,7 +385,10 @@ document.addEventListener("DOMContentLoaded", () => {
     hideFeedback(elements.borrowFeedback);
     if (isValidISODate(elements.borrowDate.value) && elements.dueDate) {
       elements.dueDate.min = elements.borrowDate.value;
-      elements.dueDate.value = addDaysToISODate(elements.borrowDate.value, 14);
+      elements.dueDate.value = addDaysToISODate(
+        elements.borrowDate.value,
+        LIBRARY_CONFIG.DEFAULT_LOAN_DAYS
+      );
       setFieldError(elements.dueDate, elements.dueDateError, "");
     }
   });
@@ -384,6 +399,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   elements.borrowForm?.addEventListener("submit", (event) => {
-    handleBorrowSubmit(event, elements);
+    handleBorrowSubmit(event, elements, borrowBindings);
   });
 });

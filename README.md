@@ -89,8 +89,11 @@ cen227-library-project/
 │   │   └── seed.js             # Optional initial seed data for first-time initialization
 │   │
 │   ├── storage.js              # Safe LocalStorage read/write wrapper and error handling
-│   ├── libraryService.js       # Central domain logic (availability calculation, borrowing/return rules)
-│   ├── utils.js                # Shared helpers (URLSearchParams, date formatting, ID generation)
+│   ├── libraryService.js       # Central domain logic, config constants, and pure validators
+│   ├── utils.js                # Pure helpers (URLSearchParams, dates, Turkish normalization, IDs)
+│   │
+│   ├── ui/
+│   │   └── components.js       # Shared DOM UI helpers (covers, indicators, feedback, warnings)
 │   │
 │   └── pages/
 │       ├── catalog.js          # DOM controller for index.html
@@ -114,7 +117,9 @@ cen227-library-project/
 
 ### Why Separate JavaScript Modules?
 - **`storage.js` (Persistence Layer):** Isolates `localStorage` access and `JSON.parse` / `JSON.stringify` operations inside safe `try/catch` blocks. Existing user data is never blindly overwritten if a read error occurs.
-- **`libraryService.js` (Service / Domain Layer):** Centralizes all library business rules in one place so that pages do not duplicate validation or stock calculations.
+- **`libraryService.js` (Service / Domain Layer):** Centralizes `LIBRARY_CONFIG` constants, pure input validators, and all library business rules without touching the DOM.
+- **`utils.js` (Pure Utilities):** Provides side-effect-free URL, date, Turkish normalization, and unique ID helpers.
+- **`js/ui/components.js` (Shared UI Components):** Houses reusable DOM builders (book covers, availability indicators, stat pills, feedback banners, storage warnings) so pages stay concise and consistent.
 - **`js/pages/*.js` (View Controllers):** Each page loads only its own controller module to manage DOM rendering and event listeners.
 
 ---
